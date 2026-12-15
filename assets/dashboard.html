@@ -208,7 +208,12 @@ function overview(){
   }).join('');
   return '<div class="model"><div><div class="name">'+safe(name(m))+'</div><div class="sub">'+safe(variant(m))+'</div></div><div class="cells '+(pool.length>count?'dense':'')+'" style="grid-template-columns:repeat('+count+',1fr)">'+cells+'</div><div class="num">'+(task==='T3'?pool.filter(c=>c.answers[m]?.ok).length+' / '+n:n)+'</div><div class="num ms">'+secs(ms)+'</div><div class="percent '+(f===sorted[0].f&&f>0?'pcthi':'')+'">'+display(f,metric)+'</div></div>';
  }).join('');
- const note=task==='T4'?'В ответах сохранён граф вызовов. Лишние файлы не снижают Recall. Нажмите на отметку, чтобы увидеть найденные и пропущенные файлы.':'Каждая отметка открывает условие, эталон и ответы на одно задание.';
+ let note='Каждая отметка открывает условие, эталон и ответы на одно задание.';
+ if(task==='T4'){
+  const counts=sorted.map(({m,n})=>[m,n,pool.filter(c=>c.answers[m]?.allFiles).length]).filter(x=>x[2]);
+  note='Лишние файлы не снижают Recall. Даже если перечислить весь проект, можно получить 100%.';
+  if(counts.length)note+=' Все файлы проекта указали '+counts.map(([m,n,x])=>safe(name(m))+' ('+x+' из '+n+')').join(', ')+'.';
+ }
  const second=task==='T2'?'<div class="more">'+table(['Модель','Precision строк','Recall строк','Macro-F1 по CWE'],sorted.map(({m})=>[name(m),...keys('T2').map(k=>display(value('T2',m,k),k))]))+'</div>':'';
  const top=full?'<button id="totals" class="link btnreturn">Все пять модулей</button>':'';
  const high=task==='T5'?'1':'100%';
@@ -232,9 +237,12 @@ function why(c,r){
  if(t==='T4'){
   const missed=c.expected.files.filter(x=>!r.found.includes(x));
   return safe('Найдено '+r.found.length+' из '+c.expected.files.length+' · Названо файлов '+r.named+
-   (r.found.length?' · Найдены '+r.found.join(', '):'')+(missed.length?' · Пропущены '+missed.join(', '):''));
+   (r.found.length?' · Найдены '+r.found.join(', '):'')+(missed.length?' · Пропущены '+missed.join(', '):'')+
+   (r.extra.length?' · Лишние файлы '+r.extra.join(', '):'')+
+   (r.partial?' · Граф оборван, список файлов прочитан полностью.':''));
  }
- return 'ROUGE-L '+display(v.rouge_l,'rouge_l')+' · Время '+(v.time_accuracy?'✓':'×')+' · Память '+(v.space_accuracy?'✓':'×');
+ const order=(x,correct)=>x?safe(x)+(correct?' ✓':' ×'):'оценка не распознана';
+ return 'ROUGE-L '+display(v.rouge_l,'rouge_l')+' · Время '+order(r.time,v.time_accuracy)+' · Память '+order(r.space,v.space_accuracy);
 }
 function detail(){
  const c=chosen,i=pool.indexOf(c);
@@ -273,16 +281,16 @@ function method(){
  'Внешние пробелы не учитываются. Решения с тем же смыслом могут не совпасть с эталонной строкой.',
  'Precision и Recall усредняются по заданиям. Для каждого класса CWE считаем F1 и берём среднее по классам. Объяснение причины доступно в тексте ответа.',
  'Каждое решение проверяется в отдельном контейнере Docker. В отчёте также приведены CodeBLEU и расстояние между синтаксическими деревьями.',
- 'В эталоне учитываем определение функции и места её прямого вызова. Если из двух нужных файлов найден один, Recall равен 50%. Лишние файлы и ошибки в графе не уменьшают Recall. Граф можно сверить с эталоном в разборе задания.',
- 'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Чем ближе значение к 1, тем сильнее совпадение. Правильный пересказ другими словами может получить низкий результат.'
+ 'В эталоне учитываем определение функции и места её прямого вызова. Если из двух нужных файлов найден один, Recall равен 50%. Лишние файлы и ошибки в графе не уменьшают Recall. Если модель успела перечислить файлы и оборвалась на графе, учитывается только завершённый список. В разборе такой ответ отмечен отдельно.',
+ 'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Чем ближе значение к 1, тем сильнее совпадение. Принимаются заголовки на одной строке и в Markdown. Правильный пересказ другими словами может получить низкий результат.'
  ][i]}</p><button class="link" data-bank="${t}">Все задания модуля (${items.filter(c=>c.t===t).length})</button></div></div>`).join('')}
  <div class="method"><h2>Сравнение</h2><div><p>Для каждой метрики сравниваются пары моделей на общих заданиях модуля. Показатели разных модулей приводятся по отдельности.</p><p>Чтобы оценить разброс разницы между моделями, программа 5 000 раз выбирает пары ответов с возвращением. Интервалы для каждой пары приведены в отчёте Markdown.</p><div class="stack">${models.map(m=>`<span class="caseid">${safe(m)}</span>`).join('')}</div></div></div>
  <div class="method"><h2>Расходы</h2><div>${money.length?`По ${money.length} ответам с известной стоимостью получено $${money.reduce((s,x)=>s+x.r.cost,0).toFixed(6)}. Остальные ответы в сумму не входят.`:'Данных для расчёта стоимости нет. Отсутствие тарифа или числа токенов не означает нулевую стоимость.'}</div></div>`;
- if(full)$('#view').innerHTML+='<div class="method"><h2>Границы исследования</h2><div><p>Модели выбраны по доступности и бюджету. Результаты охватывают три версии GPT, GigaChat и две локальные версии Qwen. В пилоте используется тот же набор ответов GigaChat.</p><p>Для первых 100 заданий требуется ручная проверка экспертами. В T2 используются учебные примеры. Для T4 сгенерированы мини-проекты. В T5 эталоны подготовлены для проекта и требуют экспертной проверки. Код на Java и C++ встречается только в T1.</p><p>Проверено сходство с CodeSearchNet и POJ-104. Из набора исключены и заменены 12 фрагментов Java. Состав закрытых обучающих наборов неизвестен.</p></div></div>';
+ if(full)$('#view').innerHTML+='<div class="method"><h2>Границы исследования</h2><div><p>Модели выбраны по доступности и бюджету. Результаты охватывают три версии GPT, GigaChat и две локальные версии Qwen. Принадлежность к мировому топ-5 не проверялась. В пилоте используется тот же набор ответов GigaChat.</p><p>Для первых 100 заданий требуется ручная проверка экспертами. В T1 у 14 примеров метка соответствует исключению при выполнении кода. В T2 используются учебные примеры. Для T4 сгенерированы мини-проекты. В T5 эталоны подготовлены для проекта и требуют экспертной проверки. Код на Java и C++ встречается только в T1.</p><p>Проверено сходство с CodeSearchNet и POJ-104. Из набора исключены и заменены 12 фрагментов Java. Состав закрытых обучающих наборов неизвестен.</p></div></div>';
 }
 function download(){
- const data=[['Модуль','Задание','Язык','Модель','T1 Exact Match','T1 Classification Accuracy','T2 Precision','T2 Recall','T2 CWE эталон','T2 CWE ответ','T2 Macro-F1 модели по модулю','T3 Зачёт','T4 Recall файлов','T5 ROUGE-L','Время (мс)','Стоимость (USD)','Токены вход','Токены выход','Достигнут лимит','Ответ','Метрики'],...rows.map(({c,m,r})=>[
-  c.t,c.id,L[c.l],m,r.metrics.exact_match??'',r.metrics.type_accuracy??'',r.metrics.line_precision??'',r.metrics.line_recall??'',c.expected.cwe??'',r.cwe??'',c.t==='T2'?value('T2',m,'cwe_macro_f1'):'',c.t==='T3'?Number(r.ok):'',r.metrics.file_recall??'',r.metrics.rouge_l??'',r.ms,r.cost??'',r.input??'',r.output??'',Number(r.limited),r.text,JSON.stringify(r.metrics)
+ const data=[['Модуль','Задание','Язык','Модель','T1 Exact Match','T1 Classification Accuracy','T2 Precision','T2 Recall','T2 CWE эталон','T2 CWE ответ','T2 Macro-F1 модели по модулю','T3 Зачёт','T4 Recall файлов','T4 Граф оборван','T5 ROUGE-L','T5 Время','T5 Память','Время (мс)','Стоимость (USD)','Токены вход','Токены выход','Достигнут лимит','Ответ','Метрики'],...rows.map(({c,m,r})=>[
+  c.t,c.id,L[c.l],m,r.metrics.exact_match??'',r.metrics.type_accuracy??'',r.metrics.line_precision??'',r.metrics.line_recall??'',c.expected.cwe??'',r.cwe??'',c.t==='T2'?value('T2',m,'cwe_macro_f1'):'',c.t==='T3'?Number(r.ok):'',r.metrics.file_recall??'',c.t==='T4'?Number(r.partial):'',r.metrics.rouge_l??'',r.time??'',r.space??'',r.ms,r.cost??'',r.input??'',r.output??'',Number(r.limited),r.text,JSON.stringify(r.metrics)
  ])];
  const csv=data.map(a=>a.map(v=>'"'+String(v).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='code-bench-'+subset+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);

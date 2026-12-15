@@ -12,7 +12,7 @@ for %%V in (3.14 3.13 3.12) do (
     goto libraries
   )
 )
-echo No compatible Python found. Extract the complete Windows package including runtime.
+echo Python 3.12 or newer is required for scripts. Open DASHBOARD.html to view existing results.
 exit /b 1
 :libraries
 if not exist ".venv\bench-ready" (

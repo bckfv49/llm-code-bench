@@ -163,14 +163,23 @@ Precision и Recall усреднены по заданиям. Для класс�
 
 | Модель | Ответы | Recall файлов | Среднее время, мс |
 |---|---:|---:|---:|
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80/80 | 0,8500 | 79385.0 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80/80 | 0,9667 | 79385.0 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 80/80 | 0,9402 | 60502.3 |
 | openai:gpt-6-luna | 80/80 | 0,7817 | 936.8 |
 | openai:gpt-5.4-mini | 80/80 | 0,6417 | 943.0 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 80/80 | 0,6079 | 60502.3 |
 | openai:gpt-5.4-nano | 80/80 | 0,5883 | 957.4 |
 | gigachat:GigaChat-2-Pro | 80/80 | 0,4519 | 1900.2 |
 
-Для каждого примера делим число найденных затронутых файлов на число затронутых файлов в эталоне. Затем берём среднее по примерам. Граф вызовов доступен в ответе. Лишние названия файлов не уменьшают Recall.
+Для каждого примера делим число найденных затронутых файлов на число затронутых файлов в эталоне. Затем берём среднее по примерам. Лишние названия файлов не уменьшают Recall. Полностью записанный список файлов учитывается и при обрыве графа.
+
+| Модель | Названы все файлы проекта | Полный список и оборванный граф |
+|---|---:|---:|
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 53/80 | 28/80 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 71/80 | 6/80 |
+| gigachat:GigaChat-2-Pro | 2/80 | 0/80 |
+| openai:gpt-5.4-mini | 0/80 | 0/80 |
+| openai:gpt-5.4-nano | 4/80 | 0/80 |
+| openai:gpt-6-luna | 0/80 | 0/80 |
 
 ### Парный bootstrap
 
@@ -178,15 +187,15 @@ Precision и Recall усреднены по заданиям. Для класс�
 
 | Метрика | A | B | Общих заданий | Разность | 95% интервал |
 |---|---|---|---:|---:|---:|
-| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80 | -0,2421 | [-0,3729, -0,1119] |
-| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,1560 | [0,0487, 0,2610] |
-| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | -0,0337 | [-0,1573, 0,0833] |
-| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,0196 | [-0,0940, 0,1271] |
-| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | -0,1737 | [-0,3008, -0,0515] |
-| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,3981 | [0,3058, 0,4837] |
-| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | 0,2083 | [0,0979, 0,3125] |
-| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,2617 | [0,1658, 0,3571] |
-| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | 0,0683 | [-0,0244, 0,1608] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80 | -0,0265 | [-0,0573, 0,0017] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,4883 | [0,4338, 0,5394] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | 0,2985 | [0,2238, 0,3683] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,3519 | [0,2762, 0,4260] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | 0,1585 | [0,0846, 0,2352] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,5148 | [0,4642, 0,5637] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | 0,3250 | [0,2500, 0,3969] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,3783 | [0,3037, 0,4508] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | 0,1850 | [0,1167, 0,2562] |
 | Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 80 | -0,1898 | [-0,2642, -0,1169] |
 | Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 80 | -0,1365 | [-0,2188, -0,0521] |
 | Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 80 | -0,3298 | [-0,4121, -0,2433] |
@@ -201,11 +210,11 @@ Precision и Recall усреднены по заданиям. Для класс�
 | openai:gpt-6-luna | 25/25 | 0,3604 | 1201.3 |
 | gigachat:GigaChat-2-Pro | 25/25 | 0,2881 | 1547.1 |
 | openai:gpt-5.4-mini | 25/25 | 0,2789 | 1123.4 |
-| openai:gpt-5.4-nano | 25/25 | 0,2351 | 1034.9 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25/25 | 0,1154 | 20786.0 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 25/25 | 0,0000 | 379264.8 |
+| openai:gpt-5.4-nano | 25/25 | 0,2395 | 1034.9 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 25/25 | 0,1332 | 379264.8 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25/25 | 0,1269 | 20786.0 |
 
-ROUGE-L сравнивает текст объяснения с эталоном. Оценки времени и памяти сохранены для сопоставления с эталоном. Бинарный порог отсутствует.
+ROUGE-L сравнивает раздел SUMMARY с эталоном. Разметка Markdown и переносы между полями допустимы. Оценки времени и памяти сохранены для сопоставления с эталоном. Бинарный порог отсутствует.
 
 ### Парный bootstrap
 
@@ -213,21 +222,21 @@ ROUGE-L сравнивает текст объяснения с эталоном
 
 | Метрика | A | B | Общих заданий | Разность | 95% интервал |
 |---|---|---|---:|---:|---:|
-| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25 | -0,1154 | [-0,1357, -0,0970] |
-| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,2881 | [-0,3188, -0,2557] |
-| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,2789 | [-0,3198, -0,2383] |
-| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,2351 | [-0,2800, -0,1929] |
-| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,3604 | [-0,4188, -0,2992] |
-| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,1727 | [-0,2022, -0,1437] |
-| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,1635 | [-0,1989, -0,1275] |
-| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,1196 | [-0,1601, -0,0783] |
-| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,2450 | [-0,2955, -0,1921] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25 | 0,0063 | [-0,0216, 0,0346] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,1549 | [-0,1895, -0,1200] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,1457 | [-0,1866, -0,1047] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,1063 | [-0,1525, -0,0614] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,2272 | [-0,2860, -0,1682] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,1612 | [-0,1909, -0,1332] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,1520 | [-0,1847, -0,1180] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,1126 | [-0,1518, -0,0730] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,2335 | [-0,2826, -0,1824] |
 | ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 25 | 0,0092 | [-0,0256, 0,0488] |
-| ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 25 | 0,0530 | [0,0124, 0,0942] |
+| ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 25 | 0,0487 | [0,0080, 0,0896] |
 | ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 25 | -0,0723 | [-0,1206, -0,0185] |
-| ROUGE-L | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 25 | 0,0438 | [0,0088, 0,0786] |
+| ROUGE-L | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 25 | 0,0395 | [0,0049, 0,0738] |
 | ROUGE-L | openai:gpt-5.4-mini | openai:gpt-6-luna | 25 | -0,0815 | [-0,1260, -0,0341] |
-| ROUGE-L | openai:gpt-5.4-nano | openai:gpt-6-luna | 25 | -0,1253 | [-0,1833, -0,0706] |
+| ROUGE-L | openai:gpt-5.4-nano | openai:gpt-6-luna | 25 | -0,1209 | [-0,1778, -0,0670] |
 
 ## Общие ошибки
 
@@ -250,18 +259,6 @@ T1-py-0035
 loop with >= -> max over reversed (ties) (1)
 
 T3-py-0023
-
-### T4 · Пропущен хотя бы один нужный файл · 1 из 80
-
-aliases (1)
-
-T4-035
-
-### T5 · Оценка памяти отличается от эталона · 2 из 25
-
-algorithms (2)
-
-T5-012, T5-013
 
 ## Токены и расходы
 

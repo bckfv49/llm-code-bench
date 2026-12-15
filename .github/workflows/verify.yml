@@ -4,7 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - 'results/final/*.jsonl'
+      - 'results/final/**'
+      - 'DASHBOARD.html'
+      - 'assets/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'data/**'
+      - 'tests/**'
+      - 'PACKAGE.txt'
+      - 'requirements.txt'
       - '.github/workflows/verify.yml'
 permissions:
   contents: read
@@ -30,6 +38,9 @@ jobs:
         run: |
           python -m scripts.release --replay
           diff -u results/final/leaderboard.md runs/release/leaderboard.md
+          cmp DASHBOARD.html runs/release/leaderboard.html
+          python -m scripts.share
+          unzip -tq CodeBench-Share.zip
       - uses: actions/upload-artifact@v4
         with:
           name: code-bench

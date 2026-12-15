@@ -24,13 +24,37 @@ def rouge_l(a, b):
     return 2 * prev[-1] / max(1, len(x) + len(y))
 
 
+# Accept labels on one line or several, including Markdown heading markers.
+_LABEL = re.compile(
+    r"(?<!\S)(?:\*\*|__)?(SUMMARY|TIME|SPACE)(?:\*\*|__)?[ \t]*:(?:\*\*|__)?", re.I
+)
+_OTHER_HEADING = re.compile(r"(?m)^[ \t]*\*\*[^*\r\n]+:\*\*")
+_ORDER = re.compile(r"\bO\s*\((?:[^()\n]|\([^()\n]*\))+\)", re.I)
+
+
+def parse_explanation(raw):
+    fields = {}
+    labels = list(_LABEL.finditer(raw))
+    for i, label in enumerate(labels):
+        key = label[1].lower()
+        end = labels[i + 1].start() if i + 1 < len(labels) else len(raw)
+        section = _OTHER_HEADING.split(raw[label.end() : end], 1)[0].strip()
+        if not section or key in fields:
+            continue
+        if key == "summary":
+            fields[key] = section
+        else:
+            # Never infer complexity from the reference or an unrelated field.
+            # A second bullet may discuss a different resource.
+            first = re.split(r"\n\s*(?:[-*]\s+|\n)", section, maxsplit=1)[0]
+            orders = list(dict.fromkeys(_ORDER.findall(first)))
+            if len(orders) == 1:
+                fields[key] = orders[0]
+    return fields
+
+
 def score(case, pred):
-    fields = {
-        k.lower(): v.strip()
-        for k, v in re.findall(
-            r"^(SUMMARY|TIME|SPACE):[ \t]*(.*)$", pred.raw_output, re.I | re.M
-        )
-    }
+    fields = parse_explanation(pred.raw_output)
     pred.parsed = fields
 
     def norm(s):
@@ -39,6 +63,7 @@ def score(case, pred):
             .replace("**", "^")
             .replace("*", "")
             .replace("²", "^2")
+            .replace("³", "^3")
         )
 
     metrics = {

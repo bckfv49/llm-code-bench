@@ -20,7 +20,19 @@ def render(groups, dest, archived, cases=None, *, values=None, pairs=None):
             if cid not in rows:
                 continue
             r = rows[cid]
+            details = {}
+            if c.task == "T4":
+                reported = set(r["parsed"].get("files", []))
+                project = set(re.findall(r"^# (\w+\.py)$", c.metadata["snippet"], re.M))
+                details = {
+                    "partial": bool(r["parsed"].get("partial_graph")),
+                    "allFiles": bool(project) and reported == project,
+                    "extra": sorted(reported.difference(c.expected["files"])),
+                }
+            elif c.task == "T5":
+                details = {k: r["parsed"].get(k) for k in ("time", "space")}
             answers[name] = dict(
+                **details,
                 ok=r["passed"] if c.task == "T3" else None,
                 cwe=r["parsed"].get("cwe") if c.task == "T2" else None,
                 found=sorted(
