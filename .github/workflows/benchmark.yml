@@ -6,9 +6,6 @@ on:
         description: 'Previous run ID to continue (empty for first run)'
         type: string
         required: false
-  push:
-    branches: [main]
-    paths: ['.github/launch-500.txt']
 permissions:
   contents: read
   actions: read
