@@ -22,6 +22,9 @@ from abc import ABC, abstractmethod
 from .schema import Prediction
 
 
+SYSTEM = "Analyze the supplied code. Follow the requested output format exactly."
+
+
 class LLMClient(ABC):
     """Абстрактный клиент к языковой модели."""
 
@@ -38,6 +41,7 @@ class LLMClient(ABC):
 
     def predict(self, case_id: str, prompt: str) -> Prediction:
         """Обёртка с измерением времени и обработкой исключений."""
+        self.usage = {}
         started = time.perf_counter()
         try:
             raw = self.complete(prompt)
@@ -51,12 +55,10 @@ class LLMClient(ABC):
             model_name=self.name,
             raw_output=raw,
             latency_ms=latency_ms,
-            tokens_in=len(prompt.split()),
-            tokens_out=len(raw.split()),
+            tokens_in=self.usage.get("prompt_tokens") or 0,
+            tokens_out=self.usage.get("completion_tokens") or 0,
             error=err,
         )
-
-
 
 
 # [ \t]* а не \s*: иначе при пустом `FIX:` регулярка «перепрыгивала» на
@@ -64,7 +66,9 @@ class LLMClient(ABC):
 _FIX_LINE_RE = re.compile(r"^FIX:[ \t]*(.*)$", re.MULTILINE)
 _KEY_LINE_RE = re.compile(r"^[A-Z][A-Z_]*:")
 _CODE_BLOCK_RE = re.compile(r"```[ \t]*\w*[ \t]*\n(.*?)```", re.DOTALL)
-_DELETE_RE = re.compile(r"\(?\s*(delete|remove)( (the|this))?( line)?\s*\)?\.?", re.IGNORECASE)
+_DELETE_RE = re.compile(
+    r"\(?\s*(delete|remove)( (the|this))?( line)?\s*\)?\.?", re.IGNORECASE
+)
 _TYPE_LINE_RE = re.compile(r"^TYPE:\s*(\S+)", re.MULTILINE)
 # Oracle-блок T2 (см. tasks/task2_security.build_prompt).
 _T2_ORACLE_RE = re.compile(r"ORACLE_LINES=([\d,]+)\s+ORACLE_CWE=(\S+)")
@@ -105,9 +109,16 @@ class NoisyModel(LLMClient):
 
     # Список типов ошибок, которые мы вообще ожидаем в T1.
     _KNOWN_TYPES = [
-        "SyntaxError", "IndentationError", "NameError", "TypeError",
-        "ZeroDivisionError", "E501", "unused-import", "bare-except",
-        "dangerous-default-value", "singleton-comparison",
+        "SyntaxError",
+        "IndentationError",
+        "NameError",
+        "TypeError",
+        "ZeroDivisionError",
+        "E501",
+        "unused-import",
+        "bare-except",
+        "dangerous-default-value",
+        "singleton-comparison",
     ]
 
     # Правдоподобные «шаблоны» фиксов, из которых модель тянет случайно.
@@ -126,9 +137,26 @@ class NoisyModel(LLMClient):
 
     # Частые CWE для шума в T2 — правдоподобные, но в среднем неверные.
     _KNOWN_CWES = [
-        "CWE-22", "CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-95", "CWE-295",
-        "CWE-338", "CWE-362", "CWE-367", "CWE-377", "CWE-476", "CWE-502",
-        "CWE-532", "CWE-601", "CWE-732", "CWE-798", "CWE-916", "CWE-918", "CWE-1333",
+        "CWE-22",
+        "CWE-78",
+        "CWE-79",
+        "CWE-89",
+        "CWE-94",
+        "CWE-95",
+        "CWE-295",
+        "CWE-338",
+        "CWE-362",
+        "CWE-367",
+        "CWE-377",
+        "CWE-476",
+        "CWE-502",
+        "CWE-532",
+        "CWE-601",
+        "CWE-732",
+        "CWE-798",
+        "CWE-916",
+        "CWE-918",
+        "CWE-1333",
     ]
 
     def complete(self, prompt: str) -> str:
@@ -166,7 +194,9 @@ class NoisyModel(LLMClient):
         return f"```python\n{source.group(1) if source else ''}\n```"
 
 
-def parse_t1_output(raw: str, snippet: str | None = None) -> dict[str, str]:
+def parse_t1_output(
+    raw: str, snippet: str | None = None, *, expand_newlines: bool = True
+) -> dict[str, str]:
     """Достаём из ответа модели тип ошибки и предложенный фикс.
 
     Модели не всегда пишут фикс одной строкой после `FIX:`. Разбираем:
@@ -191,7 +221,7 @@ def parse_t1_output(raw: str, snippet: str | None = None) -> dict[str, str]:
             fix, from_block = block.group(1), True
         elif not fix:
             # код без ``` на строках после пустого `FIX:` — до следующего `KEY:`
-            tail = raw[fix_match.end():].lstrip("\n").split("\n")
+            tail = raw[fix_match.end() :].lstrip("\n").split("\n")
             body = []
             for line in tail:
                 if _KEY_LINE_RE.match(line):
@@ -199,7 +229,8 @@ def parse_t1_output(raw: str, snippet: str | None = None) -> dict[str, str]:
                 body.append(line)
             if any(line.strip() for line in body):
                 fix, from_block = "\n".join(body), True
-    fix = fix.replace("\\n", "\n")
+    if expand_newlines:
+        fix = fix.replace("\\n", "\n")
     if snippet is not None and (from_block or "\n" in fix.strip("\n")):
         fix = _changed_line(fix, snippet)
 
@@ -237,25 +268,46 @@ class GigaChatClient(LLMClient):
 
     def __init__(self, model: str = "GigaChat-2-Pro") -> None:
         from gigachat import GigaChat  # импорт внутри, чтобы harness работал без SDK
+
         credentials = os.environ.get("GIGACHAT_CREDENTIALS")
         if not credentials:
             raise RuntimeError(
                 "GIGACHAT_CREDENTIALS не задан. "
                 "Положи ключ в .env или переменную окружения."
             )
-        # verify_ssl_certs=False — временно, для теста. Правильно ставить корневой
-        # сертификат Минцифры, но для курсовой этого достаточно.
+        from .giga_tls import giga_context
+
         self._giga = GigaChat(
             credentials=credentials,
             model=model,
-            verify_ssl_certs=False,
+            verify_ssl_certs=True,
+            ssl_context=giga_context(),
         )
         self.name = f"gigachat:{model}"
         self.model_id = model
 
     def complete(self, prompt: str) -> str:
-        response = self._giga.chat(prompt)
+        from gigachat.models import Chat, Messages, MessagesRole
+
+        response = self._giga.chat(
+            Chat(
+                model=self.model_id,
+                messages=[
+                    Messages(role=MessagesRole.SYSTEM, content=SYSTEM),
+                    Messages(role=MessagesRole.USER, content=prompt),
+                ],
+                temperature=0.01,
+                max_tokens=getattr(self, "answer_limit", None),
+            )
+        )
+        if getattr(response, "usage", None):
+            self.usage = (
+                response.usage.model_dump()
+                if hasattr(response.usage, "model_dump")
+                else response.usage.dict()
+            )
         return response.choices[0].message.content
+
 
 # ---------------------------------------------------------------------------
 # OpenAI-совместимые модели.
@@ -270,8 +322,8 @@ class GigaChatClient(LLMClient):
 class OpenAIClient(LLMClient):
     """Клиент к любому OpenAI-совместимому endpoint'у.
 
-        OpenAIClient("gpt-4o-mini")                                   # OpenAI
-        OpenAIClient("qwen2.5-coder", base_url="http://localhost:11434/v1")  # Ollama
+    OpenAIClient("gpt-4o-mini")                                   # OpenAI
+    OpenAIClient("qwen2.5-coder", base_url="http://localhost:11434/v1")  # Ollama
     """
 
     def __init__(
@@ -284,7 +336,13 @@ class OpenAIClient(LLMClient):
     ) -> None:
         import httpx  # импорт внутри, чтобы harness работал без httpx
 
-        key = api_key or os.environ.get("OPENAI_API_KEY", "")
+        key = api_key
+        if key is None:
+            key = (
+                os.getenv("OPENAI_API_KEY", "")
+                if base_url.rstrip("/") == "https://api.openai.com/v1"
+                else os.getenv("LOCAL_LLM_API_KEY", "")
+            )
         # Локальные серверы ключ не проверяют — пустой допустим.
         headers = {"Authorization": f"Bearer {key}"} if key else {}
         self._url = base_url.rstrip("/") + "/chat/completions"
@@ -293,13 +351,23 @@ class OpenAIClient(LLMClient):
         self.name = name or f"openai:{model}"
 
     def complete(self, prompt: str) -> str:
-        resp = self._http.post(
-            self._url,
-            json={
-                "model": self.model_id,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0,  # прогон должен быть воспроизводимым
-            },
-        )
+        payload = {
+            "model": self.model_id,
+            "messages": [
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        if self.model_id.startswith("gpt-5.4"):
+            payload.update(
+                reasoning_effort="none",
+                max_completion_tokens=getattr(self, "answer_limit", 1200),
+            )
+        elif not self.model_id.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4")):
+            payload["temperature"] = 0
+        resp = self._http.post(self._url, json=payload)
         resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]["content"]
+        data = resp.json()
+        self.usage = data.get("usage") or {}
+        self.actual_model = data.get("model", self.model_id)
+        return data["choices"][0]["message"]["content"] or ""

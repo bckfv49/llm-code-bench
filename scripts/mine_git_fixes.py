@@ -7,9 +7,7 @@
 строка в ханке. Почему только такие — формат ответа T1 это одна строка
 `FIX:`, многострочный рефакторинг в него не укладывается (он поедет в T3).
 
-Про git blame: классический рецепт «blame строку, найди коммит-виновник»
-даёт то же самое, но требует прохода по каждой строке каждого файла.
-`git log -p` отдаёт готовые пары «до/после» одним вызовом, поэтому берём его.
+Для однозначно найденной строки git blame указывает последний коммит до исправления.
 
 Тип ошибки из диффа не выводится — его ставит человек. Поэтому кандидаты
 идут в отдельный файл с `needs_review: true` и НЕ подмешиваются в
@@ -34,8 +32,14 @@ FIX_MESSAGE_RE = re.compile(r"\b(fix(e[sd])?|bug|repair|patch|correct)\b", re.I)
 
 # Язык по расширению — нужен для поля language в схеме.
 LANG_BY_EXT = {
-    ".py": "python", ".js": "javascript", ".ts": "typescript",
-    ".java": "java", ".go": "go", ".cpp": "cpp", ".c": "c", ".cs": "csharp",
+    ".py": "python",
+    ".js": "javascript",
+    ".ts": "typescript",
+    ".java": "java",
+    ".go": "go",
+    ".cpp": "cpp",
+    ".c": "c",
+    ".cs": "csharp",
 }
 
 
@@ -43,7 +47,10 @@ def _git(repo: Path, *args: str) -> str:
     """git в указанном репозитории. Падает с понятным сообщением."""
     result = subprocess.run(
         ["git", "-C", str(repo), *args],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if result.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} -> {result.stderr.strip()}")
@@ -97,35 +104,58 @@ def iter_single_line_fixes(diff: str, exts: list[str]):
         yield got
 
 
+def previous_commit(repo, sha, path, before):
+    try:
+        lines = _git(repo, "show", f"{sha}^:{path}").splitlines()
+        hits = [i for i, line in enumerate(lines, 1) if line == before]
+        if len(hits) != 1:
+            return None
+        return _git(
+            repo, "blame", "--porcelain", "-L", f"{hits[0]},+1", sha + "^", "--", path
+        ).split()[0]
+    except (RuntimeError, IndexError):
+        return None
+
+
 def mine(repo: Path, limit: int, exts: list[str]) -> list[dict]:
     """Возвращает кандидатов в кейсы T1 (без error_type — его ставит человек)."""
     diff = _git(
-        repo, "log", f"-n{limit}", "-p", "--no-merges", "--unified=3",
+        repo,
+        "log",
+        f"-n{limit}",
+        "-p",
+        "--no-merges",
+        "--unified=3",
         "--format=%x00%H%x00%s",
     )
     cases: list[dict] = []
-    for sha, message, path, before, after, context in iter_single_line_fixes(diff, exts):
+    for sha, message, path, before, after, context in iter_single_line_fixes(
+        diff, exts
+    ):
         if not FIX_MESSAGE_RE.search(message):
             continue
         ext = Path(path).suffix
-        cases.append({
-            "case_id": f"T1-git-{sha[:8]}-{len(cases) + 1:03d}",
-            "task": "T1",
-            "language": LANG_BY_EXT.get(ext, ext.lstrip(".") or "unknown"),
-            "prompt": "",
-            # error_type пустой намеренно: из диффа его не вывести.
-            "expected": {"error_type": "", "fix": after.strip()},
-            "metadata": {
-                "snippet": before,
-                "context": context,
-                "source": "git-history",
-                "repo": str(repo),
-                "commit": sha,
-                "commit_subject": message,
-                "path": path,
-                "needs_review": True,  # без разметки типа в samples.jsonl не берём
-            },
-        })
+        cases.append(
+            {
+                "case_id": f"T1-git-{sha[:8]}-{len(cases) + 1:03d}",
+                "task": "T1",
+                "language": LANG_BY_EXT.get(ext, ext.lstrip(".") or "unknown"),
+                "prompt": "",
+                # error_type пустой намеренно: из диффа его не вывести.
+                "expected": {"error_type": "", "fix": after.strip()},
+                "metadata": {
+                    "snippet": before,
+                    "context": context,
+                    "source": "git-history",
+                    "repo": str(repo),
+                    "commit": sha,
+                    "previous_commit": previous_commit(repo, sha, path, before),
+                    "commit_subject": message,
+                    "path": path,
+                    "needs_review": True,  # без разметки типа в samples.jsonl не берём
+                },
+            }
+        )
     return cases
 
 

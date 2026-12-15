@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Code Bench · Анализ кода</title>
+<!-- __OFLLICENSE__ -->
+<style>
+@font-face{font-family:Golos;src:url(data:font/ttf;base64,__FONT__) format('truetype');font-weight:400 900;font-display:swap}
+:root{--ink:#17231f;--faint:#606d68;--line:#d6dcd6;--sea:#006b56;--wash:#e5eee8;--rust:#aa4723;--paper:#f8f9f5;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 Golos,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;background:transparent}button,select{cursor:pointer}button{border:none;padding:0;text-align:left}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ba6f2a;outline-offset:3px}
+svg{display:block;flex-shrink:0}header{border-bottom:1px solid var(--line)}.wrap{width:min(1190px,91%);margin:0 auto}
+.top,.row,.logo,.nav,.split,.legend,.inline,.meta,.stat,.filters,.numbers{display:flex;align-items:center}
+.split,.top{justify-content:space-between;gap:14px}.top{min-height:77px}.logo{gap:10px;font-size:23px;font-weight:690;letter-spacing:-1.3px}.logo svg{width:37px;color:var(--sea)}
+.nav{align-self:stretch;gap:32px}.nav button{font-weight:500;position:relative;font-size:14px;color:var(--faint)}.nav button.on,.nav button:hover{color:var(--ink)}.nav button.on:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--sea)}.nav{align-items:stretch}
+.btn,.select,input{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;border:1px solid #bec8bf;padding:7px 14px;border-radius:5px;font-size:13px;font-weight:500}.btn:hover:not(:disabled),.select:hover,.tbtn:hover,.link:hover{background:#e8ede7}.btn.sq{min-width:36px;padding:7px}.link{font-weight:550;color:var(--sea);font-size:14px}.row{gap:8px;flex-wrap:wrap}
+main{min-height:76vh}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:580;line-height:1.13}
+h1{font-size:clamp(35px,4.2vw,59px);letter-spacing:-.061em}h2{font-size:27px;letter-spacing:-.043em}h3{font-size:19px;letter-spacing:-.025em}
+.hero{padding:42px 0 34px;align-items:flex-end}.kicker,.micro,.label{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.kicker{color:var(--sea);display:flex;gap:9px;align-items:center;margin-bottom:12px;letter-spacing:.12em}.kicker:before{content:'';width:23px;height:2px;background:currentColor}
+.numbers{margin-bottom:3px}.unit{padding:1px 25px;border-left:1px solid var(--line)}.unit:last-child{padding-right:0}.unit strong{font-size:32px;line-height:1.2;font-weight:530;letter-spacing:-.05em;display:block}.unit small{font-size:13px;color:var(--faint);display:block;margin-top:3px;white-space:nowrap}
+.tasks{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid #b2bdb5;padding:0}
+.tbtn{padding:15px 19px 16px;position:relative;border-left:1px solid var(--line);font-size:15px;font-weight:500}.tbtn:last-child{border-right:1px solid var(--line)}.tbtn .split{margin:0 0 6px;font:12px var(--mono);color:var(--faint)}.tbtn b{font-weight:600}.tbtn.on{background:var(--ink);color:#fff}.tbtn.on .split{color:#d5e0dc}.tbtn.on b{color:#86e2bd}.tbtn i{font-style:normal}
+.ribbon{margin-top:32px;gap:16px;flex-wrap:wrap}.muted{color:var(--faint);font-size:14px}.lead{font-size:14px;max-width:780px;color:var(--faint);margin-top:8px}
+.legend{gap:18px;font-size:12px;color:var(--faint);flex-wrap:wrap}.inline{gap:7px}.dot{display:inline-block;width:12px;height:12px;border-radius:2px}
+.hit{background:#08795f}.miss{background:repeating-linear-gradient(130deg,#f2d3c4,#f2d3c4 3px,#edbda7 3px,#edbda7 5px)}.na{background:#e3e7e0}
+.table{margin-top:22px;border-bottom:1px solid #b2bdb5}.model{display:grid;grid-template-columns:minmax(178px,1.08fr) minmax(0,2.7fr) 92px 92px 105px;align-items:center;gap:18px;border-top:1px solid var(--line);min-height:75px}
+.model.thead{border-top:none;min-height:32px;align-items:start}.model>div:nth-child(n+3){text-align:right}
+.name{font-weight:600;font-size:16px;letter-spacing:-.025em;overflow-wrap:anywhere}.sub{color:var(--faint);font-size:12px;margin-top:2px}.num{font:15px var(--mono);white-space:nowrap}.percent{font-size:27px;letter-spacing:-.05em;font-weight:570;white-space:nowrap}.pcthi{color:var(--sea)}
+.cells{display:grid;gap:3px;min-width:0}.cell{height:30px;border-radius:2px;min-width:0;position:relative}.cell:hover,.cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.cell.pick:after{content:'';position:absolute;bottom:-7px;left:0;right:0;background:var(--ink);height:3px}.cells.dense{gap:2px}.dense .cell{height:11px}
+.note{display:flex;gap:10px;align-items:flex-start;color:var(--faint);font-size:13px;margin:17px 0 0}.note svg{margin-top:2px}
+.detail{margin:36px 0 24px}.detailtop{margin-bottom:17px;flex-wrap:wrap}.caseid{font:13px var(--mono);color:var(--faint);overflow-wrap:anywhere}.case{display:grid;grid-template-columns:1fr 1.04fr;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.case>div{min-width:0}.codebox{padding:22px 24px;background:#1a2825;color:#f3f5ea}.codebox .micro{color:#b4c8bd}.codebox .caseid{color:#c3d6cc}.codebox .split{align-items:flex-start}
+pre{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:14px/1.62 var(--mono);max-height:380px;overflow:auto}
+.listing{margin:22px 0;white-space:pre;overflow:auto}.line{display:flex;min-width:max-content;padding-right:20px}.ln{display:inline-block;color:#88a29a;width:2.6em;font-size:12px;line-height:1.88;user-select:none}.word{color:#ffb48c}.lit{color:#afe2ce}.gold{border-top:1px solid #43524b;padding-top:18px;color:#a8e8ce}.gold pre{margin:8px 0 0}.question{font-size:13px;color:#ccdad3;margin-top:14px}
+.answers{padding:0 23px}.answer{padding:19px 0;border-bottom:1px solid var(--line)}.answer:last-child{border:0}.answer .split{flex-wrap:wrap;gap:6px}.answer pre{margin:9px 0 5px;max-height:225px;font-size:13px}.badge{display:inline-block;color:var(--sea);font-size:12px;font-weight:600}.badge.fail{color:var(--rust)}.why{font-size:13px;color:var(--faint);margin-top:7px}
+.filters{gap:10px;flex-wrap:wrap;margin:23px 0}.filters input{width:min(360px,100%);background:#fff;text-align:left}
+.index{border-top:1px solid #aeb8b0}.item{width:100%;display:grid;grid-template-columns:1.45fr 1.2fr 0.8fr 1fr 24px;gap:16px;padding:14px 8px;align-items:center;border-bottom:1px solid var(--line);font-size:14px}.item:hover,.item.selected{background:var(--wash)}.item span:first-child{font:13px var(--mono);overflow-wrap:anywhere}.item svg{color:var(--sea)}
+.page{padding:20px 0}.method{display:grid;grid-template-columns:1fr 2fr;gap:44px;border-top:1px solid #b2bdb5;padding:26px 0}.method p{margin-bottom:12px;max-width:74ch}.method p:last-child{margin:0}.method .stack{display:grid;gap:12px}
+.empty{padding:32px 0;color:var(--faint);font-size:16px;border-block:1px solid var(--line);margin-top:24px}.empty button{margin-top:12px}
+footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+#tip{position:fixed;pointer-events:none;background:#17231f;color:#fff;z-index:90;padding:9px 13px;border-radius:4px;font-size:12px;max-width:280px}
+[hidden]{display:none!important}.meter{height:12px;display:flex;margin:14px 0}.meter i{height:100%;display:block;border-right:2px solid var(--paper)}.fine{font:12px var(--mono);color:var(--faint)}
+@media(max-width:980px){.hero{align-items:flex-start;flex-direction:column;gap:24px;padding-top:28px}.unit:first-child{border:0;padding-left:0}.tbtn{padding:12px;font-size:14px}.model{grid-template-columns:170px 1fr 74px 74px 82px;gap:10px}.percent{font-size:22px}.nav{gap:18px}.cells{gap:2px}}
+@media(max-width:740px){.top{padding:15px 0 0;flex-wrap:wrap;gap:0}.logo{font-size:21px}.nav{order:3;flex-basis:100%;height:50px;justify-content:space-between;margin-top:6px}.nav button{font-size:14px}.hero{padding:25px 0 21px;gap:19px}.unit{padding:0 16px}.unit strong{font-size:25px}.unit small{font-size:12px}.tasks{display:flex;overflow-x:auto}.tbtn{min-width:145px}.ribbon{margin-top:25px}.table{margin-top:14px}.model{grid-template-columns:1fr auto auto auto;gap:12px;padding:13px 0 18px}.model.thead{display:none}.cells{grid-row:2;grid-column:1/-1;gap:2px}.cell{height:23px}.model .name{font-size:14px}.num{font-size:12px}.num.ms{display:none}.percent{font-size:20px}.case{grid-template-columns:1fr}.answers,.codebox{padding:16px}.answers{padding-block:0}.method{grid-template-columns:1fr;gap:12px}.item{grid-template-columns:1.3fr 1fr auto;gap:6px;font-size:12px}.item span:nth-child(3),.item svg{display:none}.item span:first-child{font-size:11px}.detail{margin-top:26px}.filters .select{max-width:100%}footer{flex-wrap:wrap}.btn{font-size:12px}h2{font-size:23px}.lead{font-size:13px}.detailtop .row{gap:6px}}
+@media print{.nav,.btn,#tip{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.case{break-inside:avoid}header .top{min-height:50px}}
+
+.switch{display:flex;flex-shrink:0;gap:3px;padding:3px;background:#e8ede7;border-radius:5px}
+.switch button{padding:5px 10px;color:#4b5751;font-size:12px;border-radius:3px;font-weight:500;white-space:nowrap}
+.switch .on{background:white;color:#123e31;box-shadow:0 1px 3px #162b2020}.switch button:hover{color:var(--sea)}
+.scale{margin-top:11px;flex-wrap:wrap}.scale .lead{margin:0}.tbtn{line-height:1.28}
+@media(max-width:740px){.tasks{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.tbtn{min-width:0;padding:11px 1px;font-size:0}.tbtn .split{display:block;text-align:center;margin:0;font-size:12px}.tbtn i{display:block;font-size:10px;margin-top:3px;white-space:nowrap}.ribbon{gap:10px}.ribbon h2{font-size:20px}.switch{width:100%}.switch button{flex:1;text-align:center;padding:6px 2px;font-size:11px}.table{margin-top:16px}.dense .cell{height:16px}.legend{gap:12px}.legend .link{font-size:12px}.unit{padding-left:12px;padding-right:12px}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M0 33 11 3h7L7 33zm12 0L23 3h7L19 33zm12 0L35 3h7L31 33z"/></svg>Code Bench</div>
+<nav class="nav" aria-label="Разделы"><button data-page="results">Результаты</button><button data-page="cases">Задания</button><button data-page="method">Методика</button></nav>
+<button class="btn" id="download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Скачать CSV</button>
+</div></header>
+<main class="wrap"><div id="hero"></div><div id="view"></div><div id="detail"></div></main>
+<footer class="wrap split"><div>Code Bench &nbsp; / &nbsp; Ислам Сакалов</div><span>Анализ программного кода</span></footer>
+<div id="tip" hidden></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const {items,archived}=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ T1:['Исправление ошибок','Зачёт требует правильного типа ошибки и точного совпадения исправленной строки.'],
+ T2:['Поиск дефектов','Проверяем тип дефекта и строки, которые указала модель. В наборе 23 учебных примера.'],
+ T3:['Рефакторинг','Исправленная функция должна пройти тесты и стать проще по числу строк или размеру дерева кода.'],
+ T4:['Зависимости','Нужны все связи между файлами и точный список файлов, которые потребуется изменить.'],
+ T5:['Алгоритмы','Сравниваем описание алгоритма с эталоном и проверяем оценки времени и памяти.']
+};
+const L={python:'Python',java:'Java',cpp:'C++'},ids=Object.keys(T);
+const models=[...new Set(items.flatMap(c=>Object.keys(c.answers)))], rows=items.flatMap(c=>Object.entries(c.answers).map(([m,r])=>({c,m,r})));
+const known=items.filter(c=>Object.keys(c.answers).length),money=rows.filter(x=>x.r.cost!=null);
+const ico=d=>`<svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
+const left=ico('M12 4 6 10l6 6'),right=ico('M8 4l6 6-6 6');
+const name=m=>m.replace(/^(openai|gigachat|local):/,'').replace(/-Instruct-Q4_K_M$/,'').replace('Qwen2.5-Coder-','Qwen2.5 Coder ').replace('GigaChat-2-Pro','GigaChat 2 Pro');
+const variant=m=>m.includes('Q4_K_M')?'Instruct · Q4_K_M':(/^openai:/.test(m)?'OpenAI':/^gigachat:/.test(m)?'Сбер':'Локальная модель');
+let metric='both',section='results',task=known[0]?.t||'T1',chosen=known[0]||items[0],pool=[],page=0,search='',topic='',language='',state='',graphRows=[];
+const pct=n=>(100*n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const word=(n,a,b,c)=>n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c;
+const passes=r=>task==='T1'&&metric!=='both'?Boolean(r.metrics[metric]):r.ok;
+const secs=ms=>(ms/1000).toFixed(2).replace('.',',')+' с';
+function draw(){
+ $('#tip').hidden=true;
+ all('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===section));
+ const title={results:'Сравнение моделей',cases:'Банк заданий',method:'Как устроена оценка'}[section];
+ const nums=section==='cases'?[[items.length,'всего заданий'],[ids.length,'модулей'],[new Set(items.map(x=>x.l)).size,'языка']]:[[models.length,word(models.length,'модель','модели','моделей')],[known.length+' / '+items.length,'заданий в прогоне'],[rows.length,word(rows.length,'ответ','ответа','ответов')]];
+ $('#hero').innerHTML=`<div class="hero split"><div><div class="kicker">${archived?'Пилотный прогон':'Результаты запуска'}</div><h1>${title}</h1></div><div class="numbers">${nums.map(([a,b])=>`<div class="unit"><strong>${a}</strong><small>${b}</small></div>`).join('')}</div></div>`;
+ $('#detail').innerHTML='';
+ if(section==='results')overview();else if(section==='cases')cases();else method();
+}
+function overview(){
+ const scope=items.filter(c=>c.t===task),responded=scope.filter(c=>Object.keys(c.answers).length);
+ const present=models.filter(m=>scope.some(c=>c.answers[m]));
+ const shared=responded.filter(c=>present.every(m=>c.answers[m]));
+ pool=shared.length?shared:responded;
+ if(!pool.includes(chosen))chosen=pool[0];
+ const base=`<div class="tasks">${ids.map(t=>`<button class="tbtn ${task===t?'on':''}" data-t="${t}" aria-pressed="${t===task}"><span class="split"><b>${t}</b><i>${known.filter(c=>c.t===t).length} / ${items.filter(c=>c.t===t).length}</i></span>${T[t][0]}</button>`).join('')}</div>`;
+ const title=present.length===1?`Одна модель · ${pool.length} ${word(pool.length,'задание','задания','заданий')}`:shared.length?`Общая выборка · ${pool.length}`:'Нет общих заданий';
+ if(!responded.length){
+  $('#view').innerHTML=base+`<div class="empty"><h2>${T[task][0]}</h2><p class="lead">${T[task][1]}</p><p class="lead">В этом модуле ${scope.length} заданий. Ответов моделей пока нет.</p><button class="link" data-bank="${task}">Посмотреть задания →</button></div>`;
+  return;
+ }
+ graphRows=present.map(m=>{
+ const a=pool.map(c=>c.answers[m]).filter(Boolean), n=a.filter(passes).length;
+ return {m,n,len:a.length,f:n/a.length,time:a.reduce((s,x)=>s+x.ms,0)/a.length}
+ }).sort((a,b)=>b.f-a.f||a.time-b.time);
+ const cols=Math.min(pool.length>48&&innerWidth<740?18:48,pool.length);
+ let hint=archived?(task==='T1'?'Условия запуска GigaChat и Qwen различались. Выводы ограничены общей выборкой.':'В этом модуле сохранились только ответы GigaChat.'):'Время включает ожидание ответа сервера.';
+ if(present.length>1&&!shared.length)hint='Модели решали разные задания. Проценты рассчитаны по доступным ответам каждой модели.';
+ if(shared.length&&shared.length<responded.length)hint=`Показаны только ${shared.length} общих заданий из ${responded.length} с ответами.`;
+ const switcher=task==='T1'?'<div class="switch">'+Object.entries({both:'Оба условия',type_accuracy:'Тип ошибки',exact_match:'Исправление'}).map(([v,l])=>`<button data-score="${v}" class="${metric===v?'on':''}">${l}</button>`).join('')+'</div>':'';
+ const desc=task==='T1'&&metric!=='both'?(metric==='type_accuracy'?'Выделены задания, в которых модель верно назвала тип ошибки.':'Выделены задания, в которых предложенная правка совпала с эталоном.') : T[task][1];
+ $('#view').innerHTML=base+`<div class="split ribbon" ><h2>${innerWidth<740?T[task][0]:title}</h2><div class="legend"><span class="inline"><i class="dot hit"></i>Зачтено</span><span class="inline"><i class="dot miss"></i>Ошибка</span>${!shared.length?'<span class="inline"><i class="dot na"></i>Нет ответа</span>':''}<button class="link" data-bank="${task}">К заданиям →</button></div></div><div class="split scale"><p class="lead">${desc}</p>${switcher}</div>
+ <div class="table"><div class="model thead micro"><div>Модель</div><div>Каждая отметка — задание</div><div>Зачтено</div><div>Время¹</div><div>Успех</div></div>
+ ${graphRows.map(({m,n,len,f,time},j)=>`<div class="model"><div><div class="name">${safe(name(m))}</div><div class="sub">${safe(variant(m))}</div></div>
+ <div class="cells ${pool.length>48?'dense':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${pool.map((c,i)=>{
+ const r=c.answers[m],hint=safe(c.id+' · '+(r?(passes(r)?'Зачтено':'Ошибка')+' · '+secs(r.ms):'Нет ответа'));
+ return `<button data-i="${i}" data-tip="${hint}" aria-label="${hint}" class="cell ${!r?'na':passes(r)?'hit':'miss'}"></button>`
+ }).join('')}</div><div class="num">${n} / ${len}</div><div class="num ms">${secs(time)}</div><div class="percent ${f>0&&f===graphRows[0].f?'pcthi':''}">${pct(f)}</div></div>`).join('')}</div><p class="note">¹ Среднее время ответа. ${hint}</p>`;
+ detail();
+}
+function expected(c){
+ const e=c.expected;
+ if(c.t==='T1')return e.error_type+'\n'+(e.fix||'DELETE');
+ if(c.t==='T2')return e.cwe+' · '+e.lines.join(', ');
+ if(c.t==='T3')return e.reference_solution;
+ if(c.t==='T4')return e.files.join(', ')+'\n\n'+e.edges.map(a=>a.join(' → ')).join('\n');
+ return e.summary+'\n\nВремя '+e.time+' · Память '+e.space;
+}
+function why(t,r){
+ const v=r.metrics;
+ if(t==='T1')return (v.type_accuracy?'Тип определён верно':'Тип не совпал')+' · '+(v.exact_match?'Строка совпала':'Правка не совпала');
+ if(t==='T2')return (v.cwe_accuracy?'Класс совпал':'Класс не совпал')+' · Полнота '+pct(v.line_recall)+' · Точность '+pct(v.line_precision);
+ if(t==='T3')return r.ok?'Все тесты пройдены, функция стала проще.':v.tests_pass?'Тесты пройдены, упрощения нет.':'Функциональная проверка не пройдена.';
+ if(t==='T4')return 'Найдено файлов '+pct(v.file_recall)+' · Связей '+pct(v.edge_recall)+' · Точность по файлам '+pct(v.file_precision);
+ return 'ROUGE-L '+v.rouge_l.toFixed(2)+' · Время '+(v.time_accuracy?'✓':'×')+' · Память '+(v.space_accuracy?'✓':'×');
+}
+function detail(){
+ const c=chosen,i=pool.indexOf(c);
+ if(!c||i<0){$('#detail').innerHTML='';return}
+ all('.cell').forEach(el=>el.classList.toggle('pick',Number(el.dataset.i)===i));
+ let ans=Object.entries(c.answers);
+ const code=c.code.split('\n').map((x,i)=>`<span class="line"><span class="ln">${i+1}</span><span>${safe(x).replace(/\b(if|else|elif|def|from|import|return|try|except|class|static|int|void|for|in|while|public|private|throw|new|const)\b/g,'<b class="word">$1</b>')}</span></span>`).join('');
+ $('#detail').innerHTML=`<section class="detail"><div class="split detailtop"><h2>Разбор задания</h2><div class="row"><button id="prev" class="btn sq" aria-label="Назад" ${i===0?'disabled':''}>${left}</button><span class="fine">${i+1} из ${pool.length}</span><button class="btn sq" aria-label="Вперёд" id="next" ${i+1>=pool.length?'disabled':''}>${right}</button></div></div>
+ <div class="case"><div class="codebox"><div class="split"><span class="caseid">${safe(c.id)}</span><span class="micro">${safe(L[c.l]||c.l)}</span></div>${c.question?`<p class="question">${safe(c.question)}</p>`:''}<pre class="listing">${code}</pre><div class="gold"><div class="micro">Эталон</div><pre>${safe(expected(c))}</pre></div></div>
+ <div class="answers">${ans.length?ans.map(([m,r])=>`<div class="answer"><div class="split"><span class="name">${safe(name(m))}</span><span class="badge ${r.ok?'':'fail'}">${r.ok?'✓ Зачтено':'× Ошибка'} &nbsp; <span class="fine">${secs(r.ms)}</span></span></div><pre>${safe(r.text||'Пустой ответ')}</pre><p class="why">${why(c.t,r)}</p></div>`).join(''):`<div class="answer"><h3>${T[c.t][0]}</h3><p class="lead">${T[c.t][1]}</p><p class="lead">Ответы ещё не получены.</p></div>`}</div></div></section>`;
+}
+
+function cases(){
+ $('#view').innerHTML=`<div class="filters"><input type="search" id="query" aria-label="Поиск" placeholder="Поиск по коду или номеру задания" value="${safe(search)}"><select id="topic" class="select" aria-label="Модуль"><option value="">Все модули</option>${ids.map(t=>`<option value="${t}">${t} · ${T[t][0]}</option>`).join('')}</select><select id="language" class="select" aria-label="Язык"><option value="">Все языки</option>${Object.entries(L).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select id="state" class="select" aria-label="Статус"><option value="">Все задания</option><option value="yes">С ответами</option><option value="no">Без ответов</option><option value="fail">Все ошиблись</option><option value="diff">Разные оценки</option></select></div><div id="list"></div>`;
+ $('#topic').value=topic;$('#language').value=language;$('#state').value=state;
+ $('.filters').oninput=()=>{topic=$('#topic').value;language=$('#language').value;state=$('#state').value;search=$('#query').value;page=0;updateList()};
+ updateList();
+}
+function updateList(){
+ pool=items.filter(c=>{
+  const a=Object.values(c.answers);
+  return (!topic||topic===c.t)&&(!language||language===c.l)&&(!search||(c.id+' '+c.code).toLowerCase().includes(search.toLowerCase()))&&(!state||{yes:a.length,no:!a.length,fail:a.length&&a.every(r=>!r.ok),diff:a.some(r=>r.ok)&&a.some(r=>!r.ok)}[state]);
+ });
+ if(!pool.includes(chosen)||Math.floor(pool.indexOf(chosen)/8)!==page)chosen=pool[page*8];
+ $('#list').innerHTML=`<div class="index">${pool.slice(page*8,(page+1)*8).map((c,i)=>{
+ const a=Object.values(c.answers);
+ return `<button class="item ${chosen===c?'selected':''}" data-row="${page*8+i}"><span>${safe(c.id)}</span><span>${T[c.t][0]}</span><span>${L[c.l]}</span><span class="muted">${a.length?'Зачёт '+a.filter(r=>r.ok).length+' из '+a.length:'Нет ответа'}</span>${right}</button>`;
+ }).join('')}</div><div class="split page"><span class="muted">${pool.length?`${page*8+1}–${Math.min(pool.length,(page+1)*8)} из ${pool.length}`:'Совпадений нет'}</span><div class="row"><button id="back" class="btn sq" aria-label="Предыдущая страница" ${page?'':'disabled'}>${left}</button><button id="forward" class="btn sq" aria-label="Следующая страница" ${(page+1)*8>=pool.length?'disabled':''}>${right}</button></div></div>`;
+ detail();
+}
+function method(){
+ const colors=['#006b56','#e39762','#708d9b','#9e9a6b','#baa3c7'];
+ $('#view').innerHTML=`<div class="method"><h2>Состав набора</h2><div><h3>${items.length} заданий на трёх языках</h3><div class="meter">${ids.map((t,i)=>`<i style="width:${100*items.filter(c=>c.t===t).length/items.length}%;background:${colors[i]}"></i>`).join('')}</div><p>${Object.entries(L).map(([k,l])=>l+' — '+items.filter(c=>c.l===k).length).join(' &nbsp; · &nbsp; ')}</p><p class="muted">Java и C++ представлены только в первом модуле. Поэтому мы сравниваем результаты отдельно по каждому виду задания.</p></div></div>
+ ${ids.map((t,i)=>`<div class="method"><h3><span style="color:${colors[i]}">${t}</span> &nbsp; ${T[t][0]}</h3><div><p>${T[t][1]}</p><p class="muted">${[
+ 'Внешние пробелы не учитываются. Решения с тем же смыслом могут не совпасть с эталонной строкой.',
+ 'Для зачёта нужен подходящий класс CWE и все отмеченные в эталоне строки. Как минимум половина указанных моделью строк должна быть верной.',
+ 'Тесты новых решений выполняются в Docker. При повторном просмотре сохранённых результатов код модели не запускается.',
+ 'Граф показывает, какой файл вызывает функцию из другого файла. Для изменения сигнатуры в этих примерах достаточно обновить определение и прямые вызовы.',
+ 'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Для пилота выбран порог 0,25. Оценки времени и памяти должны совпасть с эталоном.'
+ ][i]}</p><button class="link" data-bank="${t}">Все задания модуля (${items.filter(c=>c.t===t).length}) →</button></div></div>`).join('')}
+ <div class="method"><h2>Сравнение</h2><div><p>${archived?'GigaChat и две локальные версии Qwen отвечали на 41 общее задание. Параметры запуска различались. В этом пилоте GPT не участвовал.':'Для сравнения в каждом модуле выбираются задания, на которые ответили все представленные в нём модели.'}</p><p>Чтобы оценить разброс разницы между моделями, программа 5 000 раз выбирает пары ответов с возвращением. Интервалы для каждой пары приведены в отчёте Markdown.</p><div class="stack">${models.map(m=>`<span class="caseid">${safe(m)}</span>`).join('')}</div></div></div>
+ <div class="method"><h2>Расходы</h2><div>${money.length?`По ${money.length} ответам с известной стоимостью получено $${money.reduce((s,x)=>s+x.r.cost,0).toFixed(6)}. Остальные ответы в сумму не входят.`:'Данных для расчёта стоимости нет. Отсутствие тарифа или числа токенов не означает нулевую стоимость.'}</div></div>`;
+}
+function download(){
+ const data=[['Модуль','Задание','Язык','Модель','Зачёт','Время (мс)','Стоимость (USD)'],...rows.map(({c,m,r})=>[c.t,c.id,L[c.l],m,Number(r.ok),r.ms,r.cost??''])];
+ const csv=data.map(a=>a.map(v=>'"'+String(v).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='code-bench.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function pick(i,go){
+ if(!pool[i])return;
+ chosen=pool[i];
+ if(section==='cases'){page=Math.floor(i/8);updateList()}else detail();
+ if(go)$('#detail').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.page||d.bank){section=d.page||'cases';page=0;language=state=search='';topic=d.bank||'';chosen=null;draw();window.scrollTo(0,0)}
+ else if(d.score){metric=d.score;overview()}
+ else if(d.t){metric='both';let pos=$('.tasks').scrollLeft;task=d.t;draw();$('.tasks').scrollLeft=pos;$('.tbtn.on').scrollIntoView({block:'nearest',inline:'nearest'})}
+ else if(d.i!=null||d.row!=null){$('#tip').hidden=true;pick(Number(d.i??d.row),true)}
+ else if(b.id==='prev'||b.id==='next')pick(pool.indexOf(chosen)+(b.id==='next'?1:-1),false);
+ else if(b.id==='back'||b.id==='forward'){page+=b.id==='back'?-1:1;updateList()}
+ else if(b.id==='download')download();
+});
+document.addEventListener('pointermove',e=>{
+ const node=e.target.closest('[data-tip]'),el=$('#tip');
+ if(!node||e.pointerType==='touch'){el.hidden=true;return}
+ el.textContent=node.dataset.tip;el.hidden=false;el.style.left=Math.max(2,Math.min(innerWidth-el.offsetWidth-8,e.clientX+10))+'px';el.style.top=Math.max(4,e.clientY-45)+'px';
+});
+window.addEventListener('scroll',()=>$('#tip').hidden=true);
+draw();
+</script></body></html>
+

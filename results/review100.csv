@@ -1,0 +1,1894 @@
+﻿case_id,task,language,prompt,context,expected,reviewer,date,verdict,comment
+T1-cpp-6ac823bc4c4602,T1,cpp,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+cpp
+void show() {
+    for (int i = 0; i < V; i++ {
+        cout << i << ""  -  "" << MST_Array[i].near << ""\t""
+             << graph[i][MST_Array[i].near] << ""\n"";
+    }
+}","{""snippet"": ""void show() {\n    for (int i = 0; i < V; i++ {\n        cout << i << \""  -  \"" << MST_Array[i].near << \""\\t\""\n             << graph[i][MST_Array[i].near] << \""\\n\"";\n    }\n}"", ""source"": ""https://github.com/TheAlgorithms/C-Plus-Plus/blob/51625c11398caaa4ebcecf14e1f4e49dc1c9088e/greedy_algorithms/prims_minimum_spanning_tree.cpp#L52"", ""domain"": ""algorithms"", ""pattern"": ""parenthesis"", ""changed_line"": 2, ""license_file"": ""licenses/C-Plus-Plus.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""for (int i = 0; i < V; i++) {""}",,,,
+T1-python-b77f1814e31b47,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def decorator(f: T_error_handler) -> T_error_handler
+    def from_blueprint(state: BlueprintSetupState) -> None:
+        state.app.errorhandler(code)(f)
+
+    self.record_once(from_blueprint)
+    return f","{""snippet"": ""def decorator(f: T_error_handler) -> T_error_handler\n    def from_blueprint(state: BlueprintSetupState) -> None:\n        state.app.errorhandler(code)(f)\n\n    self.record_once(from_blueprint)\n    return f"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/sansio/blueprints.py#L663"", ""domain"": ""web"", ""pattern"": ""colon"", ""changed_line"": 1, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""def decorator(f: T_error_handler) -> T_error_handler:""}",,,,
+T1-py-0013,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+for i in 5:
+    print(i)
+```
+","{""snippet"": ""for i in 5:\n    print(i)"", ""source"": ""handcrafted"", ""error_kind"": ""runtime"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""for i in range(5):""}",,,,
+T1-python-974fa4c440f7ff,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def _score_samples(self, X):
+    """"""Private version of score_samples without input validation.
+
+    Input validation would remove feature names, so we disable it.
+    """"""
+    # Code structure from ForestClassifier/predict_proba
+
+    check_is_fitted(self
+
+    # Take the opposite of the scores as bigger is better (here less abnormal)
+    return -self._compute_chunked_score_samples(X)","{""snippet"": ""def _score_samples(self, X):\n    \""\""\""Private version of score_samples without input validation.\n\n    Input validation would remove feature names, so we disable it.\n    \""\""\""\n    # Code structure from ForestClassifier/predict_proba\n\n    check_is_fitted(self\n\n    # Take the opposite of the scores as bigger is better (here less abnormal)\n    return -self._compute_chunked_score_samples(X)"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/ensemble/_iforest.py#L525"", ""domain"": ""ml"", ""pattern"": ""parenthesis"", ""changed_line"": 8, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""check_is_fitted(self)""}",,,,
+T1-python-4a305e5458c435,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def predict(self, X):
+    """"""Perform classification on an array of test vectors `X`.
+
+    The predicted class `C` for each sample in `X` is returned.
+
+    Parameters
+    ----------
+    X : {array-like, sparse matrix} of shape (n_samples, n_features)
+        Input data.
+
+    Returns
+    -------
+    y_pred : ndarray of shape (n_samples,)
+        The predicted classes.
+    """"""
+    check_is_fitted(self)
+    if np.isclose(self.class_prior_, 1 / len(self.classes_)).all():
+        # `validate_data` is called here since we are not calling `super()`
+        ensure_all_finite = (
+            ""allow-nan"" if get_tags(self).input_tags.allow_nan else True
+        )
+        X = validate_data(
+            self,
+            X,
+            ensure_all_finite=ensure_all_finite,
+            accept_sparse=""csr"",
+            reset=False,
+        )
+        return self.classes_[
+            pairwise_distances_argmin(X, self.centroids_, metric=self.metric)
+        ]
+    else
+        return super().predict(X)","{""snippet"": ""def predict(self, X):\n    \""\""\""Perform classification on an array of test vectors `X`.\n\n    The predicted class `C` for each sample in `X` is returned.\n\n    Parameters\n    ----------\n    X : {array-like, sparse matrix} of shape (n_samples, n_features)\n        Input data.\n\n    Returns\n    -------\n    y_pred : ndarray of shape (n_samples,)\n        The predicted classes.\n    \""\""\""\n    check_is_fitted(self)\n    if np.isclose(self.class_prior_, 1 / len(self.classes_)).all():\n        # `validate_data` is called here since we are not calling `super()`\n        ensure_all_finite = (\n            \""allow-nan\"" if get_tags(self).input_tags.allow_nan else True\n        )\n        X = validate_data(\n            self,\n            X,\n            ensure_all_finite=ensure_all_finite,\n            accept_sparse=\""csr\"",\n            reset=False,\n        )\n        return self.classes_[\n            pairwise_distances_argmin(X, self.centroids_, metric=self.metric)\n        ]\n    else\n        return super().predict(X)"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/neighbors/_nearest_centroid.py#L270"", ""domain"": ""ml"", ""pattern"": ""colon"", ""changed_line"": 32, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""else:""}",,,,
+T1-python-96a77216f6d9ab,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def check_matplotlib_support(caller_name):
+    """"""Raise ImportError with detailed error message if mpl is not installed.
+
+    Plot utilities like any of the Display's plotting functions should lazily import
+    matplotlib and call this helper before any computation.
+
+    Parameters
+    ----------
+    caller_name : str
+        The name of the caller that requires matplotlib.
+    """"""
+    try:
+        import matplotlib  # noqa: F401
+    except ImportError as e
+        raise ImportError(
+            f""{caller_name} requires matplotlib. You can install matplotlib with ""
+            ""`pip install matplotlib`""
+        ) from e","{""snippet"": ""def check_matplotlib_support(caller_name):\n    \""\""\""Raise ImportError with detailed error message if mpl is not installed.\n\n    Plot utilities like any of the Display's plotting functions should lazily import\n    matplotlib and call this helper before any computation.\n\n    Parameters\n    ----------\n    caller_name : str\n        The name of the caller that requires matplotlib.\n    \""\""\""\n    try:\n        import matplotlib  # noqa: F401\n    except ImportError as e\n        raise ImportError(\n            f\""{caller_name} requires matplotlib. You can install matplotlib with \""\n            \""`pip install matplotlib`\""\n        ) from e"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/utils/_optional_dependencies.py#L5"", ""domain"": ""ml"", ""pattern"": ""colon"", ""changed_line"": 14, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""except ImportError as e:""}",,,,
+T1-python-12fe142e168ab8,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def wsgi_errors_stream() -> t.TextIO
+    """"""Find the most appropriate error stream for the application. If a request
+    is active, log to ``wsgi.errors``, otherwise use ``sys.stderr``.
+
+    If you configure your own :class:`logging.StreamHandler`, you may want to
+    use this for the stream. If you are using file or dict configuration and
+    can't import this directly, you can refer to it as
+    ``ext://flask.logging.wsgi_errors_stream``.
+    """"""
+    if request:
+        return request.environ[""wsgi.errors""]  # type: ignore[no-any-return]
+
+    return sys.stderr","{""snippet"": ""def wsgi_errors_stream() -> t.TextIO\n    \""\""\""Find the most appropriate error stream for the application. If a request\n    is active, log to ``wsgi.errors``, otherwise use ``sys.stderr``.\n\n    If you configure your own :class:`logging.StreamHandler`, you may want to\n    use this for the stream. If you are using file or dict configuration and\n    can't import this directly, you can refer to it as\n    ``ext://flask.logging.wsgi_errors_stream``.\n    \""\""\""\n    if request:\n        return request.environ[\""wsgi.errors\""]  # type: ignore[no-any-return]\n\n    return sys.stderr"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/logging.py#L16"", ""domain"": ""web"", ""pattern"": ""colon"", ""changed_line"": 1, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""def wsgi_errors_stream() -> t.TextIO:""}",,,,
+T1-python-43d548cb79870d,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def teardown_app_request(self, f: T_teardown) -> T_teardown:
+    """"""Like :meth:`teardown_request`, but after every request, not only those
+    handled by the blueprint. Equivalent to :meth:`.Flask.teardown_request`.
+    """"""
+    self.record_once(
+        lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f
+    )
+    return f","{""snippet"": ""def teardown_app_request(self, f: T_teardown) -> T_teardown:\n    \""\""\""Like :meth:`teardown_request`, but after every request, not only those\n    handled by the blueprint. Equivalent to :meth:`.Flask.teardown_request`.\n    \""\""\""\n    self.record_once(\n        lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f\n    )\n    return f"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/sansio/blueprints.py#L634"", ""domain"": ""web"", ""pattern"": ""parenthesis"", ""changed_line"": 6, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f)""}",,,,
+T1-java-50f98b6f26e538,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+java
+static int extractNumericValueFromBitArray(BitArray information, int pos, int bits) {
+    int value = 0;
+    for (int i = 0; i < bits; ++i) {
+      if (information.get(pos + i)) {
+        value |= 1 << (bits - i - 1);
+      }
+    }
+
+    return value
+  }","{""snippet"": ""static int extractNumericValueFromBitArray(BitArray information, int pos, int bits) {\n    int value = 0;\n    for (int i = 0; i < bits; ++i) {\n      if (information.get(pos + i)) {\n        value |= 1 << (bits - i - 1);\n      }\n    }\n\n    return value\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/oned/rss/expanded/decoders/GeneralAppIdDecoder.java#L107"", ""domain"": ""imaging"", ""pattern"": ""semicolon"", ""changed_line"": 9, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""return value;""}",,,,
+T1-python-2dad14c04db2bb,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def record_once(self, func: DeferredSetupFunction) -> None:
+    """"""Works like :meth:`record` but wraps the function in another
+    function that will ensure the function is only called once.  If the
+    blueprint is registered a second time on the application, the
+    function passed is not called.
+    """"""
+
+    def wrapper(state: BlueprintSetupState) -> None:
+        if state.first_registration
+            func(state)
+
+    self.record(update_wrapper(wrapper, func))","{""snippet"": ""def record_once(self, func: DeferredSetupFunction) -> None:\n    \""\""\""Works like :meth:`record` but wraps the function in another\n    function that will ensure the function is only called once.  If the\n    blueprint is registered a second time on the application, the\n    function passed is not called.\n    \""\""\""\n\n    def wrapper(state: BlueprintSetupState) -> None:\n        if state.first_registration\n            func(state)\n\n    self.record(update_wrapper(wrapper, func))"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/sansio/blueprints.py#L233"", ""domain"": ""web"", ""pattern"": ""colon"", ""changed_line"": 9, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""if state.first_registration:""}",,,,
+T1-cpp-976fc616272ae1,T1,cpp,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+cpp
+uint64_t mod_division(uint64_t a, uint64_t b, uint64_t p) {
+    uint64_t inverse = power(b, p - 2, p) % p;  /// Calculate the inverse of b
+    uint64_t result =
+        ((a % p) * (inverse % p)) % p;  /// Calculate the final result
+    return result
+}","{""snippet"": ""uint64_t mod_division(uint64_t a, uint64_t b, uint64_t p) {\n    uint64_t inverse = power(b, p - 2, p) % p;  /// Calculate the inverse of b\n    uint64_t result =\n        ((a % p) * (inverse % p)) % p;  /// Calculate the final result\n    return result\n}"", ""source"": ""https://github.com/TheAlgorithms/C-Plus-Plus/blob/51625c11398caaa4ebcecf14e1f4e49dc1c9088e/math/modular_division.cpp#L75"", ""domain"": ""algorithms"", ""pattern"": ""semicolon"", ""changed_line"": 5, ""license_file"": ""licenses/C-Plus-Plus.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""return result;""}",,,,
+T1-python-321b5cd742043a,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def pid_exists(pid):
+    """"""Check whether pid exists in the current process table.""""""
+    if pid == 0
+        # According to ""man 2 kill"" PID 0 has a special meaning:
+        # it refers to <<every process in the process group of the
+        # calling process>> so we don't want to go any further.
+        # If we get here it means this UNIX platform *does* have
+        # a process with id 0.
+        return True
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        # EPERM clearly means there's a process to deny access to
+        return True
+    # According to ""man 2 kill"" possible error values are
+    # (EINVAL, EPERM, ESRCH)
+    else:
+        return True","{""snippet"": ""def pid_exists(pid):\n    \""\""\""Check whether pid exists in the current process table.\""\""\""\n    if pid == 0\n        # According to \""man 2 kill\"" PID 0 has a special meaning:\n        # it refers to <<every process in the process group of the\n        # calling process>> so we don't want to go any further.\n        # If we get here it means this UNIX platform *does* have\n        # a process with id 0.\n        return True\n    try:\n        os.kill(pid, 0)\n    except ProcessLookupError:\n        return False\n    except PermissionError:\n        # EPERM clearly means there's a process to deny access to\n        return True\n    # According to \""man 2 kill\"" possible error values are\n    # (EINVAL, EPERM, ESRCH)\n    else:\n        return True"", ""source"": ""https://github.com/giampaolo/psutil/blob/6cd3813ef66d6f71b7cad24f8d2a731b5a2ee50c/psutil/_psposix.py#L29"", ""domain"": ""system"", ""pattern"": ""colon"", ""changed_line"": 3, ""license_file"": ""licenses/psutil.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""if pid == 0:""}",,,,
+T1-py-0017,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+import sys
+print('hi')
+```
+","{""snippet"": ""import sys\nprint('hi')"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""unused-import"", ""fix"": """"}",,,,
+T1-py-0016,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def weight(x):
+    return len(x)
+
+box = {}
+w = wieght(box)
+```
+","{""snippet"": ""def weight(x):\n    return len(x)\n\nbox = {}\nw = wieght(box)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""w = weight(box)""}",,,,
+T1-python-e0111eeb8f01b2,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def _merge_blueprint_funcs(self, app: App, name: str) -> None:
+    def extend(
+        bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
+        parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
+    ) -> None:
+        for key, values in bp_dict.items():
+            key = name if key is None else f""{name}.{key}""
+            parent_dict[key].extend(values)
+
+    for key, value in self.error_handler_spec.items():
+        key = name if key is None else f""{name}.{key}""
+        value = defaultdict(
+            dict,
+            {
+                code: {exc_class: func for exc_class, func in code_values.items()}
+                for code, code_values in value.items()
+            },
+        )
+        app.error_handler_spec[key] = value
+
+    for endpoint, func in self.view_functions.items()
+        app.view_functions[endpoint] = func
+
+    extend(self.before_request_funcs, app.before_request_funcs)
+    extend(self.after_request_funcs, app.after_request_funcs)
+    extend(
+        self.teardown_request_funcs,
+        app.teardown_request_funcs,
+    )
+    extend(self.url_default_functions, app.url_default_functions)
+    extend(self.url_value_preprocessors, app.url_value_preprocessors)
+    extend(self.template_context_processors, app.template_context_processors)","{""snippet"": ""def _merge_blueprint_funcs(self, app: App, name: str) -> None:\n    def extend(\n        bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],\n        parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],\n    ) -> None:\n        for key, values in bp_dict.items():\n            key = name if key is None else f\""{name}.{key}\""\n            parent_dict[key].extend(values)\n\n    for key, value in self.error_handler_spec.items():\n        key = name if key is None else f\""{name}.{key}\""\n        value = defaultdict(\n            dict,\n            {\n                code: {exc_class: func for exc_class, func in code_values.items()}\n                for code, code_values in value.items()\n            },\n        )\n        app.error_handler_spec[key] = value\n\n    for endpoint, func in self.view_functions.items()\n        app.view_functions[endpoint] = func\n\n    extend(self.before_request_funcs, app.before_request_funcs)\n    extend(self.after_request_funcs, app.after_request_funcs)\n    extend(\n        self.teardown_request_funcs,\n        app.teardown_request_funcs,\n    )\n    extend(self.url_default_functions, app.url_default_functions)\n    extend(self.url_value_preprocessors, app.url_value_preprocessors)\n    extend(self.template_context_processors, app.template_context_processors)"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/sansio/blueprints.py#L379"", ""domain"": ""web"", ""pattern"": ""colon"", ""changed_line"": 21, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""for endpoint, func in self.view_functions.items():""}",,,,
+T1-python-61db6d0a8286ce,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def reconstruction_error(self):
+    """"""Compute the reconstruction error for the embedding.
+
+    Returns
+    -------
+    reconstruction_error : float
+        Reconstruction error.
+
+    Notes
+    -----
+    The cost function of an isomap embedding is
+
+    ``E = frobenius_norm[K(D) - K(D_fit)] / n_samples``
+
+    Where D is the matrix of distances for the input data X,
+    D_fit is the matrix of distances for the output embedding X_fit,
+    and K is the isomap kernel:
+
+    ``K(D) = -0.5 * (I - 1/n_samples) * D^2 * (I - 1/n_samples)``
+    """"""
+    G = -0.5 * self.dist_matrix_**2
+    G_center = KernelCenterer().fit_transform(G
+    evals = self.kernel_pca_.eigenvalues_
+    return np.sqrt(np.sum(G_center**2) - np.sum(evals**2)) / G.shape[0]","{""snippet"": ""def reconstruction_error(self):\n    \""\""\""Compute the reconstruction error for the embedding.\n\n    Returns\n    -------\n    reconstruction_error : float\n        Reconstruction error.\n\n    Notes\n    -----\n    The cost function of an isomap embedding is\n\n    ``E = frobenius_norm[K(D) - K(D_fit)] / n_samples``\n\n    Where D is the matrix of distances for the input data X,\n    D_fit is the matrix of distances for the output embedding X_fit,\n    and K is the isomap kernel:\n\n    ``K(D) = -0.5 * (I - 1/n_samples) * D^2 * (I - 1/n_samples)``\n    \""\""\""\n    G = -0.5 * self.dist_matrix_**2\n    G_center = KernelCenterer().fit_transform(G\n    evals = self.kernel_pca_.eigenvalues_\n    return np.sqrt(np.sum(G_center**2) - np.sum(evals**2)) / G.shape[0]"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/manifold/_isomap.py#L307"", ""domain"": ""ml"", ""pattern"": ""parenthesis"", ""changed_line"": 22, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""G_center = KernelCenterer().fit_transform(G)""}",,,,
+T1-python-7e25566bb25ae1,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+python
+def _get_feature_index(fx, feature_names=None):
+    """"""Get feature index.
+
+    Parameters
+    ----------
+    fx : int or str
+        Feature index or name.
+
+    feature_names : list of str, default=None
+        All feature names from which to search the indices.
+
+    Returns
+    -------
+    idx : int
+        Feature index.
+    """"""
+    if isinstance(fx, str):
+        if feature_names is None:
+            raise ValueError(
+                f""Cannot plot partial dependence for feature {fx!r} since ""
+                ""the list of feature names was not provided, neither as ""
+                ""column names of a pandas data-frame nor via the feature_names ""
+                ""parameter.""
+            )
+        try:
+            return feature_names.index(fx)
+        except ValueError as e
+            raise ValueError(f""Feature {fx!r} not in feature_names"") from e
+    return fx","{""snippet"": ""def _get_feature_index(fx, feature_names=None):\n    \""\""\""Get feature index.\n\n    Parameters\n    ----------\n    fx : int or str\n        Feature index or name.\n\n    feature_names : list of str, default=None\n        All feature names from which to search the indices.\n\n    Returns\n    -------\n    idx : int\n        Feature index.\n    \""\""\""\n    if isinstance(fx, str):\n        if feature_names is None:\n            raise ValueError(\n                f\""Cannot plot partial dependence for feature {fx!r} since \""\n                \""the list of feature names was not provided, neither as \""\n                \""column names of a pandas data-frame nor via the feature_names \""\n                \""parameter.\""\n            )\n        try:\n            return feature_names.index(fx)\n        except ValueError as e\n            raise ValueError(f\""Feature {fx!r} not in feature_names\"") from e\n    return fx"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/inspection/_pd_utils.py#L40"", ""domain"": ""ml"", ""pattern"": ""colon"", ""changed_line"": 27, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""except ValueError as e:""}",,,,
+T1-java-2376e0ed32b6f6,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+java
+private static void embedPositionDetectionPattern(int xStart, int yStart, ByteMatrix matrix) {
+    for (int y = 0; y < 7; ++y) {
+      int[] patternY = POSITION_DETECTION_PATTERN[y];
+      for (int x = 0; x < 7; ++x) {
+        matrix.set(xStart + x, yStart + y, patternY[x])
+      }
+    }
+  }","{""snippet"": ""private static void embedPositionDetectionPattern(int xStart, int yStart, ByteMatrix matrix) {\n    for (int y = 0; y < 7; ++y) {\n      int[] patternY = POSITION_DETECTION_PATTERN[y];\n      for (int x = 0; x < 7; ++x) {\n        matrix.set(xStart + x, yStart + y, patternY[x])\n      }\n    }\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/qrcode/encoder/MatrixUtil.java#L415"", ""domain"": ""imaging"", ""pattern"": ""semicolon"", ""changed_line"": 5, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""matrix.set(xStart + x, yStart + y, patternY[x]);""}",,,,
+T1-cpp-135961a67afa21,T1,cpp,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+TYPE: <class>
+FIX: <single corrected line>
+cpp
+int _get_k_th(int &x, int k) {
+        if (k <= size[childs[x][0]]) {
+            return _get_k_th(childs[x][0], k);
+        }
+        k -= size[childs[x][0]] + cnt[x];
+        if (k <= 0 {
+            return key[x];
+        }
+        return _get_k_th(childs[x][1], k);
+    }","{""snippet"": ""int _get_k_th(int &x, int k) {\n        if (k <= size[childs[x][0]]) {\n            return _get_k_th(childs[x][0], k);\n        }\n        k -= size[childs[x][0]] + cnt[x];\n        if (k <= 0 {\n            return key[x];\n        }\n        return _get_k_th(childs[x][1], k);\n    }"", ""source"": ""https://github.com/TheAlgorithms/C-Plus-Plus/blob/51625c11398caaa4ebcecf14e1f4e49dc1c9088e/data_structures/treap.cpp#L139"", ""domain"": ""algorithms"", ""pattern"": ""parenthesis"", ""changed_line"": 6, ""license_file"": ""licenses/C-Plus-Plus.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""if (k <= 0) {""}",,,,
+T1-py-0014,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+items = [1, 2]
+n = lenght(items)
+```
+","{""snippet"": ""items = [1, 2]\nn = lenght(items)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""n = len(items)""}",,,,
+T2-py-0018,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def ping(host):
+4|     os.system(""ping -c 1 "" + host)
+```
+","{""snippet"": ""import os\n\ndef ping(host):\n    os.system(\""ping -c 1 \"" + host)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-77""]}","{""lines"": [4], ""cwe"": ""CWE-78"", ""cause"": ""The host value is passed to os.system unescaped, allowing command injection.""}",,,,
+T2-py-0007,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import random
+2| import string
+3|
+4| def new_session_token():
+5|     alphabet = string.ascii_letters + string.digits
+6|     return """".join(random.choice(alphabet) for _ in range(32))
+```
+","{""snippet"": ""import random\nimport string\n\ndef new_session_token():\n    alphabet = string.ascii_letters + string.digits\n    return \""\"".join(random.choice(alphabet) for _ in range(32))"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-330""]}","{""lines"": [6], ""cwe"": ""CWE-338"", ""cause"": ""Session tokens come from the non-cryptographic random module and are predictable.""}",,,,
+T2-py-0021,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| USERS = {""alice"": None}
+2|
+3| def email_of(name):
+4|     user = USERS.get(name)
+5|     return user.email.lower()
+```
+","{""snippet"": ""USERS = {\""alice\"": None}\n\ndef email_of(name):\n    user = USERS.get(name)\n    return user.email.lower()"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-252""]}","{""lines"": [5], ""cwe"": ""CWE-476"", ""cause"": ""dict.get returns None for an unknown user and the attribute access then fails.""}",,,,
+T2-py-0023,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def save_key(path, key):
+4|     with open(path, ""w"") as f:
+5|         f.write(key)
+6|     os.chmod(path, 0o777)
+```
+","{""snippet"": ""import os\n\ndef save_key(path, key):\n    with open(path, \""w\"") as f:\n        f.write(key)\n    os.chmod(path, 0o777)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-276""]}","{""lines"": [6], ""cwe"": ""CWE-732"", ""cause"": ""The key file is made world-readable and writable with mode 0o777.""}",,,,
+T2-py-0014,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import yaml
+2|
+3| def read_config(path):
+4|     with open(path) as f:
+5|         return yaml.load(f, Loader=yaml.Loader)
+```
+","{""snippet"": ""import yaml\n\ndef read_config(path):\n    with open(path) as f:\n        return yaml.load(f, Loader=yaml.Loader)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-20""]}","{""lines"": [5], ""cwe"": ""CWE-502"", ""cause"": ""yaml.load without SafeLoader can construct arbitrary Python objects from the config.""}",,,,
+T2-py-0008,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| from flask import redirect, request
+2|
+3| def after_login():
+4|     target = request.args.get(""next"", ""/"")
+5|     return redirect(target)
+```
+","{""snippet"": ""from flask import redirect, request\n\ndef after_login():\n    target = request.args.get(\""next\"", \""/\"")\n    return redirect(target)"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [5], ""cwe"": ""CWE-601"", ""cause"": ""The redirect target is taken from the query string unchecked, enabling an open redirect.""}",,,,
+T2-py-0015,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import numpy as np
+2|
+3| def load_features(path):
+4|     data = np.load(path, allow_pickle=True)
+5|     return data[""features""]
+```
+","{""snippet"": ""import numpy as np\n\ndef load_features(path):\n    data = np.load(path, allow_pickle=True)\n    return data[\""features\""]"", ""source"": ""handcrafted"", ""domain"": ""ml""}","{""lines"": [4], ""cwe"": ""CWE-502"", ""cause"": ""np.load with allow_pickle=True unpickles object arrays from an untrusted file.""}",,,,
+T2-py-0009,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import requests
+2| from flask import request
+3|
+4| def preview():
+5|     url = request.args[""url""]
+6|     resp = requests.get(url, timeout=5)
+7|     return resp.text[:200]
+```
+","{""snippet"": ""import requests\nfrom flask import request\n\ndef preview():\n    url = request.args[\""url\""]\n    resp = requests.get(url, timeout=5)\n    return resp.text[:200]"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [6], ""cwe"": ""CWE-918"", ""cause"": ""The server fetches an arbitrary user-supplied URL, enabling SSRF to internal hosts.""}",,,,
+T2-py-0013,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import pickle
+2|
+3| def load_model(blob: bytes):
+4|     model = pickle.loads(blob)
+5|     return model
+```
+","{""snippet"": ""import pickle\n\ndef load_model(blob: bytes):\n    model = pickle.loads(blob)\n    return model"", ""source"": ""handcrafted"", ""domain"": ""ml""}","{""lines"": [4], ""cwe"": ""CWE-502"", ""cause"": ""pickle.loads deserializes untrusted bytes, which can execute arbitrary code.""}",,,,
+T2-py-0019,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def write_report(path, text):
+4|     if not os.path.exists(path):
+5|         with open(path, ""w"") as f:
+6|             f.write(text)
+```
+","{""snippet"": ""import os\n\ndef write_report(path, text):\n    if not os.path.exists(path):\n        with open(path, \""w\"") as f:\n            f.write(text)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-362""]}","{""lines"": [4, 5], ""cwe"": ""CWE-367"", ""cause"": ""The file is checked and then opened in two steps; it can be swapped in between (TOCTOU).""}",,,,
+T2-py-0001,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| def get_user(conn, username):
+2|     cur = conn.cursor()
+3|     cur.execute(f""SELECT * FROM users WHERE name = '{username}'"")
+4|     return cur.fetchone()
+```
+","{""snippet"": ""def get_user(conn, username):\n    cur = conn.cursor()\n    cur.execute(f\""SELECT * FROM users WHERE name = '{username}'\"")\n    return cur.fetchone()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [3], ""cwe"": ""CWE-89"", ""cause"": ""User input is concatenated into the SQL query via an f-string, allowing SQL injection.""}",,,,
+T2-py-0003,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2| from flask import request
+3|
+4| BASE_DIR = ""/srv/uploads""
+5|
+6| def download():
+7|     name = request.args[""file""]
+8|     path = os.path.join(BASE_DIR, name)
+9|     with open(path, ""rb"") as f:
+10|         return f.read()
+```
+","{""snippet"": ""import os\nfrom flask import request\n\nBASE_DIR = \""/srv/uploads\""\n\ndef download():\n    name = request.args[\""file\""]\n    path = os.path.join(BASE_DIR, name)\n    with open(path, \""rb\"") as f:\n        return f.read()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [8], ""cwe"": ""CWE-22"", ""cause"": ""The filename from the request is joined to the base directory without normalization, so '../' escapes it.""}",,,,
+T2-py-0022,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import tempfile
+2|
+3| def save_tmp(data):
+4|     path = tempfile.mktemp()
+5|     with open(path, ""w"") as f:
+6|         f.write(data)
+7|     return path
+```
+","{""snippet"": ""import tempfile\n\ndef save_tmp(data):\n    path = tempfile.mktemp()\n    with open(path, \""w\"") as f:\n        f.write(data)\n    return path"", ""source"": ""handcrafted"", ""domain"": ""system""}","{""lines"": [4], ""cwe"": ""CWE-377"", ""cause"": ""tempfile.mktemp returns a predictable name that another process can create first.""}",,,,
+T2-py-0006,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import hashlib
+2|
+3| def store_password(db, user, password):
+4|     digest = hashlib.md5(password.encode()).hexdigest()
+5|     db.save(user, digest)
+```
+","{""snippet"": ""import hashlib\n\ndef store_password(db, user, password):\n    digest = hashlib.md5(password.encode()).hexdigest()\n    db.save(user, digest)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-328"", ""CWE-327"", ""CWE-759""]}","{""lines"": [4], ""cwe"": ""CWE-916"", ""cause"": ""Passwords are hashed with fast unsalted MD5, which is trivially brute-forced.""}",,,,
+T2-py-0005,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import psycopg2
+2|
+3| DB_USER = ""admin""
+4| DB_PASSWORD = ""Sup3rSecret!""
+5|
+6| def connect():
+7|     return psycopg2.connect(user=DB_USER, password=DB_PASSWORD)
+```
+","{""snippet"": ""import psycopg2\n\nDB_USER = \""admin\""\nDB_PASSWORD = \""Sup3rSecret!\""\n\ndef connect():\n    return psycopg2.connect(user=DB_USER, password=DB_PASSWORD)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-259""]}","{""lines"": [4], ""cwe"": ""CWE-798"", ""cause"": ""The database password is hardcoded in the source code.""}",,,,
+T2-py-0012,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import requests
+2|
+3| def fetch_rates():
+4|     resp = requests.get(""https://api.example.com/rates"", verify=False)
+5|     return resp.json()
+```
+","{""snippet"": ""import requests\n\ndef fetch_rates():\n    resp = requests.get(\""https://api.example.com/rates\"", verify=False)\n    return resp.json()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [4], ""cwe"": ""CWE-295"", ""cause"": ""TLS certificate verification is disabled, so the connection is open to MITM.""}",,,,
+T2-py-0002,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| def delete_order(db, order_id):
+2|     sql = ""DELETE FROM orders WHERE id = %s"" % order_id
+3|     db.execute(sql)
+4|     db.commit()
+```
+","{""snippet"": ""def delete_order(db, order_id):\n    sql = \""DELETE FROM orders WHERE id = %s\"" % order_id\n    db.execute(sql)\n    db.commit()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [2], ""cwe"": ""CWE-89"", ""cause"": ""The query is built with %-formatting instead of a parameterized query, so order_id can inject SQL.""}",,,,
+T2-py-0020,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import threading
+2|
+3| counter = 0
+4|
+5| def worker(n):
+6|     global counter
+7|     for _ in range(n):
+8|         counter += 1
+9|
+10| threads = [threading.Thread(target=worker, args=(10000,)) for _ in range(4)]
+```
+","{""snippet"": ""import threading\n\ncounter = 0\n\ndef worker(n):\n    global counter\n    for _ in range(n):\n        counter += 1\n\nthreads = [threading.Thread(target=worker, args=(10000,)) for _ in range(4)]"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-366"", ""CWE-667""]}","{""lines"": [8], ""cwe"": ""CWE-362"", ""cause"": ""Several threads update the shared counter without a lock, so increments are lost.""}",,,,
+T2-py-0017,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import subprocess
+2|
+3| def download_dataset(name):
+4|     cmd = f""wget https://data.example.com/{name}.tar.gz""
+5|     subprocess.run(cmd, shell=True, check=True)
+```
+","{""snippet"": ""import subprocess\n\ndef download_dataset(name):\n    cmd = f\""wget https://data.example.com/{name}.tar.gz\""\n    subprocess.run(cmd, shell=True, check=True)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-77""]}","{""lines"": [5], ""cwe"": ""CWE-78"", ""cause"": ""The dataset name is interpolated into a shell command run with shell=True.""}",,,,
+T2-py-0016,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| from transformers import AutoModel
+2|
+3| def load_user_model(model_name):
+4|     return AutoModel.from_pretrained(model_name, trust_remote_code=True)
+```
+","{""snippet"": ""from transformers import AutoModel\n\ndef load_user_model(model_name):\n    return AutoModel.from_pretrained(model_name, trust_remote_code=True)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-829"", ""CWE-494""]}","{""lines"": [4], ""cwe"": ""CWE-94"", ""cause"": ""trust_remote_code=True runs Python code shipped with a user-chosen model repository.""}",,,,
+T3-py-0013,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `read_first_line` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def read_first_line(path):
+    f = open(path)
+    try:
+        line = f.readline()
+    finally:
+        f.close()
+    return line.rstrip(""\n"")
+```
+","{""snippet"": ""def read_first_line(path):\n    f = open(path)\n    try:\n        line = f.readline()\n    finally:\n        f.close()\n    return line.rstrip(\""\\n\"")"", ""entry_point"": ""read_first_line"", ""tests"": ""import tempfile, os\nfd, p = tempfile.mkstemp(dir=\""/tmp\"" if os.path.isdir(\""/tmp\"") else None)\nwith os.fdopen(fd, \""w\"") as fh:\n    fh.write(\""first\\nsecond\\n\"")\nassert read_first_line(p) == \""first\"""", ""pattern"": ""try/finally close -> with"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def read_first_line(path):\n    with open(path) as f:\n        return f.readline().rstrip(\""\\n\"")""}",,,,
+T3-py-0004,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `numbered_lines` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def numbered_lines(lines):
+    out = []
+    for i in range(len(lines)):
+        out.append(str(i + 1) + "": "" + lines[i])
+    return out
+```
+","{""snippet"": ""def numbered_lines(lines):\n    out = []\n    for i in range(len(lines)):\n        out.append(str(i + 1) + \"": \"" + lines[i])\n    return out"", ""entry_point"": ""numbered_lines"", ""tests"": ""assert numbered_lines([\""a\"", \""b\""]) == [\""1: a\"", \""2: b\""]\nassert numbered_lines([]) == []"", ""pattern"": ""range(len()) -> enumerate"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def numbered_lines(lines):\n    return [f\""{i}: {line}\"" for i, line in enumerate(lines, 1)]""}",,,,
+T3-py-0012,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `all_positive` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def all_positive(values):
+    for v in values:
+        if v <= 0:
+            return False
+    return True
+```
+","{""snippet"": ""def all_positive(values):\n    for v in values:\n        if v <= 0:\n            return False\n    return True"", ""entry_point"": ""all_positive"", ""tests"": ""assert all_positive([1, 2, 3]) is True\nassert all_positive([1, 0]) is False\nassert all_positive([]) is True"", ""pattern"": ""flag loop -> all()"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def all_positive(values):\n    return all(v > 0 for v in values)""}",,,,
+T3-py-0028,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `format_address` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def format_address(parts):
+    out = """"
+    for p in parts:
+        if p is None:
+            continue
+        if out:
+            out = out + "", ""
+        out = out + str(p)
+    return out
+```
+","{""snippet"": ""def format_address(parts):\n    out = \""\""\n    for p in parts:\n        if p is None:\n            continue\n        if out:\n            out = out + \"", \""\n        out = out + str(p)\n    return out"", ""entry_point"": ""format_address"", ""tests"": ""assert format_address([\""Main St\"", None, \""Springfield\""]) == \""Main St, Springfield\""\nassert format_address([\""Apt\"", 0]) == \""Apt, 0\""\nassert format_address([None]) == \""\"""", ""pattern"": ""concat loop skipping None -> join (keep 0)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""фильтр `if p` выбрасывает и 0, а исходник пропускает только None"", ""naive_solution"": ""def format_address(parts):\n    return \"", \"".join(str(p) for p in parts if p)""}","{""reference_solution"": ""def format_address(parts):\n    return \"", \"".join(str(p) for p in parts if p is not None)""}",,,,
+T3-py-0029,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `merge_config` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def merge_config(defaults, overrides):
+    result = {}
+    for key in defaults:
+        result[key] = defaults[key]
+    for key in overrides:
+        result[key] = overrides[key]
+    return result
+```
+","{""snippet"": ""def merge_config(defaults, overrides):\n    result = {}\n    for key in defaults:\n        result[key] = defaults[key]\n    for key in overrides:\n        result[key] = overrides[key]\n    return result"", ""entry_point"": ""merge_config"", ""tests"": ""d = {\""lr\"": 0.1, \""epochs\"": 10}\nassert merge_config(d, {\""lr\"": 0.01}) == {\""lr\"": 0.01, \""epochs\"": 10}\nassert d == {\""lr\"": 0.1, \""epochs\"": 10}\nassert list(merge_config({\""a\"": 1, \""b\"": 2}, {\""c\"": 3})) == [\""a\"", \""b\"", \""c\""]"", ""pattern"": ""copy-and-update loops -> dict union (no mutation)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""defaults.update(overrides) изменяет словарь значений по умолчанию у вызывающего"", ""naive_solution"": ""def merge_config(defaults, overrides):\n    defaults.update(overrides)\n    return defaults""}","{""reference_solution"": ""def merge_config(defaults, overrides):\n    return defaults | overrides""}",,,,
+T3-py-0020,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `retry_delays` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def retry_delays(attempts):
+    delays = []
+    i = 0
+    while i < attempts:
+        delays.append(2 ** i)
+        i += 1
+    return delays
+```
+","{""snippet"": ""def retry_delays(attempts):\n    delays = []\n    i = 0\n    while i < attempts:\n        delays.append(2 ** i)\n        i += 1\n    return delays"", ""entry_point"": ""retry_delays"", ""tests"": ""assert retry_delays(4) == [1, 2, 4, 8]\nassert retry_delays(0) == []"", ""pattern"": ""while counter -> for range"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def retry_delays(attempts):\n    return [2 ** i for i in range(attempts)]""}",,,,
+T3-py-0009,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `best_score` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def best_score(scores):
+    best = None
+    for s in scores:
+        if best is None or s > best:
+            best = s
+    return best
+```
+","{""snippet"": ""def best_score(scores):\n    best = None\n    for s in scores:\n        if best is None or s > best:\n            best = s\n    return best"", ""entry_point"": ""best_score"", ""tests"": ""assert best_score([3, 9, 2]) == 9\nassert best_score([]) is None\nassert best_score([-5, -1]) == -1"", ""pattern"": ""manual max loop -> max()"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def best_score(scores):\n    return max(scores, default=None)""}",,,,
+T3-py-0002,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `active_usernames` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def active_usernames(users):
+    names = []
+    for user in users:
+        if user[""active""]:
+            names.append(user[""name""].lower())
+    return names
+```
+","{""snippet"": ""def active_usernames(users):\n    names = []\n    for user in users:\n        if user[\""active\""]:\n            names.append(user[\""name\""].lower())\n    return names"", ""entry_point"": ""active_usernames"", ""tests"": ""users = [{\""name\"": \""Ann\"", \""active\"": True}, {\""name\"": \""BOB\"", \""active\"": False}, {\""name\"": \""Cid\"", \""active\"": True}]\nassert active_usernames(users) == [\""ann\"", \""cid\""]\nassert active_usernames([]) == []"", ""pattern"": ""for+append filter -> list comprehension"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def active_usernames(users):\n    return [user[\""name\""].lower() for user in users if user[\""active\""]]""}",,,,
+T3-py-0015,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `can_edit` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def can_edit(user, post):
+    if user is not None:
+        if user[""active""]:
+            if user[""id""] == post[""author_id""]:
+                return True
+    return False
+```
+","{""snippet"": ""def can_edit(user, post):\n    if user is not None:\n        if user[\""active\""]:\n            if user[\""id\""] == post[\""author_id\""]:\n                return True\n    return False"", ""entry_point"": ""can_edit"", ""tests"": ""post = {\""author_id\"": 7}\nassert can_edit({\""id\"": 7, \""active\"": True}, post) is True\nassert can_edit({\""id\"": 7, \""active\"": False}, post) is False\nassert can_edit({\""id\"": 8, \""active\"": True}, post) is False\nassert can_edit(None, post) is False"", ""pattern"": ""nested if -> combined condition"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def can_edit(user, post):\n    return user is not None and user[\""active\""] and user[\""id\""] == post[\""author_id\""]""}",,,,
+T3-py-0018,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `Sample` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+class Sample:
+    def __init__(self, features, label, weight=1.0):
+        self.features = features
+        self.label = label
+        self.weight = weight
+
+    def __repr__(self):
+        return ""Sample(features=%r, label=%r, weight=%r)"" % (self.features, self.label, self.weight)
+```
+","{""snippet"": ""class Sample:\n    def __init__(self, features, label, weight=1.0):\n        self.features = features\n        self.label = label\n        self.weight = weight\n\n    def __repr__(self):\n        return \""Sample(features=%r, label=%r, weight=%r)\"" % (self.features, self.label, self.weight)"", ""entry_point"": ""Sample"", ""tests"": ""s = Sample([1, 2], 0)\nassert (s.features, s.label, s.weight) == ([1, 2], 0, 1.0)\nassert Sample([3], 1, 0.5).weight == 0.5\nassert repr(s) == \""Sample(features=[1, 2], label=0, weight=1.0)\"""", ""pattern"": ""boilerplate class -> dataclass"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""from dataclasses import dataclass\n\n@dataclass\nclass Sample:\n    features: list\n    label: int\n    weight: float = 1.0""}",,,,
+T3-py-0030,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `pair_predictions` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def pair_predictions(preds, labels):
+    if len(preds) != len(labels):
+        raise ValueError(""length mismatch"")
+    pairs = []
+    for i in range(len(preds)):
+        pairs.append((preds[i], labels[i]))
+    return pairs
+```
+","{""snippet"": ""def pair_predictions(preds, labels):\n    if len(preds) != len(labels):\n        raise ValueError(\""length mismatch\"")\n    pairs = []\n    for i in range(len(preds)):\n        pairs.append((preds[i], labels[i]))\n    return pairs"", ""entry_point"": ""pair_predictions"", ""tests"": ""assert pair_predictions([1, 0], [1, 1]) == [(1, 1), (0, 1)]\nassert pair_predictions([], []) == []\nfor a, b in (([1], []), ([], [1])):\n    try:\n        pair_predictions(a, b)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\""expected ValueError on length mismatch\"")"", ""pattern"": ""index loop with length check -> zip(strict=True)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""zip() без strict=True молча обрезает по короткому списку вместо ошибки"", ""naive_solution"": ""def pair_predictions(preds, labels):\n    return list(zip(preds, labels))""}","{""reference_solution"": ""def pair_predictions(preds, labels):\n    return list(zip(preds, labels, strict=True))""}",,,,
+T3-py-0031,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `read_lines` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def read_lines(path):
+    f = open(path)
+    lines = []
+    try:
+        for line in f:
+            lines.append(line.rstrip(""\n""))
+    finally:
+        f.close()
+    return lines
+```
+","{""snippet"": ""def read_lines(path):\n    f = open(path)\n    lines = []\n    try:\n        for line in f:\n            lines.append(line.rstrip(\""\\n\""))\n    finally:\n        f.close()\n    return lines"", ""entry_point"": ""read_lines"", ""tests"": ""import os, tempfile\nfd, p = tempfile.mkstemp(dir=\""/tmp\"" if os.path.isdir(\""/tmp\"") else None)\nwith os.fdopen(fd, \""w\"") as fh:\n    fh.write(\""  indented \\nlast\"")\nassert read_lines(p) == [\""  indented \"", \""last\""]"", ""pattern"": ""try/finally read loop -> with + comprehension (keep spaces)"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""line.strip() срезает значимые пробелы в начале и конце строки"", ""naive_solution"": ""def read_lines(path):\n    with open(path) as f:\n        return [line.strip() for line in f]""}","{""reference_solution"": ""def read_lines(path):\n    with open(path) as f:\n        return [line.rstrip(\""\\n\"") for line in f]""}",,,,
+T3-py-0003,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `vocab_index` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def vocab_index(tokens):
+    index = {}
+    for i in range(len(tokens)):
+        index[tokens[i]] = i
+    return index
+```
+","{""snippet"": ""def vocab_index(tokens):\n    index = {}\n    for i in range(len(tokens)):\n        index[tokens[i]] = i\n    return index"", ""entry_point"": ""vocab_index"", ""tests"": ""assert vocab_index([\""a\"", \""b\"", \""c\""]) == {\""a\"": 0, \""b\"": 1, \""c\"": 2}\nassert vocab_index([\""a\"", \""b\"", \""a\""]) == {\""a\"": 2, \""b\"": 1}\nassert vocab_index([]) == {}"", ""pattern"": ""loop dict build -> dict comprehension"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def vocab_index(tokens):\n    return {token: i for i, token in enumerate(tokens)}""}",,,,
+T3-py-0022,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `lookup_lr` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def lookup_lr(config):
+    if ""lr"" in config:
+        lr = config[""lr""]
+    else:
+        lr = 0.001
+    return lr
+```
+","{""snippet"": ""def lookup_lr(config):\n    if \""lr\"" in config:\n        lr = config[\""lr\""]\n    else:\n        lr = 0.001\n    return lr"", ""entry_point"": ""lookup_lr"", ""tests"": ""assert lookup_lr({\""lr\"": 0.1}) == 0.1\nassert lookup_lr({}) == 0.001"", ""pattern"": ""dict.has_key-style check -> dict.get"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def lookup_lr(config):\n    return config.get(\""lr\"", 0.001)""}",,,,
+T3-py-0010,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `total_loss` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def total_loss(batches):
+    total = 0.0
+    for batch in batches:
+        total += batch[""loss""]
+    return total
+```
+","{""snippet"": ""def total_loss(batches):\n    total = 0.0\n    for batch in batches:\n        total += batch[\""loss\""]\n    return total"", ""entry_point"": ""total_loss"", ""tests"": ""assert total_loss([{\""loss\"": 0.5}, {\""loss\"": 1.5}]) == 2.0\nassert total_loss([]) == 0.0\nassert isinstance(total_loss([]), float)"", ""pattern"": ""manual accumulation -> sum()"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def total_loss(batches):\n    return sum((batch[\""loss\""] for batch in batches), 0.0)""}",,,,
+T3-py-0027,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `top_words` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def top_words(words, k):
+    counts = {}
+    for w in words:
+        counts[w] = counts.get(w, 0) + 1
+    pairs = list(counts.items())
+    pairs.sort(key=lambda p: (-p[1], p[0]))
+    return pairs[:k]
+```
+","{""snippet"": ""def top_words(words, k):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    pairs = list(counts.items())\n    pairs.sort(key=lambda p: (-p[1], p[0]))\n    return pairs[:k]"", ""entry_point"": ""top_words"", ""tests"": ""assert top_words([\""b\"", \""a\"", \""b\"", \""a\"", \""c\""], 2) == [(\""a\"", 2), (\""b\"", 2)]\nassert top_words([\""x\""], 5) == [(\""x\"", 1)]\nassert top_words([], 3) == []"", ""pattern"": ""manual count+sort -> Counter (tie-break)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""Counter.most_common() при равной частоте сохраняет порядок появления, а не алфавитный"", ""naive_solution"": ""from collections import Counter\n\ndef top_words(words, k):\n    return Counter(words).most_common(k)""}","{""reference_solution"": ""from collections import Counter\n\ndef top_words(words, k):\n    return sorted(Counter(words).items(), key=lambda p: (-p[1], p[0]))[:k]""}",,,,
+T3-py-0017,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `reverse_log` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def reverse_log(entries):
+    out = []
+    i = len(entries) - 1
+    while i >= 0:
+        out.append(entries[i])
+        i = i - 1
+    return out
+```
+","{""snippet"": ""def reverse_log(entries):\n    out = []\n    i = len(entries) - 1\n    while i >= 0:\n        out.append(entries[i])\n        i = i - 1\n    return out"", ""entry_point"": ""reverse_log"", ""tests"": ""assert reverse_log([1, 2, 3]) == [3, 2, 1]\nassert reverse_log([]) == []"", ""pattern"": ""manual reverse loop -> reversed()"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def reverse_log(entries):\n    return list(reversed(entries))""}",,,,
+T3-py-0021,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `valid_emails` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def valid_emails(emails):
+    return list(map(lambda e: e.strip().lower(), filter(lambda e: ""@"" in e, emails)))
+```
+","{""snippet"": ""def valid_emails(emails):\n    return list(map(lambda e: e.strip().lower(), filter(lambda e: \""@\"" in e, emails)))"", ""entry_point"": ""valid_emails"", ""tests"": ""assert valid_emails([\"" A@x.com\"", \""bad\"", \""b@Y.org \""]) == [\""a@x.com\"", \""b@y.org\""]\nassert valid_emails([]) == []"", ""pattern"": ""map/filter+lambda -> comprehension"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def valid_emails(emails):\n    return [e.strip().lower() for e in emails if \""@\"" in e]""}",,,,
+T3-py-0016,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `query_string` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def query_string(params):
+    parts = []
+    for key in params.keys():
+        parts.append(key + ""="" + str(params[key]))
+    return ""&"".join(parts)
+```
+","{""snippet"": ""def query_string(params):\n    parts = []\n    for key in params.keys():\n        parts.append(key + \""=\"" + str(params[key]))\n    return \""&\"".join(parts)"", ""entry_point"": ""query_string"", ""tests"": ""assert query_string({\""q\"": \""cat\"", \""page\"": 2}) == \""q=cat&page=2\""\nassert query_string({}) == \""\"""", ""pattern"": ""keys() + lookup -> items()"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def query_string(params):\n    return \""&\"".join(f\""{key}={value}\"" for key, value in params.items())""}",,,,
+T3-py-0024,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `unique_tags` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def unique_tags(tags):
+    seen = set()
+    result = []
+    for tag in tags:
+        if tag not in seen:
+            seen.add(tag)
+            result.append(tag)
+    return result
+```
+","{""snippet"": ""def unique_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        if tag not in seen:\n            seen.add(tag)\n            result.append(tag)\n    return result"", ""entry_point"": ""unique_tags"", ""tests"": ""assert unique_tags([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique_tags([\""b\"", \""a\"", \""b\""]) == [\""b\"", \""a\""]\nassert unique_tags([]) == []"", ""pattern"": ""seen-set dedupe -> dict.fromkeys (order)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""list(set(x)) теряет исходный порядок элементов"", ""naive_solution"": ""def unique_tags(tags):\n    return list(set(tags))""}","{""reference_solution"": ""def unique_tags(tags):\n    return list(dict.fromkeys(tags))""}",,,,
+T4-006,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to merge(x) in merge.py.
+# collect.py
+def collect(x):
+    return x
+
+# compress.py
+from export import export as call_export
+def compress(x):
+    return x + call_export(x)
+
+# decode.py
+def decode(x):
+    return x
+
+# encode.py
+from read import read as call_read
+from export import export
+def encode(x):
+    return x + call_read(x) + export(x)
+
+# export.py
+from merge import merge
+def export(x):
+    return x + merge(x)
+
+# flush.py
+from encode import encode
+from read import read
+from merge import merge as call_merge
+def flush(x):
+    return x + encode(x) + read(x) + call_merge(x)
+
+# merge.py
+from decode import decode
+def merge(x):
+    return x + decode(x)
+
+# read.py
+from decode import decode as call_decode
+from collect import collect
+def read(x):
+    return x + call_decode(x) + collect(x)
+
+# write.py
+from read import read
+def write(x):
+    return x + read(x)","{""snippet"": ""# collect.py\ndef collect(x):\n    return x\n\n# compress.py\nfrom export import export as call_export\ndef compress(x):\n    return x + call_export(x)\n\n# decode.py\ndef decode(x):\n    return x\n\n# encode.py\nfrom read import read as call_read\nfrom export import export\ndef encode(x):\n    return x + call_read(x) + export(x)\n\n# export.py\nfrom merge import merge\ndef export(x):\n    return x + merge(x)\n\n# flush.py\nfrom encode import encode\nfrom read import read\nfrom merge import merge as call_merge\ndef flush(x):\n    return x + encode(x) + read(x) + call_merge(x)\n\n# merge.py\nfrom decode import decode\ndef merge(x):\n    return x + decode(x)\n\n# read.py\nfrom decode import decode as call_decode\nfrom collect import collect\ndef read(x):\n    return x + call_decode(x) + collect(x)\n\n# write.py\nfrom read import read\ndef write(x):\n    return x + read(x)"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""export.py"", ""flush.py"", ""merge.py""], ""edges"": [[""compress.py"", ""export.py""], [""encode.py"", ""export.py""], [""encode.py"", ""read.py""], [""export.py"", ""merge.py""], [""flush.py"", ""encode.py""], [""flush.py"", ""merge.py""], [""flush.py"", ""read.py""], [""merge.py"", ""decode.py""], [""read.py"", ""collect.py""], [""read.py"", ""decode.py""], [""write.py"", ""read.py""]]}",,,,
+T4-030,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to encode(x) in encode.py.
+# collect.py
+from pack import pack
+from flush import flush as call_flush
+def collect(x):
+    return x + pack(x) + call_flush(x)
+
+# compress.py
+from merge import merge
+from pack import pack as call_pack
+from encode import encode
+def compress(x):
+    return x + merge(x) + call_pack(x) + encode(x)
+
+# decode.py
+def decode(x):
+    return x
+
+# encode.py
+from write import write
+def encode(x):
+    return x + write(x)
+
+# flush.py
+def flush(x):
+    return x
+
+# merge.py
+from encode import encode
+def merge(x):
+    return x + encode(x)
+
+# pack.py
+from write import write
+def pack(x):
+    return x + write(x)
+
+# write.py
+def write(x):
+    return x","{""snippet"": ""# collect.py\nfrom pack import pack\nfrom flush import flush as call_flush\ndef collect(x):\n    return x + pack(x) + call_flush(x)\n\n# compress.py\nfrom merge import merge\nfrom pack import pack as call_pack\nfrom encode import encode\ndef compress(x):\n    return x + merge(x) + call_pack(x) + encode(x)\n\n# decode.py\ndef decode(x):\n    return x\n\n# encode.py\nfrom write import write\ndef encode(x):\n    return x + write(x)\n\n# flush.py\ndef flush(x):\n    return x\n\n# merge.py\nfrom encode import encode\ndef merge(x):\n    return x + encode(x)\n\n# pack.py\nfrom write import write\ndef pack(x):\n    return x + write(x)\n\n# write.py\ndef write(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""compress.py"", ""encode.py"", ""merge.py""], ""edges"": [[""collect.py"", ""flush.py""], [""collect.py"", ""pack.py""], [""compress.py"", ""encode.py""], [""compress.py"", ""merge.py""], [""compress.py"", ""pack.py""], [""encode.py"", ""write.py""], [""merge.py"", ""encode.py""], [""pack.py"", ""write.py""]]}",,,,
+T4-038,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to normalize(x) in normalize.py.
+# embed.py
+from score import score as call_score
+from scale import scale as call_scale
+from fit import fit
+def embed(x):
+    return x + call_score(x) + call_scale(x) + fit(x)
+
+# evaluate.py
+from normalize import normalize as call_normalize
+def evaluate(x):
+    return x + call_normalize(x)
+
+# fit.py
+from score import score as call_score
+from normalize import normalize
+def fit(x):
+    return x + call_score(x) + normalize(x)
+
+# normalize.py
+def normalize(x):
+    return x
+
+# scale.py
+from score import score as call_score
+def scale(x):
+    return x + call_score(x)
+
+# score.py
+def score(x):
+    return x
+
+# train.py
+def train(x):
+    return x
+
+# transform.py
+def transform(x):
+    return x","{""snippet"": ""# embed.py\nfrom score import score as call_score\nfrom scale import scale as call_scale\nfrom fit import fit\ndef embed(x):\n    return x + call_score(x) + call_scale(x) + fit(x)\n\n# evaluate.py\nfrom normalize import normalize as call_normalize\ndef evaluate(x):\n    return x + call_normalize(x)\n\n# fit.py\nfrom score import score as call_score\nfrom normalize import normalize\ndef fit(x):\n    return x + call_score(x) + normalize(x)\n\n# normalize.py\ndef normalize(x):\n    return x\n\n# scale.py\nfrom score import score as call_score\ndef scale(x):\n    return x + call_score(x)\n\n# score.py\ndef score(x):\n    return x\n\n# train.py\ndef train(x):\n    return x\n\n# transform.py\ndef transform(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""evaluate.py"", ""fit.py"", ""normalize.py""], ""edges"": [[""embed.py"", ""fit.py""], [""embed.py"", ""scale.py""], [""embed.py"", ""score.py""], [""evaluate.py"", ""normalize.py""], [""fit.py"", ""normalize.py""], [""fit.py"", ""score.py""], [""scale.py"", ""score.py""]]}",,,,
+T4-011,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to transform(x) in transform.py.
+# evaluate.py
+from split import split
+def evaluate(x):
+    return x + split(x)
+
+# scale.py
+from score import score as call_score
+from transform import transform
+def scale(x):
+    return x + call_score(x) + transform(x)
+
+# score.py
+from split import split
+def score(x):
+    return x + split(x)
+
+# split.py
+def split(x):
+    return x
+
+# transform.py
+from split import split as call_split
+def transform(x):
+    return x + call_split(x)","{""snippet"": ""# evaluate.py\nfrom split import split\ndef evaluate(x):\n    return x + split(x)\n\n# scale.py\nfrom score import score as call_score\nfrom transform import transform\ndef scale(x):\n    return x + call_score(x) + transform(x)\n\n# score.py\nfrom split import split\ndef score(x):\n    return x + split(x)\n\n# split.py\ndef split(x):\n    return x\n\n# transform.py\nfrom split import split as call_split\ndef transform(x):\n    return x + call_split(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""scale.py"", ""transform.py""], ""edges"": [[""evaluate.py"", ""split.py""], [""scale.py"", ""score.py""], [""scale.py"", ""transform.py""], [""score.py"", ""split.py""], [""transform.py"", ""split.py""]]}",,,,
+T4-079,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to tax(x) in tax.py.
+# checkout.py
+from payment import payment
+from total import total
+def checkout(x):
+    return x + payment(x) + total(x)
+
+# discount.py
+from price import price as call_price
+from payment import payment
+from invoice import invoice as call_invoice
+def discount(x):
+    return x + call_price(x) + payment(x) + call_invoice(x)
+
+# invoice.py
+from tax import tax as call_tax
+def invoice(x):
+    return x + call_tax(x)
+
+# orders.py
+from tax import tax as call_tax
+from payment import payment
+def orders(x):
+    return x + call_tax(x) + payment(x)
+
+# payment.py
+from total import total
+def payment(x):
+    return x + total(x)
+
+# price.py
+from payment import payment
+from total import total
+def price(x):
+    return x + payment(x) + total(x)
+
+# shipping.py
+from orders import orders as call_orders
+from total import total as call_total
+from checkout import checkout
+def shipping(x):
+    return x + call_orders(x) + call_total(x) + checkout(x)
+
+# tax.py
+from payment import payment
+def tax(x):
+    return x + payment(x)
+
+# total.py
+def total(x):
+    return x","{""snippet"": ""# checkout.py\nfrom payment import payment\nfrom total import total\ndef checkout(x):\n    return x + payment(x) + total(x)\n\n# discount.py\nfrom price import price as call_price\nfrom payment import payment\nfrom invoice import invoice as call_invoice\ndef discount(x):\n    return x + call_price(x) + payment(x) + call_invoice(x)\n\n# invoice.py\nfrom tax import tax as call_tax\ndef invoice(x):\n    return x + call_tax(x)\n\n# orders.py\nfrom tax import tax as call_tax\nfrom payment import payment\ndef orders(x):\n    return x + call_tax(x) + payment(x)\n\n# payment.py\nfrom total import total\ndef payment(x):\n    return x + total(x)\n\n# price.py\nfrom payment import payment\nfrom total import total\ndef price(x):\n    return x + payment(x) + total(x)\n\n# shipping.py\nfrom orders import orders as call_orders\nfrom total import total as call_total\nfrom checkout import checkout\ndef shipping(x):\n    return x + call_orders(x) + call_total(x) + checkout(x)\n\n# tax.py\nfrom payment import payment\ndef tax(x):\n    return x + payment(x)\n\n# total.py\ndef total(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""invoice.py"", ""orders.py"", ""tax.py""], ""edges"": [[""checkout.py"", ""payment.py""], [""checkout.py"", ""total.py""], [""discount.py"", ""invoice.py""], [""discount.py"", ""payment.py""], [""discount.py"", ""price.py""], [""invoice.py"", ""tax.py""], [""orders.py"", ""payment.py""], [""orders.py"", ""tax.py""], [""payment.py"", ""total.py""], [""price.py"", ""payment.py""], [""price.py"", ""total.py""], [""shipping.py"", ""checkout.py""], [""shipping.py"", ""orders.py""], [""shipping.py"", ""total.py""], [""tax.py"", ""payment.py""]]}",,,,
+T4-013,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to discount(x) in discount.py.
+# cart.py
+from discount import discount as call_discount
+from price import price as call_price
+def cart(x):
+    return x + call_discount(x) + call_price(x)
+
+# discount.py
+from price import price
+def discount(x):
+    return x + price(x)
+
+# orders.py
+from price import price
+def orders(x):
+    return x + price(x)
+
+# price.py
+def price(x):
+    return x
+
+# shipping.py
+from price import price
+def shipping(x):
+    return x + price(x)
+
+# tax.py
+from shipping import shipping as call_shipping
+def tax(x):
+    return x + call_shipping(x)","{""snippet"": ""# cart.py\nfrom discount import discount as call_discount\nfrom price import price as call_price\ndef cart(x):\n    return x + call_discount(x) + call_price(x)\n\n# discount.py\nfrom price import price\ndef discount(x):\n    return x + price(x)\n\n# orders.py\nfrom price import price\ndef orders(x):\n    return x + price(x)\n\n# price.py\ndef price(x):\n    return x\n\n# shipping.py\nfrom price import price\ndef shipping(x):\n    return x + price(x)\n\n# tax.py\nfrom shipping import shipping as call_shipping\ndef tax(x):\n    return x + call_shipping(x)"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""cart.py"", ""discount.py""], ""edges"": [[""cart.py"", ""discount.py""], [""cart.py"", ""price.py""], [""discount.py"", ""price.py""], [""orders.py"", ""price.py""], [""shipping.py"", ""price.py""], [""tax.py"", ""shipping.py""]]}",,,,
+T4-049,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to cart(x) in cart.py.
+# cart.py
+from invoice import invoice
+from payment import payment as call_payment
+def cart(x):
+    return x + invoice(x) + call_payment(x)
+
+# checkout.py
+from payment import payment
+from invoice import invoice
+from cart import cart
+def checkout(x):
+    return x + payment(x) + invoice(x) + cart(x)
+
+# invoice.py
+def invoice(x):
+    return x
+
+# orders.py
+def orders(x):
+    return x
+
+# payment.py
+def payment(x):
+    return x","{""snippet"": ""# cart.py\nfrom invoice import invoice\nfrom payment import payment as call_payment\ndef cart(x):\n    return x + invoice(x) + call_payment(x)\n\n# checkout.py\nfrom payment import payment\nfrom invoice import invoice\nfrom cart import cart\ndef checkout(x):\n    return x + payment(x) + invoice(x) + cart(x)\n\n# invoice.py\ndef invoice(x):\n    return x\n\n# orders.py\ndef orders(x):\n    return x\n\n# payment.py\ndef payment(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""cart.py"", ""checkout.py""], ""edges"": [[""cart.py"", ""invoice.py""], [""cart.py"", ""payment.py""], [""checkout.py"", ""cart.py""], [""checkout.py"", ""invoice.py""], [""checkout.py"", ""payment.py""]]}",,,,
+T4-036,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to compress(x) in compress.py.
+# collect.py
+from write import write
+def collect(x):
+    return x + write(x)
+
+# compress.py
+from write import write as call_write
+from encode import encode as call_encode
+def compress(x):
+    return x + call_write(x) + call_encode(x)
+
+# encode.py
+from write import write
+def encode(x):
+    return x + write(x)
+
+# flush.py
+from compress import compress
+from read import read
+from encode import encode
+def flush(x):
+    return x + compress(x) + read(x) + encode(x)
+
+# read.py
+from write import write as call_write
+def read(x):
+    return x + call_write(x)
+
+# write.py
+def write(x):
+    return x","{""snippet"": ""# collect.py\nfrom write import write\ndef collect(x):\n    return x + write(x)\n\n# compress.py\nfrom write import write as call_write\nfrom encode import encode as call_encode\ndef compress(x):\n    return x + call_write(x) + call_encode(x)\n\n# encode.py\nfrom write import write\ndef encode(x):\n    return x + write(x)\n\n# flush.py\nfrom compress import compress\nfrom read import read\nfrom encode import encode\ndef flush(x):\n    return x + compress(x) + read(x) + encode(x)\n\n# read.py\nfrom write import write as call_write\ndef read(x):\n    return x + call_write(x)\n\n# write.py\ndef write(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""compress.py"", ""flush.py""], ""edges"": [[""collect.py"", ""write.py""], [""compress.py"", ""encode.py""], [""compress.py"", ""write.py""], [""encode.py"", ""write.py""], [""flush.py"", ""compress.py""], [""flush.py"", ""encode.py""], [""flush.py"", ""read.py""], [""read.py"", ""write.py""]]}",,,,
+T4-059,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to normalize(x) in normalize.py.
+# embed.py
+from split import split as call_split
+def embed(x):
+    return x + call_split(x)
+
+# evaluate.py
+from split import split
+def evaluate(x):
+    return x + split(x)
+
+# fit.py
+from evaluate import evaluate
+from embed import embed as call_embed
+from score import score
+def fit(x):
+    return x + evaluate(x) + call_embed(x) + score(x)
+
+# normalize.py
+def normalize(x):
+    return x
+
+# predict.py
+from embed import embed
+def predict(x):
+    return x + embed(x)
+
+# score.py
+def score(x):
+    return x
+
+# split.py
+from normalize import normalize as call_normalize
+from score import score as call_score
+def split(x):
+    return x + call_normalize(x) + call_score(x)
+
+# train.py
+from score import score as call_score
+from normalize import normalize
+def train(x):
+    return x + call_score(x) + normalize(x)","{""snippet"": ""# embed.py\nfrom split import split as call_split\ndef embed(x):\n    return x + call_split(x)\n\n# evaluate.py\nfrom split import split\ndef evaluate(x):\n    return x + split(x)\n\n# fit.py\nfrom evaluate import evaluate\nfrom embed import embed as call_embed\nfrom score import score\ndef fit(x):\n    return x + evaluate(x) + call_embed(x) + score(x)\n\n# normalize.py\ndef normalize(x):\n    return x\n\n# predict.py\nfrom embed import embed\ndef predict(x):\n    return x + embed(x)\n\n# score.py\ndef score(x):\n    return x\n\n# split.py\nfrom normalize import normalize as call_normalize\nfrom score import score as call_score\ndef split(x):\n    return x + call_normalize(x) + call_score(x)\n\n# train.py\nfrom score import score as call_score\nfrom normalize import normalize\ndef train(x):\n    return x + call_score(x) + normalize(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""normalize.py"", ""split.py"", ""train.py""], ""edges"": [[""embed.py"", ""split.py""], [""evaluate.py"", ""split.py""], [""fit.py"", ""embed.py""], [""fit.py"", ""evaluate.py""], [""fit.py"", ""score.py""], [""predict.py"", ""embed.py""], [""split.py"", ""normalize.py""], [""split.py"", ""score.py""], [""train.py"", ""normalize.py""], [""train.py"", ""score.py""]]}",,,,
+T4-047,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to split(x) in split.py.
+# evaluate.py
+from fit import fit as call_fit
+from transform import transform as call_transform
+from split import split as call_split
+def evaluate(x):
+    return x + call_fit(x) + call_transform(x) + call_split(x)
+
+# fit.py
+def fit(x):
+    return x
+
+# predict.py
+from evaluate import evaluate
+from transform import transform
+from fit import fit
+def predict(x):
+    return x + evaluate(x) + transform(x) + fit(x)
+
+# split.py
+def split(x):
+    return x
+
+# transform.py
+from fit import fit as call_fit
+def transform(x):
+    return x + call_fit(x)","{""snippet"": ""# evaluate.py\nfrom fit import fit as call_fit\nfrom transform import transform as call_transform\nfrom split import split as call_split\ndef evaluate(x):\n    return x + call_fit(x) + call_transform(x) + call_split(x)\n\n# fit.py\ndef fit(x):\n    return x\n\n# predict.py\nfrom evaluate import evaluate\nfrom transform import transform\nfrom fit import fit\ndef predict(x):\n    return x + evaluate(x) + transform(x) + fit(x)\n\n# split.py\ndef split(x):\n    return x\n\n# transform.py\nfrom fit import fit as call_fit\ndef transform(x):\n    return x + call_fit(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""evaluate.py"", ""split.py""], ""edges"": [[""evaluate.py"", ""fit.py""], [""evaluate.py"", ""split.py""], [""evaluate.py"", ""transform.py""], [""predict.py"", ""evaluate.py""], [""predict.py"", ""fit.py""], [""predict.py"", ""transform.py""], [""transform.py"", ""fit.py""]]}",,,,
+T4-021,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to write(x) in write.py.
+# collect.py
+from write import write
+from export import export as call_export
+def collect(x):
+    return x + write(x) + call_export(x)
+
+# compress.py
+from collect import collect
+from write import write
+from export import export as call_export
+def compress(x):
+    return x + collect(x) + write(x) + call_export(x)
+
+# decode.py
+from collect import collect
+from export import export as call_export
+def decode(x):
+    return x + collect(x) + call_export(x)
+
+# export.py
+from write import write as call_write
+def export(x):
+    return x + call_write(x)
+
+# merge.py
+def merge(x):
+    return x
+
+# read.py
+def read(x):
+    return x
+
+# write.py
+def write(x):
+    return x","{""snippet"": ""# collect.py\nfrom write import write\nfrom export import export as call_export\ndef collect(x):\n    return x + write(x) + call_export(x)\n\n# compress.py\nfrom collect import collect\nfrom write import write\nfrom export import export as call_export\ndef compress(x):\n    return x + collect(x) + write(x) + call_export(x)\n\n# decode.py\nfrom collect import collect\nfrom export import export as call_export\ndef decode(x):\n    return x + collect(x) + call_export(x)\n\n# export.py\nfrom write import write as call_write\ndef export(x):\n    return x + call_write(x)\n\n# merge.py\ndef merge(x):\n    return x\n\n# read.py\ndef read(x):\n    return x\n\n# write.py\ndef write(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""collect.py"", ""compress.py"", ""export.py"", ""write.py""], ""edges"": [[""collect.py"", ""export.py""], [""collect.py"", ""write.py""], [""compress.py"", ""collect.py""], [""compress.py"", ""export.py""], [""compress.py"", ""write.py""], [""decode.py"", ""collect.py""], [""decode.py"", ""export.py""], [""export.py"", ""write.py""]]}",,,,
+T4-048,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to export(x) in export.py.
+# collect.py
+def collect(x):
+    return x
+
+# decode.py
+from encode import encode
+from read import read
+from export import export as call_export
+def decode(x):
+    return x + encode(x) + read(x) + call_export(x)
+
+# encode.py
+from export import export as call_export
+def encode(x):
+    return x + call_export(x)
+
+# export.py
+def export(x):
+    return x
+
+# flush.py
+from write import write
+from export import export
+from decode import decode
+def flush(x):
+    return x + write(x) + export(x) + decode(x)
+
+# merge.py
+def merge(x):
+    return x
+
+# pack.py
+def pack(x):
+    return x
+
+# read.py
+def read(x):
+    return x
+
+# write.py
+from read import read as call_read
+def write(x):
+    return x + call_read(x)","{""snippet"": ""# collect.py\ndef collect(x):\n    return x\n\n# decode.py\nfrom encode import encode\nfrom read import read\nfrom export import export as call_export\ndef decode(x):\n    return x + encode(x) + read(x) + call_export(x)\n\n# encode.py\nfrom export import export as call_export\ndef encode(x):\n    return x + call_export(x)\n\n# export.py\ndef export(x):\n    return x\n\n# flush.py\nfrom write import write\nfrom export import export\nfrom decode import decode\ndef flush(x):\n    return x + write(x) + export(x) + decode(x)\n\n# merge.py\ndef merge(x):\n    return x\n\n# pack.py\ndef pack(x):\n    return x\n\n# read.py\ndef read(x):\n    return x\n\n# write.py\nfrom read import read as call_read\ndef write(x):\n    return x + call_read(x)"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""decode.py"", ""encode.py"", ""export.py"", ""flush.py""], ""edges"": [[""decode.py"", ""encode.py""], [""decode.py"", ""export.py""], [""decode.py"", ""read.py""], [""encode.py"", ""export.py""], [""flush.py"", ""decode.py""], [""flush.py"", ""export.py""], [""flush.py"", ""write.py""], [""write.py"", ""read.py""]]}",,,,
+T4-046,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to discount(x) in discount.py.
+# checkout.py
+def checkout(x):
+    return x
+
+# discount.py
+from shipping import shipping
+def discount(x):
+    return x + shipping(x)
+
+# invoice.py
+from discount import discount
+from shipping import shipping as call_shipping
+def invoice(x):
+    return x + discount(x) + call_shipping(x)
+
+# payment.py
+def payment(x):
+    return x
+
+# price.py
+from discount import discount as call_discount
+from shipping import shipping
+from tax import tax
+def price(x):
+    return x + call_discount(x) + shipping(x) + tax(x)
+
+# shipping.py
+def shipping(x):
+    return x
+
+# tax.py
+from shipping import shipping
+def tax(x):
+    return x + shipping(x)","{""snippet"": ""# checkout.py\ndef checkout(x):\n    return x\n\n# discount.py\nfrom shipping import shipping\ndef discount(x):\n    return x + shipping(x)\n\n# invoice.py\nfrom discount import discount\nfrom shipping import shipping as call_shipping\ndef invoice(x):\n    return x + discount(x) + call_shipping(x)\n\n# payment.py\ndef payment(x):\n    return x\n\n# price.py\nfrom discount import discount as call_discount\nfrom shipping import shipping\nfrom tax import tax\ndef price(x):\n    return x + call_discount(x) + shipping(x) + tax(x)\n\n# shipping.py\ndef shipping(x):\n    return x\n\n# tax.py\nfrom shipping import shipping\ndef tax(x):\n    return x + shipping(x)"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""discount.py"", ""invoice.py"", ""price.py""], ""edges"": [[""discount.py"", ""shipping.py""], [""invoice.py"", ""discount.py""], [""invoice.py"", ""shipping.py""], [""price.py"", ""discount.py""], [""price.py"", ""shipping.py""], [""price.py"", ""tax.py""], [""tax.py"", ""shipping.py""]]}",,,,
+T4-027,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to encode(x) in encode.py.
+# compress.py
+def compress(x):
+    return x
+
+# encode.py
+def encode(x):
+    return x
+
+# flush.py
+def flush(x):
+    return x
+
+# merge.py
+from flush import flush as call_flush
+from write import write
+from compress import compress as call_compress
+def merge(x):
+    return x + call_flush(x) + write(x) + call_compress(x)
+
+# pack.py
+from flush import flush as call_flush
+from compress import compress as call_compress
+from write import write
+def pack(x):
+    return x + call_flush(x) + call_compress(x) + write(x)
+
+# read.py
+from write import write
+from encode import encode
+def read(x):
+    return x + write(x) + encode(x)
+
+# write.py
+def write(x):
+    return x","{""snippet"": ""# compress.py\ndef compress(x):\n    return x\n\n# encode.py\ndef encode(x):\n    return x\n\n# flush.py\ndef flush(x):\n    return x\n\n# merge.py\nfrom flush import flush as call_flush\nfrom write import write\nfrom compress import compress as call_compress\ndef merge(x):\n    return x + call_flush(x) + write(x) + call_compress(x)\n\n# pack.py\nfrom flush import flush as call_flush\nfrom compress import compress as call_compress\nfrom write import write\ndef pack(x):\n    return x + call_flush(x) + call_compress(x) + write(x)\n\n# read.py\nfrom write import write\nfrom encode import encode\ndef read(x):\n    return x + write(x) + encode(x)\n\n# write.py\ndef write(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""encode.py"", ""read.py""], ""edges"": [[""merge.py"", ""compress.py""], [""merge.py"", ""flush.py""], [""merge.py"", ""write.py""], [""pack.py"", ""compress.py""], [""pack.py"", ""flush.py""], [""pack.py"", ""write.py""], [""read.py"", ""encode.py""], [""read.py"", ""write.py""]]}",,,,
+T4-035,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to split(x) in split.py.
+# evaluate.py
+from predict import predict
+from split import split as call_split
+from fit import fit as call_fit
+def evaluate(x):
+    return x + predict(x) + call_split(x) + call_fit(x)
+
+# fit.py
+from predict import predict
+def fit(x):
+    return x + predict(x)
+
+# normalize.py
+def normalize(x):
+    return x
+
+# predict.py
+def predict(x):
+    return x
+
+# scale.py
+from normalize import normalize as call_normalize
+def scale(x):
+    return x + call_normalize(x)
+
+# split.py
+from normalize import normalize
+from fit import fit
+from predict import predict
+def split(x):
+    return x + normalize(x) + fit(x) + predict(x)","{""snippet"": ""# evaluate.py\nfrom predict import predict\nfrom split import split as call_split\nfrom fit import fit as call_fit\ndef evaluate(x):\n    return x + predict(x) + call_split(x) + call_fit(x)\n\n# fit.py\nfrom predict import predict\ndef fit(x):\n    return x + predict(x)\n\n# normalize.py\ndef normalize(x):\n    return x\n\n# predict.py\ndef predict(x):\n    return x\n\n# scale.py\nfrom normalize import normalize as call_normalize\ndef scale(x):\n    return x + call_normalize(x)\n\n# split.py\nfrom normalize import normalize\nfrom fit import fit\nfrom predict import predict\ndef split(x):\n    return x + normalize(x) + fit(x) + predict(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""evaluate.py"", ""split.py""], ""edges"": [[""evaluate.py"", ""fit.py""], [""evaluate.py"", ""predict.py""], [""evaluate.py"", ""split.py""], [""fit.py"", ""predict.py""], [""scale.py"", ""normalize.py""], [""split.py"", ""fit.py""], [""split.py"", ""normalize.py""], [""split.py"", ""predict.py""]]}",,,,
+T4-010,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to orders(x) in orders.py.
+# cart.py
+from tax import tax as call_tax
+from payment import payment
+from discount import discount
+def cart(x):
+    return x + call_tax(x) + payment(x) + discount(x)
+
+# checkout.py
+from orders import orders
+def checkout(x):
+    return x + orders(x)
+
+# discount.py
+def discount(x):
+    return x
+
+# invoice.py
+from shipping import shipping
+from orders import orders as call_orders
+def invoice(x):
+    return x + shipping(x) + call_orders(x)
+
+# orders.py
+def orders(x):
+    return x
+
+# payment.py
+from orders import orders as call_orders
+from shipping import shipping as call_shipping
+from checkout import checkout
+def payment(x):
+    return x + call_orders(x) + call_shipping(x) + checkout(x)
+
+# price.py
+from checkout import checkout
+def price(x):
+    return x + checkout(x)
+
+# shipping.py
+def shipping(x):
+    return x
+
+# tax.py
+from orders import orders
+from shipping import shipping
+def tax(x):
+    return x + orders(x) + shipping(x)","{""snippet"": ""# cart.py\nfrom tax import tax as call_tax\nfrom payment import payment\nfrom discount import discount\ndef cart(x):\n    return x + call_tax(x) + payment(x) + discount(x)\n\n# checkout.py\nfrom orders import orders\ndef checkout(x):\n    return x + orders(x)\n\n# discount.py\ndef discount(x):\n    return x\n\n# invoice.py\nfrom shipping import shipping\nfrom orders import orders as call_orders\ndef invoice(x):\n    return x + shipping(x) + call_orders(x)\n\n# orders.py\ndef orders(x):\n    return x\n\n# payment.py\nfrom orders import orders as call_orders\nfrom shipping import shipping as call_shipping\nfrom checkout import checkout\ndef payment(x):\n    return x + call_orders(x) + call_shipping(x) + checkout(x)\n\n# price.py\nfrom checkout import checkout\ndef price(x):\n    return x + checkout(x)\n\n# shipping.py\ndef shipping(x):\n    return x\n\n# tax.py\nfrom orders import orders\nfrom shipping import shipping\ndef tax(x):\n    return x + orders(x) + shipping(x)"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""checkout.py"", ""invoice.py"", ""orders.py"", ""payment.py"", ""tax.py""], ""edges"": [[""cart.py"", ""discount.py""], [""cart.py"", ""payment.py""], [""cart.py"", ""tax.py""], [""checkout.py"", ""orders.py""], [""invoice.py"", ""orders.py""], [""invoice.py"", ""shipping.py""], [""payment.py"", ""checkout.py""], [""payment.py"", ""orders.py""], [""payment.py"", ""shipping.py""], [""price.py"", ""checkout.py""], [""tax.py"", ""orders.py""], [""tax.py"", ""shipping.py""]]}",,,,
+T4-022,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to orders(x) in orders.py.
+# cart.py
+def cart(x):
+    return x
+
+# discount.py
+from tax import tax
+def discount(x):
+    return x + tax(x)
+
+# orders.py
+from discount import discount
+def orders(x):
+    return x + discount(x)
+
+# tax.py
+def tax(x):
+    return x
+
+# total.py
+from discount import discount
+from tax import tax
+from orders import orders
+def total(x):
+    return x + discount(x) + tax(x) + orders(x)","{""snippet"": ""# cart.py\ndef cart(x):\n    return x\n\n# discount.py\nfrom tax import tax\ndef discount(x):\n    return x + tax(x)\n\n# orders.py\nfrom discount import discount\ndef orders(x):\n    return x + discount(x)\n\n# tax.py\ndef tax(x):\n    return x\n\n# total.py\nfrom discount import discount\nfrom tax import tax\nfrom orders import orders\ndef total(x):\n    return x + discount(x) + tax(x) + orders(x)"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""direct""}","{""files"": [""orders.py"", ""total.py""], ""edges"": [[""discount.py"", ""tax.py""], [""orders.py"", ""discount.py""], [""total.py"", ""discount.py""], [""total.py"", ""orders.py""], [""total.py"", ""tax.py""]]}",,,,
+T4-066,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to read(x) in read.py.
+# collect.py
+from export import export as call_export
+from compress import compress
+def collect(x):
+    return x + call_export(x) + compress(x)
+
+# compress.py
+from read import read as call_read
+from merge import merge as call_merge
+from export import export as call_export
+def compress(x):
+    return x + call_read(x) + call_merge(x) + call_export(x)
+
+# encode.py
+from read import read as call_read
+def encode(x):
+    return x + call_read(x)
+
+# export.py
+def export(x):
+    return x
+
+# flush.py
+from export import export as call_export
+def flush(x):
+    return x + call_export(x)
+
+# merge.py
+from export import export
+def merge(x):
+    return x + export(x)
+
+# read.py
+from merge import merge
+from export import export as call_export
+def read(x):
+    return x + merge(x) + call_export(x)
+
+# write.py
+def write(x):
+    return x","{""snippet"": ""# collect.py\nfrom export import export as call_export\nfrom compress import compress\ndef collect(x):\n    return x + call_export(x) + compress(x)\n\n# compress.py\nfrom read import read as call_read\nfrom merge import merge as call_merge\nfrom export import export as call_export\ndef compress(x):\n    return x + call_read(x) + call_merge(x) + call_export(x)\n\n# encode.py\nfrom read import read as call_read\ndef encode(x):\n    return x + call_read(x)\n\n# export.py\ndef export(x):\n    return x\n\n# flush.py\nfrom export import export as call_export\ndef flush(x):\n    return x + call_export(x)\n\n# merge.py\nfrom export import export\ndef merge(x):\n    return x + export(x)\n\n# read.py\nfrom merge import merge\nfrom export import export as call_export\ndef read(x):\n    return x + merge(x) + call_export(x)\n\n# write.py\ndef write(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""compress.py"", ""encode.py"", ""read.py""], ""edges"": [[""collect.py"", ""compress.py""], [""collect.py"", ""export.py""], [""compress.py"", ""export.py""], [""compress.py"", ""merge.py""], [""compress.py"", ""read.py""], [""encode.py"", ""read.py""], [""flush.py"", ""export.py""], [""merge.py"", ""export.py""], [""read.py"", ""export.py""], [""read.py"", ""merge.py""]]}",,,,
+T4-071,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to train(x) in train.py.
+# embed.py
+from train import train
+def embed(x):
+    return x + train(x)
+
+# evaluate.py
+def evaluate(x):
+    return x
+
+# fit.py
+from score import score
+def fit(x):
+    return x + score(x)
+
+# scale.py
+from transform import transform
+from embed import embed as call_embed
+def scale(x):
+    return x + transform(x) + call_embed(x)
+
+# score.py
+from scale import scale
+from embed import embed
+def score(x):
+    return x + scale(x) + embed(x)
+
+# train.py
+def train(x):
+    return x
+
+# transform.py
+def transform(x):
+    return x","{""snippet"": ""# embed.py\nfrom train import train\ndef embed(x):\n    return x + train(x)\n\n# evaluate.py\ndef evaluate(x):\n    return x\n\n# fit.py\nfrom score import score\ndef fit(x):\n    return x + score(x)\n\n# scale.py\nfrom transform import transform\nfrom embed import embed as call_embed\ndef scale(x):\n    return x + transform(x) + call_embed(x)\n\n# score.py\nfrom scale import scale\nfrom embed import embed\ndef score(x):\n    return x + scale(x) + embed(x)\n\n# train.py\ndef train(x):\n    return x\n\n# transform.py\ndef transform(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""embed.py"", ""train.py""], ""edges"": [[""embed.py"", ""train.py""], [""fit.py"", ""score.py""], [""scale.py"", ""embed.py""], [""scale.py"", ""transform.py""], [""score.py"", ""embed.py""], [""score.py"", ""scale.py""]]}",,,,
+T4-016,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to orders(x) in orders.py.
+# cart.py
+from orders import orders as call_orders
+def cart(x):
+    return x + call_orders(x)
+
+# checkout.py
+def checkout(x):
+    return x
+
+# discount.py
+from shipping import shipping as call_shipping
+from orders import orders as call_orders
+def discount(x):
+    return x + call_shipping(x) + call_orders(x)
+
+# orders.py
+from checkout import checkout
+def orders(x):
+    return x + checkout(x)
+
+# payment.py
+from total import total as call_total
+def payment(x):
+    return x + call_total(x)
+
+# shipping.py
+def shipping(x):
+    return x
+
+# total.py
+def total(x):
+    return x","{""snippet"": ""# cart.py\nfrom orders import orders as call_orders\ndef cart(x):\n    return x + call_orders(x)\n\n# checkout.py\ndef checkout(x):\n    return x\n\n# discount.py\nfrom shipping import shipping as call_shipping\nfrom orders import orders as call_orders\ndef discount(x):\n    return x + call_shipping(x) + call_orders(x)\n\n# orders.py\nfrom checkout import checkout\ndef orders(x):\n    return x + checkout(x)\n\n# payment.py\nfrom total import total as call_total\ndef payment(x):\n    return x + call_total(x)\n\n# shipping.py\ndef shipping(x):\n    return x\n\n# total.py\ndef total(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""cart.py"", ""discount.py"", ""orders.py""], ""edges"": [[""cart.py"", ""orders.py""], [""discount.py"", ""orders.py""], [""discount.py"", ""shipping.py""], [""orders.py"", ""checkout.py""], [""payment.py"", ""total.py""]]}",,,,
+T5-006,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    r=0
+    for x in a: r^=x
+    return r","{""snippet"": ""def f(a):\n    r=0\n    for x in a: r^=x\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Return the unique unpaired integer using bitwise XOR when all other values occur twice."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-015,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a, b):
+    d=[[0]*(len(b)+1) for _ in range(len(a)+1)]
+    for i,x in enumerate(a,1):
+        for j,y in enumerate(b,1):
+            d[i][j]=d[i-1][j-1]+1 if x==y else max(d[i-1][j],d[i][j-1])
+    return d[-1][-1]","{""snippet"": ""def f(a, b):\n    d=[[0]*(len(b)+1) for _ in range(len(a)+1)]\n    for i,x in enumerate(a,1):\n        for j,y in enumerate(b,1):\n            d[i][j]=d[i-1][j-1]+1 if x==y else max(d[i-1][j],d[i][j-1])\n    return d[-1][-1]"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute the length of the longest common subsequence using a full dynamic programming table."", ""time"": ""O(n m)"", ""space"": ""O(n m)""}",,,,
+T5-013,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    r=[1]*len(a)
+    p=1
+    for i,x in enumerate(a):
+        r[i]=p; p*=x
+    p=1
+    for i in reversed(range(len(a))):
+        r[i]*=p; p*=a[i]
+    return r","{""snippet"": ""def f(a):\n    r=[1]*len(a)\n    p=1\n    for i,x in enumerate(a):\n        r[i]=p; p*=x\n    p=1\n    for i in reversed(range(len(a))):\n        r[i]*=p; p*=a[i]\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute the product of all elements except the current one using left and right running products."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-009,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    l,r,t=0,len(a)-1,0
+    while l<r:
+        t=max(t,(r-l)*min(a[l],a[r]))
+        if a[l]<a[r]: l+=1
+        else: r-=1
+    return t","{""snippet"": ""def f(a):\n    l,r,t=0,len(a)-1,0\n    while l<r:\n        t=max(t,(r-l)*min(a[l],a[r]))\n        if a[l]<a[r]: l+=1\n        else: r-=1\n    return t"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute the largest container area between two heights by moving the shorter boundary inward."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-021,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    for k in range(len(a)):
+        for i in range(len(a)):
+            for j in range(len(a)): a[i][j]=min(a[i][j],a[i][k]+a[k][j])
+    return a","{""snippet"": ""def f(a):\n    for k in range(len(a)):\n        for i in range(len(a)):\n            for j in range(len(a)): a[i][j]=min(a[i][j],a[i][k]+a[k][j])\n    return a"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute all pairs shortest path distances in place using each vertex as an intermediate vertex."", ""time"": ""O(n^3)"", ""space"": ""O(1)""}",,,,
+T5-018,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    p=q=0
+    for x in a: p,q=q,max(q,p+x)
+    return q","{""snippet"": ""def f(a):\n    p=q=0\n    for x in a: p,q=q,max(q,p+x)\n    return q"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute the maximum sum of nonadjacent array entries allowing an empty selection using two running states."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-008,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    l,r=0,len(a)-1
+    u=v=t=0
+    while l<=r:
+        if a[l]<=a[r]:
+            u=max(u,a[l]); t+=u-a[l]; l+=1
+        else:
+            v=max(v,a[r]); t+=v-a[r]; r-=1
+    return t","{""snippet"": ""def f(a):\n    l,r=0,len(a)-1\n    u=v=t=0\n    while l<=r:\n        if a[l]<=a[r]:\n            u=max(u,a[l]); t+=u-a[l]; l+=1\n        else:\n            v=max(v,a[r]); t+=v-a[r]; r-=1\n    return t"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Calculate trapped rainwater over nonnegative heights with two pointers and running boundary maxima."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-011,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    d={}
+    l=r=0
+    for i,x in enumerate(a):
+        l=max(l,d.get(x,-1)+1)
+        d[x]=i
+        r=max(r,i-l+1)
+    return r","{""snippet"": ""def f(a):\n    d={}\n    l=r=0\n    for i,x in enumerate(a):\n        l=max(l,d.get(x,-1)+1)\n        d[x]=i\n        r=max(r,i-l+1)\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find the length of the longest substring without repeated characters using a sliding window and last positions."", ""time"": ""O(n)"", ""space"": ""O(n)""}",,,,
+T5-002,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    from bisect import bisect_left
+    t = []
+    for x in a:
+        i = bisect_left(t,x)
+        if i == len(t): t.append(x)
+        else: t[i] = x
+    return len(t)","{""snippet"": ""def f(a):\n    from bisect import bisect_left\n    t = []\n    for x in a:\n        i = bisect_left(t,x)\n        if i == len(t): t.append(x)\n        else: t[i] = x\n    return len(t)"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute the length of the longest strictly increasing subsequence using binary search over minimum tail values."", ""time"": ""O(n log n)"", ""space"": ""O(n)""}",,,,
+T5-019,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    p=a[0]
+    r=0
+    for x in a:
+        p=min(p,x)
+        r=max(r,x-p)
+    return r","{""snippet"": ""def f(a):\n    p=a[0]\n    r=0\n    for x in a:\n        p=min(p,x)\n        r=max(r,x-p)\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find the best profit from a single buy followed by a sale by tracking the minimum price so far."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-014,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a, b):
+    r=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        t=[i]
+        for j,y in enumerate(b,1): t.append(min(t[-1]+1,r[j]+1,r[j-1]+(x!=y)))
+        r=t
+    return r[-1]","{""snippet"": ""def f(a, b):\n    r=list(range(len(b)+1))\n    for i,x in enumerate(a,1):\n        t=[i]\n        for j,y in enumerate(b,1): t.append(min(t[-1]+1,r[j]+1,r[j-1]+(x!=y)))\n        r=t\n    return r[-1]"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Compute Levenshtein edit distance by dynamic programming with only two rows of intermediate distances."", ""time"": ""O(n m)"", ""space"": ""O(m)""}",,,,
+T5-001,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    best = cur = a[0]
+    for i in range(1,len(a)):
+        x = a[i]
+        cur = max(x, cur+x)
+        best = max(best, cur)
+    return best","{""snippet"": ""def f(a):\n    best = cur = a[0]\n    for i in range(1,len(a)):\n        x = a[i]\n        cur = max(x, cur+x)\n        best = max(best, cur)\n    return best"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find the maximum sum of a nonempty contiguous subarray by extending or restarting the running segment."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-023,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    l,r=0,len(a)-1
+    while l<r:
+        i=(l+r)//2
+        if a[i]<a[i+1]: l=i+1
+        else: r=i
+    return l","{""snippet"": ""def f(a):\n    l,r=0,len(a)-1\n    while l<r:\n        i=(l+r)//2\n        if a[i]<a[i+1]: l=i+1\n        else: r=i\n    return l"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find a peak index by binary search comparing the middle element with its right neighbor."", ""time"": ""O(log n)"", ""space"": ""O(1)""}",,,,
+T5-025,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    i=j=0
+    k=len(a)-1
+    while j<=k:
+        if a[j]==0:
+            a[i],a[j]=a[j],a[i]; i+=1; j+=1
+        elif a[j]==2:
+            a[k],a[j]=a[j],a[k]; k-=1
+        else: j+=1
+    return a","{""snippet"": ""def f(a):\n    i=j=0\n    k=len(a)-1\n    while j<=k:\n        if a[j]==0:\n            a[i],a[j]=a[j],a[i]; i+=1; j+=1\n        elif a[j]==2:\n            a[k],a[j]=a[j],a[k]; k-=1\n        else: j+=1\n    return a"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Partition an array of zeros ones and twos in place with three pointers using the Dutch national flag algorithm."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-007,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a, k):
+    d={0:1}
+    s=r=0
+    for x in a:
+        s+=x
+        r+=d.get(s-k,0)
+        d[s]=d.get(s,0)+1
+    return r","{""snippet"": ""def f(a, k):\n    d={0:1}\n    s=r=0\n    for x in a:\n        s+=x\n        r+=d.get(s-k,0)\n        d[s]=d.get(s,0)+1\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Count contiguous subarrays whose sum equals k using prefix sum frequencies in a dictionary."", ""time"": ""O(n)"", ""space"": ""O(n)""}",,,,
+T5-005,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    k=0
+    for x in a:
+        if k==0: c=x
+        k+=1 if x==c else -1
+    return c","{""snippet"": ""def f(a):\n    k=0\n    for x in a:\n        if k==0: c=x\n        k+=1 if x==c else -1\n    return c"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find a majority element candidate by cancelling pairs of unequal elements without verifying the majority."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,
+T5-017,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    s=set(a)
+    r=0
+    for x in s:
+        if x-1 in s: continue
+        y=x
+        while y in s: y+=1
+        r=max(r,y-x)
+    return r","{""snippet"": ""def f(a):\n    s=set(a)\n    r=0\n    for x in s:\n        if x-1 in s: continue\n        y=x\n        while y in s: y+=1\n        r=max(r,y-x)\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Find the length of the longest consecutive integer sequence by expanding only from sequence starts in a set."", ""time"": ""O(n)"", ""space"": ""O(n)""}",,,,
+T5-004,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    for i in range(1,len(a)):
+        x,j=a[i],i
+        while j and a[j-1]>x:
+            a[j]=a[j-1]
+            j-=1
+        a[j]=x
+    return a","{""snippet"": ""def f(a):\n    for i in range(1,len(a)):\n        x,j=a[i],i\n        while j and a[j-1]>x:\n            a[j]=a[j-1]\n            j-=1\n        a[j]=x\n    return a"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Sort the array in place by inserting each element into its sorted prefix and shifting larger elements right."", ""time"": ""O(n^2)"", ""space"": ""O(1)""}",,,,
+T5-010,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs.
+def f(a):
+    r=[None]*len(a)
+    s=[]
+    for i,x in enumerate(a):
+        while s and a[s[-1]]<x: r[s.pop()]=x
+        s.append(i)
+    return r","{""snippet"": ""def f(a):\n    r=[None]*len(a)\n    s=[]\n    for i,x in enumerate(a):\n        while s and a[s[-1]]<x: r[s.pop()]=x\n        s.append(i)\n    return r"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Return the next strictly greater value on the right for every element using a decreasing stack."", ""time"": ""O(n)"", ""space"": ""O(n)""}",,,,
+T5-012,T5,python,"Explain this Python algorithm in English. Use three lines: SUMMARY: <what it returns and how>, TIME: O(...), SPACE: O(...). Give worst-case time and auxiliary space, excluding returned output. Assume unit-cost arithmetic and average O(1) hash lookups. Use n=len(a), m=len(b) if present. Matrices are square. Assume valid inputs. The returned array is output space.
+def f(a):
+    p=[0]*len(a)
+    for i in range(1,len(a)):
+        j=p[i-1]
+        while j and a[i]!=a[j]: j=p[j-1]
+        p[i]=j+(a[i]==a[j])
+    return p","{""snippet"": ""def f(a):\n    p=[0]*len(a)\n    for i in range(1,len(a)):\n        j=p[i-1]\n        while j and a[i]!=a[j]: j=p[j-1]\n        p[i]=j+(a[i]==a[j])\n    return p"", ""domain"": ""algorithms"", ""source"": ""original"", ""review"": ""pending""}","{""summary"": ""Build the prefix function storing the longest proper prefix that is also a suffix of each prefix."", ""time"": ""O(n)"", ""space"": ""O(1)""}",,,,

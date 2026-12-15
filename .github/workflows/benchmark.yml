@@ -1,0 +1,90 @@
+name: Code Bench 500
+on:
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: 'Previous run ID to continue (empty for first run)'
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths: ['.github/launch-500.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: benchmark-cloud
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'bckfv49/llm-code-bench' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [gpt, giga]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate data and Docker before spending
+        run: |
+          python -m pip install -r requirements.txt
+          python -m scripts.benchmark
+          docker pull python:3.12-slim
+          python -m pytest -q
+      - name: Restore previous answers and budget
+        if: inputs.resume != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume }}
+          name: records-${{ matrix.provider }}
+          path: runs
+      - name: Collect answers
+        env:
+          OPENAI_API_KEY: ${{ matrix.provider == 'gpt' && secrets.OPENAI_API_KEY || '' }}
+          GIGACHAT_CREDENTIALS: ${{ matrix.provider == 'giga' && secrets.GIGACHAT_CREDENTIALS || '' }}
+          RATES_USD: ${{ vars.RATES_USD || '{}' }}
+          PROVIDER: ${{ matrix.provider }}
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = "1" || { echo "Use Run workflow with the previous run ID to resume"; exit 1; }
+          timeout 145m python -u -m scripts.cloud "$PROVIDER"
+      - name: Save progress even on failure
+        if: always() && github.run_attempt == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: records-${{ matrix.provider }}
+          path: |
+            runs/${{ matrix.provider }}.jsonl
+            runs/${{ matrix.provider }}.sqlite
+          if-no-files-found: warn
+  report:
+    needs: collect
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: records-*
+          merge-multiple: true
+          path: runs
+      - name: Check both panels
+        run: |
+          python -m pip install -r requirements.txt
+          python -m scripts.finalize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: runs/publish/
+

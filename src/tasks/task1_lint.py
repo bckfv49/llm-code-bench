@@ -60,6 +60,11 @@ SYSTEM_PROMPT = (
 def build_prompt(case: BenchCase, include_oracle: bool = False) -> str:
     """Собирает финальный промпт для T1."""
     lang = case.language
+    if "changed_line" in case.metadata:
+        return ("One punctuation mark was deleted. Classify it as missing-colon, "
+                "missing-parenthesis or missing-semicolon. Return two lines only:\n"
+                "TYPE: <class>\nFIX: <single corrected line>\n"
+                + lang + "\n" + case.metadata["snippet"])
     snippet = case.metadata.get("snippet", "")
     prompt = (
         f"{SYSTEM_PROMPT}\n"

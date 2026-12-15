@@ -2,7 +2,7 @@
 Демо-прогон бенчмарка.
 
 Прогоняет все кейсы через все модели, печатает лидерборд в консоль
-и сохраняет результаты в папку results/: leaderboard.txt и run.json
+и сохраняет результаты в папку results/demo/: leaderboard.txt и run.json
 (итоговые метрики), predictions.jsonl (ответ на каждый кейс) и
 error_analysis.md (анализ провалов).
 
@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
+
 load_dotenv()  # подтягиваем .env в переменные окружения
 
 import os
@@ -36,7 +37,7 @@ DATASETS = [
 ]
 # T3 запускает код модели — по заданию только в Docker-песочнице.
 T3_DATASET = ROOT / "data" / "task3_refactor" / "samples.jsonl"
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "results" / "demo"
 
 
 def build_models() -> list[LLMClient]:
@@ -53,9 +54,11 @@ def build_models() -> list[LLMClient]:
     models: list[LLMClient] = [NoisyModel(p_correct=0.5, seed=42), weak]
 
     if os.environ.get("GIGACHAT_CREDENTIALS"):
-        models.append(GigaChatClient(os.environ.get("GIGACHAT_MODEL", "GigaChat-2-Pro")))
+        models.append(
+            GigaChatClient(os.environ.get("GIGACHAT_MODEL", "GigaChat-2-Pro"))
+        )
     if os.environ.get("OPENAI_API_KEY"):
-        models.append(OpenAIClient(os.environ.get("OPENAI_MODEL", "gpt-4o-mini")))
+        models.append(OpenAIClient(os.environ.get("OPENAI_MODEL", "gpt-5.4-mini")))
     if base_url := os.environ.get("LOCAL_LLM_BASE_URL"):
         model = os.environ.get("LOCAL_LLM_MODEL", "local")
         models.append(OpenAIClient(model, base_url=base_url, name=f"local:{model}"))
@@ -71,8 +74,11 @@ def main() -> None:
     else:
         print(f"T3 пропущен: {why}. Код модели запускается только в Docker.\n")
     by_task = Counter(c.task for c in cases)
-    print(f"Загружено кейсов: {len(cases)} ("
-          + ", ".join(f"{t}: {n}" for t, n in sorted(by_task.items())) + ")\n")
+    print(
+        f"Загружено кейсов: {len(cases)} ("
+        + ", ".join(f"{t}: {n}" for t, n in sorted(by_task.items()))
+        + ")\n"
+    )
 
     models = build_models()
     print("Модели: " + ", ".join(m.name for m in models) + "\n")
@@ -83,7 +89,7 @@ def main() -> None:
     print(table)
 
     # Сохраняем результаты в файлы, чтобы показывать без повторного запуска.
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "leaderboard.txt").write_text(table, encoding="utf-8")
 
     payload = {
@@ -101,8 +107,10 @@ def main() -> None:
         encoding="utf-8",
     )
     (RESULTS / "error_analysis.md").write_text(build_report(records), encoding="utf-8")
-    print(f"\nРезультаты сохранены в {RESULTS.relative_to(ROOT)}/ "
-          "(leaderboard.txt, run.json, predictions.jsonl, error_analysis.md)")
+    print(
+        f"\nРезультаты сохранены в {RESULTS.relative_to(ROOT)}/ "
+        "(leaderboard.txt, run.json, predictions.jsonl, error_analysis.md)"
+    )
 
 
 if __name__ == "__main__":

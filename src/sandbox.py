@@ -72,6 +72,8 @@ class DockerSandbox:
             # Сам docker-клиент убит, но контейнер мог остаться жить — гасим.
             subprocess.run(["docker", "kill", name], capture_output=True)
             return SandboxResult(ok=False, stdout="", stderr="timeout", timed_out=True)
+        if proc.returncode in (125, 126, 127) and "docker:" in proc.stderr.lower():
+            raise RuntimeError("Docker failed to start the sandbox")
         return SandboxResult(ok=proc.returncode == 0, stdout=proc.stdout, stderr=proc.stderr)
 
 

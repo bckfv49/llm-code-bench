@@ -6,3 +6,11 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+runs/
+results/demo/
+*.gguf
+.ruff_cache/
+.pytest_cache/
+
+runtime/
+CodeBench-Share.zip

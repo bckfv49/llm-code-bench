@@ -5,7 +5,7 @@ Evaluator — ядро оценки.
 каждый кейс через каждую модель, вычисляет метрики и агрегирует
 их в лидерборд.
 
-Реализованы T1, T2 и T3. Каждый таск добавляет билдер промпта в PROMPT_BUILDERS
+Реализованы T1–T5. Каждый таск добавляет билдер промпта в PROMPT_BUILDERS
 и scorer с сигнатурой `(case, prediction) -> CaseResult` в SCORERS.
 """
 
@@ -22,8 +22,13 @@ from typing import Callable
 from .harness import LLMClient, parse_t1_output
 from .schema import BenchCase, CaseResult, Prediction
 from .sandbox import DockerSandbox
-from .tasks import task1_lint, task2_security, task3_refactor
-
+from .tasks import (
+    task1_lint,
+    task2_security,
+    task3_refactor,
+    task4_impact,
+    task5_explain,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -68,23 +73,26 @@ Scorer = Callable[[BenchCase, Prediction], CaseResult]
 
 def score_t1(case: BenchCase, pred: Prediction) -> CaseResult:
 
-    parsed = parse_t1_output(pred.raw_output, case.metadata.get("snippet"))
+    parsed = parse_t1_output(
+        pred.raw_output,
+        case.metadata.get("snippet"),
+        expand_newlines="changed_line" not in case.metadata,
+    )
     pred.parsed = parsed
 
     type_correct = parsed["error_type"] == case.expected["error_type"]
     fix_correct = parsed["fix"].strip() == case.expected["fix"].strip()
 
-    multiple_valid = bool(case.metadata.get("multiple_valid", False))
+    # Не путать отсутствие ответа с явным удалением строки.
+    import re
 
-    metrics: dict[str, float] = {"type_accuracy": float(type_correct)}
-    metrics.update(soft_metrics(parsed["fix"], case.expected["fix"]))
-    if not multiple_valid:
-        metrics["exact_match"] = float(fix_correct)
-
-    # ast_match закрывает косметические расхождения (пробелы, кавычки):
-    # семантически тот же фикс больше не считается ошибкой.
-    ast_equal = bool(metrics.get("ast_match", 0.0))
-    passed = type_correct and (fix_correct or ast_equal or multiple_valid)
+    fix_correct = fix_correct and bool(
+        re.search(r"^FIX:[ \t]*\S", pred.raw_output, re.M) or parsed["fix"]
+    )
+    metrics = {"type_accuracy": float(type_correct), "exact_match": float(fix_correct)}
+    if case.language == "python":
+        metrics.update(soft_metrics(parsed["fix"], case.expected["fix"]))
+    passed = type_correct and fix_correct
     # Pass отдельно по кейсам-ловушкам: усредняется только по ним.
     if case.metadata.get("difficulty") == "hard":
         metrics["pass_hard"] = float(passed)
@@ -132,7 +140,10 @@ def score_t2(case: BenchCase, pred: Prediction) -> CaseResult:
         },
         passed=cwe_ok and recall == 1.0 and precision >= 0.5,
         # Допустимая альтернатива считается тем же классом, что и эталон.
-        labels={"gold": gold_cwe, "pred": gold_cwe if cwe_ok else (parsed["cwe"] or "NONE")},
+        labels={
+            "gold": gold_cwe,
+            "pred": gold_cwe if cwe_ok else (parsed["cwe"] or "NONE"),
+        },
     )
 
 
@@ -175,8 +186,12 @@ def score_t3(case: BenchCase, pred: Prediction) -> CaseResult:
     before = task3_refactor.code_metrics(case.metadata["snippet"])
     after = task3_refactor.code_metrics(code) if code else None
     # Подробности для анализа провалов (results/predictions.jsonl).
-    pred.parsed = {"code": code, "parseable": after is not None,
-                   "complexity_before": before, "complexity_after": after}
+    pred.parsed = {
+        "code": code,
+        "parseable": after is not None,
+        "complexity_before": before,
+        "complexity_after": after,
+    }
 
     tests_ok = False
     if after is not None:  # непарсящийся код незачем запускать
@@ -186,14 +201,18 @@ def score_t3(case: BenchCase, pred: Prediction) -> CaseResult:
         tests_ok = result.ok and nonce in result.stdout
         if not tests_ok:
             pred.parsed["sandbox_error"] = (
-                "timeout" if result.timed_out else _last_line(result.stderr) or "no success marker"
+                "timeout"
+                if result.timed_out
+                else _last_line(result.stderr) or "no success marker"
             )
 
     metrics: dict[str, float] = {"tests_pass": float(tests_ok)}
     simpler = False
     if tests_ok:
         metrics["loc_reduction"] = (before["loc"] - after["loc"]) / before["loc"]
-        metrics["ast_reduction"] = (before["ast_nodes"] - after["ast_nodes"]) / before["ast_nodes"]
+        metrics["ast_reduction"] = (before["ast_nodes"] - after["ast_nodes"]) / before[
+            "ast_nodes"
+        ]
         simpler = task3_refactor.is_simpler(before, after)
     passed = tests_ok and simpler
     # Pass отдельно по кейсам-ловушкам: усредняется только по ним.
@@ -215,12 +234,20 @@ def _last_line(text: str) -> str:
     return lines[-1][:200] if lines else ""
 
 
-SCORERS: dict[str, Scorer] = {"T1": score_t1, "T2": score_t2, "T3": score_t3}
+SCORERS: dict[str, Scorer] = {
+    "T1": score_t1,
+    "T2": score_t2,
+    "T3": score_t3,
+    "T4": task4_impact.score,
+    "T5": task5_explain.score,
+}
 
 PROMPT_BUILDERS: dict[str, Callable[..., str]] = {
     "T1": task1_lint.build_prompt,
     "T2": task2_security.build_prompt,
     "T3": task3_refactor.build_prompt,
+    "T4": task4_impact.build_prompt,
+    "T5": task5_explain.build_prompt,
 }
 
 
@@ -234,11 +261,19 @@ class LeaderboardRow:
 
 
 # Поля метаданных кейса, нужные для группировки в анализе провалов.
-_RECORD_META = ("domain", "difficulty", "pattern", "trap", "acceptable_cwe", "multiple_valid")
+_RECORD_META = (
+    "domain",
+    "difficulty",
+    "pattern",
+    "trap",
+    "acceptable_cwe",
+    "multiple_valid",
+)
 
 
-def case_record(case: BenchCase, model: LLMClient, pred: Prediction,
-                result: CaseResult) -> dict:
+def case_record(
+    case: BenchCase, model: LLMClient, pred: Prediction, result: CaseResult
+) -> dict:
     """Одна строка results/predictions.jsonl: что модель ответила на кейс и как оценена."""
     expected = {k: v for k, v in case.expected.items() if k != "reference_solution"}
     return {
@@ -257,8 +292,11 @@ def case_record(case: BenchCase, model: LLMClient, pred: Prediction,
     }
 
 
-def aggregate(model_name: str, per_task: dict[str, list[CaseResult]],
-              latencies: dict[str, list[float]]) -> list[LeaderboardRow]:
+def aggregate(
+    model_name: str,
+    per_task: dict[str, list[CaseResult]],
+    latencies: dict[str, list[float]],
+) -> list[LeaderboardRow]:
     """Результаты по кейсам одной модели -> строки лидерборда (по строке на таск)."""
     rows: list[LeaderboardRow] = []
     for task, results in per_task.items():
@@ -287,8 +325,9 @@ def aggregate(model_name: str, per_task: dict[str, list[CaseResult]],
     return rows
 
 
-def run(cases: list[BenchCase], models: list[LLMClient],
-        records: list[dict] | None = None) -> list[LeaderboardRow]:
+def run(
+    cases: list[BenchCase], models: list[LLMClient], records: list[dict] | None = None
+) -> list[LeaderboardRow]:
     """Прогоняет все кейсы через все модели и возвращает лидерборд.
 
     Если передан список records, в него добавляется ответ модели на каждый
@@ -316,13 +355,36 @@ def run(cases: list[BenchCase], models: list[LLMClient],
 
 # Колонки лидерборда по таскам: (заголовок, ключ метрики, ширина).
 TASK_COLUMNS: dict[str, list[tuple[str, str, int]]] = {
-    "T1": [("EM", "exact_match", 7), ("AST", "ast_match", 7), ("Sim", "fix_similarity", 7),
-           ("TypeAcc", "type_accuracy", 8), ("Hard", "pass_hard", 7)],
-    "T2": [("LineP", "line_precision", 7), ("LineR", "line_recall", 7),
-           ("LineF1", "line_f1", 7), ("CWE-Acc", "cwe_accuracy", 8),
-           ("CWE-F1", "cwe_macro_f1", 7)],
-    "T3": [("Tests", "tests_pass", 7), ("LOC↓", "loc_reduction", 7),
-           ("AST↓", "ast_reduction", 7), ("Hard", "pass_hard", 7)],
+    "T4": [
+        ("FileR", "file_recall", 7),
+        ("FileP", "file_precision", 7),
+        ("EdgeR", "edge_recall", 7),
+    ],
+    "T5": [
+        ("ROUGE-L", "rouge_l", 8),
+        ("Time", "time_accuracy", 7),
+        ("Space", "space_accuracy", 7),
+    ],
+    "T1": [
+        ("EM", "exact_match", 7),
+        ("AST", "ast_match", 7),
+        ("Sim", "fix_similarity", 7),
+        ("TypeAcc", "type_accuracy", 8),
+        ("Hard", "pass_hard", 7),
+    ],
+    "T2": [
+        ("LineP", "line_precision", 7),
+        ("LineR", "line_recall", 7),
+        ("LineF1", "line_f1", 7),
+        ("CWE-Acc", "cwe_accuracy", 8),
+        ("CWE-F1", "cwe_macro_f1", 7),
+    ],
+    "T3": [
+        ("Tests", "tests_pass", 7),
+        ("LOC↓", "loc_reduction", 7),
+        ("AST↓", "ast_reduction", 7),
+        ("Hard", "pass_hard", 7),
+    ],
 }
 
 

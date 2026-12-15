@@ -5,6 +5,7 @@
 """
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 import os
@@ -12,12 +13,17 @@ from gigachat import GigaChat
 from src.tasks.task1_lint import build_prompt, load_cases
 from pathlib import Path
 
-DATASET = Path(__file__).resolve().parent.parent / "data" / "task1_lint" / "samples.jsonl"
+DATASET = (
+    Path(__file__).resolve().parent.parent / "data" / "task1_lint" / "samples.jsonl"
+)
 
 
 def main() -> None:
     creds = os.environ["GIGACHAT_CREDENTIALS"]
-    with GigaChat(credentials=creds, verify_ssl_certs=False) as giga:
+    from src.giga_tls import giga_context
+
+    options = {"ssl_context": giga_context()}
+    with GigaChat(credentials=creds, verify_ssl_certs=True, **options) as giga:
         models = giga.get_models().data
         print("Доступные модели:")
         for m in models:
@@ -34,7 +40,9 @@ def main() -> None:
         prompt = build_prompt(case, include_oracle=False)
 
         # Пересоздаём клиент уже с конкретной моделью
-        giga2 = GigaChat(credentials=creds, model=model_name, verify_ssl_certs=False)
+        giga2 = GigaChat(
+            credentials=creds, model=model_name, verify_ssl_certs=True, **options
+        )
         response = giga2.chat(prompt)
         raw = response.choices[0].message.content
 
