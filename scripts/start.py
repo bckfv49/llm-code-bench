@@ -21,18 +21,20 @@ OUT = RUNS / "budget.jsonl"
 GPT_PRICES = {
     "openai:gpt-5.4-mini": (750, 4500, 75),
     "openai:gpt-5.4-nano": (200, 1250, 20),
-    "openai:gpt-5-nano": (50, 400, 5),
+    "openai:gpt-6-luna": (100, 500, 10),
 }
 
 
 def answer_limit(case, name):
-    return LIMITS[case.task] + (512 if name == "openai:gpt-5-nano" else 0)
+    return LIMITS[case.task]
 
 
 def reserve_for(case, name="openai:gpt-5.4-mini"):
     text = SYSTEM + PROMPT_BUILDERS[case.task](case)
     # Byte count instead of typical tokenizer compression, plus chat framing.
     incoming, outgoing, _ = GPT_PRICES[name]
+    if name == "openai:gpt-6-luna":
+        incoming = 125  # allow for 1.25x cache writes
     return (len(text.encode("utf-8")) + 256) * incoming + answer_limit(
         case, name
     ) * outgoing

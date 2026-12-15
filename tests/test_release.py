@@ -57,7 +57,7 @@ def test_verify_rejects_bad_rows(tmp_path):
         verify(p, "test", [c])
 
 
-@pytest.mark.parametrize("key", ["nano54", "nano5"])
+@pytest.mark.parametrize("key", ["nano54", "luna"])
 def test_secondary_run(monkeypatch, tmp_path, key):
     from scripts import cloud
 
@@ -68,8 +68,8 @@ def test_secondary_run(monkeypatch, tmp_path, key):
 
     def mock(self, url, json):
         replies.append(json)
-        assert json["max_completion_tokens"] == (256 if key == "nano54" else 768)
-        assert json["reasoning_effort"] == ("none" if key == "nano54" else "minimal")
+        assert json["max_completion_tokens"] == 256
+        assert json["reasoning_effort"] == "none"
         return httpx.Response(
             200,
             request=httpx.Request("POST", url),

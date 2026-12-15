@@ -358,15 +358,10 @@ class OpenAIClient(LLMClient):
                 {"role": "user", "content": prompt},
             ],
         }
-        if self.model_id.startswith("gpt-5.4"):
+        if self.model_id.startswith("gpt-5.4") or self.model_id == "gpt-6-luna":
             payload.update(
                 reasoning_effort="none",
                 max_completion_tokens=getattr(self, "answer_limit", 1200),
-            )
-        elif self.model_id == "gpt-5-nano":
-            payload.update(
-                reasoning_effort="minimal",
-                max_completion_tokens=getattr(self, "answer_limit", 1700),
             )
         elif not self.model_id.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4")):
             payload["temperature"] = 0

@@ -1,28 +1,19 @@
-name: Full filtered comparison
+name: Complete sixth model
 on:
-  workflow_run:
-    workflows: ['Code Bench 500']
-    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/launch-luna.txt']
 permissions:
   contents: read
   actions: read
 jobs:
   finish:
-    # Only the approved first run of this exact revision, never PRs or arbitrary forks.
     if: >-
       github.repository == 'bckfv49/llm-code-bench' &&
-      github.event.workflow_run.id == 49637435418 &&
-      github.event.workflow_run.run_attempt == 1 &&
-      github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_sha == '634280ff05823f295633575c4c13889f46ce446d' &&
-      github.event.workflow_run.conclusion == 'success' &&
+      github.event.before == '7a81907c0405b522c1cde5e27fc9f1b9cb0f3875' &&
       github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 165
-    strategy:
-      fail-fast: false
-      matrix:
-        model: [gpt, giga, nano54, nano5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,43 +36,14 @@ jobs:
           python -m pytest -q
       - name: Complete only missing cases
         env:
-          OPENAI_API_KEY: ${{ matrix.model != 'giga' && secrets.OPENAI_API_KEY || '' }}
-          GIGACHAT_CREDENTIALS: ${{ matrix.model == 'giga' && secrets.GIGACHAT_CREDENTIALS || '' }}
-          RATES_USD: ${{ vars.RATES_USD || '{}' }}
-          PROVIDER: ${{ matrix.model }}
-        run: timeout 145m python -u -m scripts.followup "$PROVIDER"
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: timeout 145m python -u -m scripts.followup luna
       - name: Keep validated answers and local reservations
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: release-${{ matrix.model }}
+          name: release-luna
           path: |
             runs/*.jsonl
             runs/*.sqlite
           if-no-files-found: warn
-  compare:
-    runs-on: ubuntu-24.04
-    needs: finish
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: release-*
-          merge-multiple: true
-          path: runs
-      - name: Compare sorted subsets
-        run: |
-          python -m pip install -r requirements.txt
-          python -m scripts.finalize
-          python -m scripts.report runs/publish/four.md runs/{gpt,giga,nano54,nano5}.jsonl
-          cp runs/{nano54,nano5}.jsonl runs/publish/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: four-models
-          path: runs/publish/
-

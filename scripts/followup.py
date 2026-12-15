@@ -13,11 +13,11 @@ from scripts.start import CAP, reserve_for
 MODELS = {
     **PROVIDERS,
     "nano54": ("openai:gpt-5.4-nano", "OPENAI_API_KEY"),
-    "nano5": ("openai:gpt-5-nano", "OPENAI_API_KEY"),
+    "luna": ("openai:gpt-6-luna", "OPENAI_API_KEY"),
 }
 # The runner with GigaChat uses its own quota. Fees in nanodollars.
-ALLOWANCE = {"gpt": 35_000_000, "nano54": 375_000_000, "nano5": 225_000_000}
-MARGIN = 10_000_000
+ALLOWANCE = {"gpt": 35_000_000, "nano54": 375_000_000, "luna": 225_000_000}
+MARGIN = 10_000_000  # includes the prior 1,079,500 nanodollars reserved on 404
 
 
 def reserved(ledger):
