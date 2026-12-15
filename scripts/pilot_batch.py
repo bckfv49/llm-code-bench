@@ -134,11 +134,33 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--block", type=int, default=24)
     parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--shard", type=int, help="Part of the Qwen completion run, 0-based"
+    )
+
     args = parser.parse_args()
     with args.weights.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     model = BatchModel(args.weights, args.size, args.threads, args.block)
     cases = sorted(corpus(), key=lambda c: ["T3", "T2", "T1", "T4", "T5"].index(c.task))
+    if args.shard is not None:
+        small = args.size == "0.5B"
+        total = 2 if small else 6
+        if not 0 <= args.shard < total or not args.out:
+            raise ValueError("Check shard and --out")
+        new = set(
+            json.loads(Path("data/candidates/replacement.json").read_text())["add"]
+        )
+        cases = [
+            c
+            for c in cases
+            if c.task == "T4"
+            or (small and c.case_id in new)
+            or (
+                not small
+                and (c.task == "T5" or c.task == "T1" and c.language != "python")
+            )
+        ][args.shard :: total]
     dest = args.out or Path("runs") / ("batch-" + args.size + ".jsonl")
     dest.parent.mkdir(exist_ok=True, parents=True)
     done = {}
@@ -197,6 +219,7 @@ def main():
                         billing=None,
                         pending=pending,
                         batch_size=len(block),
+                        shard=args.shard,
                     )
                     print(json.dumps(row, ensure_ascii=False), file=file, flush=True)
                     print(

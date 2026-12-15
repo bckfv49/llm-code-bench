@@ -1,0 +1,30 @@
+{
+  "remove": [
+    "T1-java-3416a0dd4545e6",
+    "T1-java-49095537b5f111",
+    "T1-java-59b254ff0d3ea5",
+    "T1-java-73c1cd4163d81c",
+    "T1-java-79718e1b89d511",
+    "T1-java-864891cd318bd9",
+    "T1-java-968d4245d2e77d",
+    "T1-java-ad4dedbd5256e2",
+    "T1-java-ce51b326a8d585",
+    "T1-java-cf42b192f1e98d",
+    "T1-java-da8892619ae374",
+    "T1-java-f69336c132dc96"
+  ],
+  "add": [
+    "T1-java-0caa056d613922",
+    "T1-java-3435d1f4f58a31",
+    "T1-java-3f0cdbd66348a5",
+    "T1-java-514610e581668a",
+    "T1-java-5a4001ca4bd95e",
+    "T1-java-64500542472e41",
+    "T1-java-901176c216f9ab",
+    "T1-java-cac23644216d88",
+    "T1-java-ddda58035ae432",
+    "T1-java-ea590d01b6beeb",
+    "T1-java-f538472bf85438",
+    "T1-java-fc1414b458a5fb"
+  ]
+}

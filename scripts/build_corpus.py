@@ -133,7 +133,7 @@ def mutate(code, lang, rng):
             return snippet, i, lines[i].strip(), kind
 
 
-def build(base):
+def build(base, reserve=False):
     rng = random.Random(42)
     rows, seen = [], set()
     shingles = []
@@ -158,6 +158,7 @@ def build(base):
             key=lambda p: p.as_posix(),
         )
         rng.shuffle(paths)
+        limit = 110 if reserve and lang == "java" else 60
         count = 0
         for path in paths:
             if "tests" in path.parts or path.name.startswith("test_"):
@@ -205,13 +206,25 @@ def build(base):
                     )
                 )
                 count += 1
-                if count == 60:
+                if count == limit:
                     break
-            if count == 60:
+            if count == limit:
                 break
         print(name, count)
-        if count != 60:
+        if count != limit:
             raise ValueError(name)
+        if reserve and lang == "java":
+            target = Path("runs/java-candidates.jsonl")
+            target.parent.mkdir(exist_ok=True)
+            target.write_text(
+                "".join(
+                    json.dumps(r, ensure_ascii=False) + "\n"
+                    for r in rows
+                    if r["language"] == "java"
+                ),
+                encoding="utf-8",
+            )
+            return
     (DATA / "task1_lint" / "sources.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
         encoding="utf-8",
@@ -219,4 +232,4 @@ def build(base):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]).resolve())
+    build(Path(sys.argv[1]).resolve(), "--reserve" in sys.argv)

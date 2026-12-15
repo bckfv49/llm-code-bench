@@ -135,20 +135,24 @@ def teardown_app_request(self, f: T_teardown) -> T_teardown:
         lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f
     )
     return f","{""snippet"": ""def teardown_app_request(self, f: T_teardown) -> T_teardown:\n    \""\""\""Like :meth:`teardown_request`, but after every request, not only those\n    handled by the blueprint. Equivalent to :meth:`.Flask.teardown_request`.\n    \""\""\""\n    self.record_once(\n        lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f\n    )\n    return f"", ""source"": ""https://github.com/pallets/flask/blob/49943b5a94413a530761350f04e896f76e8d620e/src/flask/sansio/blueprints.py#L634"", ""domain"": ""web"", ""pattern"": ""parenthesis"", ""changed_line"": 6, ""license_file"": ""licenses/flask.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""lambda s: s.app.teardown_request_funcs.setdefault(None, []).append(f)""}",,,,
-T1-java-50f98b6f26e538,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+T1-java-ea590d01b6beeb,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
 TYPE: <class>
 FIX: <single corrected line>
 java
-static int extractNumericValueFromBitArray(BitArray information, int pos, int bits) {
-    int value = 0;
-    for (int i = 0; i < bits; ++i) {
-      if (information.get(pos + i)) {
-        value |= 1 << (bits - i - 1);
-      }
+public void appendBits(int value, int numBits) {
+    if (numBits < 0 || numBits > 32 {
+      throw new IllegalArgumentException(""Num bits must be between 0 and 32"");
     }
-
-    return value
-  }","{""snippet"": ""static int extractNumericValueFromBitArray(BitArray information, int pos, int bits) {\n    int value = 0;\n    for (int i = 0; i < bits; ++i) {\n      if (information.get(pos + i)) {\n        value |= 1 << (bits - i - 1);\n      }\n    }\n\n    return value\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/oned/rss/expanded/decoders/GeneralAppIdDecoder.java#L107"", ""domain"": ""imaging"", ""pattern"": ""semicolon"", ""changed_line"": 9, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""return value;""}",,,,
+    int nextSize = size;
+    ensureCapacity(nextSize + numBits);
+    for (int numBitsLeft = numBits - 1; numBitsLeft >= 0; numBitsLeft--) {
+      if ((value & (1 << numBitsLeft)) != 0) {
+        bits[nextSize >>> 5] |= 1 << (nextSize & 0x1F);
+      }
+      nextSize++;
+    }
+    size = nextSize;
+  }","{""snippet"": ""public void appendBits(int value, int numBits) {\n    if (numBits < 0 || numBits > 32 {\n      throw new IllegalArgumentException(\""Num bits must be between 0 and 32\"");\n    }\n    int nextSize = size;\n    ensureCapacity(nextSize + numBits);\n    for (int numBitsLeft = numBits - 1; numBitsLeft >= 0; numBitsLeft--) {\n      if ((value & (1 << numBitsLeft)) != 0) {\n        bits[nextSize >>> 5] |= 1 << (nextSize & 0x1F);\n      }\n      nextSize++;\n    }\n    size = nextSize;\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/common/BitArray.java#L232"", ""domain"": ""imaging"", ""pattern"": ""parenthesis"", ""changed_line"": 2, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-parenthesis"", ""fix"": ""if (numBits < 0 || numBits > 32) {""}",,,,
 T1-python-2dad14c04db2bb,T1,python,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
 TYPE: <class>
 FIX: <single corrected line>
@@ -325,18 +329,24 @@ def _get_feature_index(fx, feature_names=None):
         except ValueError as e
             raise ValueError(f""Feature {fx!r} not in feature_names"") from e
     return fx","{""snippet"": ""def _get_feature_index(fx, feature_names=None):\n    \""\""\""Get feature index.\n\n    Parameters\n    ----------\n    fx : int or str\n        Feature index or name.\n\n    feature_names : list of str, default=None\n        All feature names from which to search the indices.\n\n    Returns\n    -------\n    idx : int\n        Feature index.\n    \""\""\""\n    if isinstance(fx, str):\n        if feature_names is None:\n            raise ValueError(\n                f\""Cannot plot partial dependence for feature {fx!r} since \""\n                \""the list of feature names was not provided, neither as \""\n                \""column names of a pandas data-frame nor via the feature_names \""\n                \""parameter.\""\n            )\n        try:\n            return feature_names.index(fx)\n        except ValueError as e\n            raise ValueError(f\""Feature {fx!r} not in feature_names\"") from e\n    return fx"", ""source"": ""https://github.com/scikit-learn/scikit-learn/blob/71b0fffcd446acc247eb3765ebf5581e79aec801/sklearn/inspection/_pd_utils.py#L40"", ""domain"": ""ml"", ""pattern"": ""colon"", ""changed_line"": 27, ""license_file"": ""licenses/scikit-learn.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-colon"", ""fix"": ""except ValueError as e:""}",,,,
-T1-java-2376e0ed32b6f6,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
+T1-java-c6c547b52f0e6f,T1,java,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
 TYPE: <class>
 FIX: <single corrected line>
 java
-private static void embedPositionDetectionPattern(int xStart, int yStart, ByteMatrix matrix) {
-    for (int y = 0; y < 7; ++y) {
-      int[] patternY = POSITION_DETECTION_PATTERN[y];
-      for (int x = 0; x < 7; ++x) {
-        matrix.set(xStart + x, yStart + y, patternY[x])
+private boolean isNumericToAlphaNumericLatch(int pos) {
+    // Next is alphanumeric if there are 4 positions and they are all zeros, or
+    // if there is a subset of this just before the end of the symbol
+    if (pos + 1 > this.information.getSize()) {
+      return false;
+    }
+
+    for (int i = 0; i < 4 && i + pos < this.information.getSize(); ++i) {
+      if (this.information.get(pos + i)) {
+        return false
       }
     }
-  }","{""snippet"": ""private static void embedPositionDetectionPattern(int xStart, int yStart, ByteMatrix matrix) {\n    for (int y = 0; y < 7; ++y) {\n      int[] patternY = POSITION_DETECTION_PATTERN[y];\n      for (int x = 0; x < 7; ++x) {\n        matrix.set(xStart + x, yStart + y, patternY[x])\n      }\n    }\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/qrcode/encoder/MatrixUtil.java#L415"", ""domain"": ""imaging"", ""pattern"": ""semicolon"", ""changed_line"": 5, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""matrix.set(xStart + x, yStart + y, patternY[x]);""}",,,,
+    return true;
+  }","{""snippet"": ""private boolean isNumericToAlphaNumericLatch(int pos) {\n    // Next is alphanumeric if there are 4 positions and they are all zeros, or\n    // if there is a subset of this just before the end of the symbol\n    if (pos + 1 > this.information.getSize()) {\n      return false;\n    }\n\n    for (int i = 0; i < 4 && i + pos < this.information.getSize(); ++i) {\n      if (this.information.get(pos + i)) {\n        return false\n      }\n    }\n    return true;\n  }"", ""source"": ""https://github.com/zxing/zxing/blob/1ef99b74a35fd8bd9ab509359fd1083f221e1a63/core/src/main/java/com/google/zxing/oned/rss/expanded/decoders/GeneralAppIdDecoder.java#L456"", ""domain"": ""imaging"", ""pattern"": ""semicolon"", ""changed_line"": 10, ""license_file"": ""licenses/zxing.txt"", ""modification"": ""Extracted function with one punctuation deletion"", ""difficulty"": ""basic""}","{""error_type"": ""missing-semicolon"", ""fix"": ""return false;""}",,,,
 T1-cpp-135961a67afa21,T1,cpp,"One punctuation mark was deleted. Classify it as missing-colon, missing-parenthesis or missing-semicolon. Return two lines only:
 TYPE: <class>
 FIX: <single corrected line>
