@@ -18,14 +18,29 @@ RUNS = ROOT / "runs"
 OUT = RUNS / "budget.jsonl"
 
 
-def reserve_for(case):
+GPT_PRICES = {
+    "openai:gpt-5.4-mini": (750, 4500, 75),
+    "openai:gpt-5.4-nano": (200, 1250, 20),
+    "openai:gpt-5-nano": (50, 400, 5),
+}
+
+
+def answer_limit(case, name):
+    return LIMITS[case.task] + (512 if name == "openai:gpt-5-nano" else 0)
+
+
+def reserve_for(case, name="openai:gpt-5.4-mini"):
     text = SYSTEM + PROMPT_BUILDERS[case.task](case)
     # Byte count instead of typical tokenizer compression, plus chat framing.
-    return (len(text.encode("utf-8")) + 256) * 750 + LIMITS[case.task] * 4500
+    incoming, outgoing, _ = GPT_PRICES[name]
+    return (len(text.encode("utf-8")) + 256) * incoming + answer_limit(
+        case, name
+    ) * outgoing
 
 
 class Budget:
-    def __init__(self, path):
+    def __init__(self, path, cap=None):
+        self.cap = CAP if cap is None else min(cap, CAP)
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(path)) as con, con:
@@ -34,18 +49,18 @@ class Budget:
             )
 
     def prepare(self, model, case):
-        model.answer_limit = LIMITS[case.task]
+        model.answer_limit = answer_limit(case, model.name)
         if model.name.startswith("gigachat:"):
             return
-        if model.name != "openai:" + MODEL:
+        if model.name not in GPT_PRICES:
             raise SystemExit("Для этой модели нет расчёта расходов.")
-        self.reserve = reserve_for(case)
+        self.reserve = reserve_for(case, model.name)
         with closing(sqlite3.connect(self.path)) as con, con:
             con.execute("BEGIN IMMEDIATE")
             used, blocked = con.execute(
                 "SELECT COALESCE(SUM(reserved),0), MAX(blocked) FROM requests"
             ).fetchone()
-            if blocked or used + self.reserve > CAP:
+            if blocked or used + self.reserve > self.cap:
                 raise SystemExit(
                     "Остановка по лимиту OpenAI. Проверьте расходы в личном кабинете."
                 )

@@ -7,7 +7,7 @@ import sys
 import time
 import re
 from scripts.benchmark import corpus, client, collect, fingerprint
-from scripts.start import Budget
+from scripts.start import Budget, GPT_PRICES
 from src.sandbox import docker_available, DockerSandbox
 
 PROVIDERS = {
@@ -50,11 +50,11 @@ def preflight():
         raise SystemExit("Контрольный запуск Docker не прошёл.")
 
 
-def main():
-    key = sys.argv[1]
-    model, secret = PROVIDERS[key]
-    cases = corpus()
-    path = Path("runs") / (key + ".jsonl")
+def run_cases(key, model, secret, cases, path, cap=None, ledger=None):
+    if model in GPT_PRICES:
+        rates = json.loads(os.getenv("RATES_USD", "{}"))
+        rates[model] = [v / 1000 for v in GPT_PRICES[model]]
+        os.environ["RATES_USD"] = json.dumps(rates)
     done = verify(path, model, cases, False)
     print(f"{model} · {len(done)} / {len(cases)}")
     if len(done) == len(cases):
@@ -63,12 +63,16 @@ def main():
     path.touch(exist_ok=True)
     if not os.getenv(secret):
         raise SystemExit("Нет секрета " + secret)
-    if key == "gpt" and done and not path.with_suffix(".sqlite").exists():
+    if (
+        model in GPT_PRICES
+        and done
+        and not (ledger or path.with_suffix(".sqlite")).exists()
+    ):
         raise SystemExit("Нужен исходный журнал расходов GPT.")
     preflight()
     os.environ[secret] = os.environ[secret].strip()
     client_model = client(model)
-    budget = Budget(path.with_suffix(".sqlite"))
+    budget = Budget(ledger or path.with_suffix(".sqlite"), cap)
     for i, c in enumerate(cases, 1):
         if c.case_id in done:
             continue
@@ -121,4 +125,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    key = sys.argv[1]
+    run_cases(key, *PROVIDERS[key], corpus(), Path("runs") / (key + ".jsonl"))
