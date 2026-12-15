@@ -1,0 +1,36 @@
+name: Verify 3000 recorded answers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'results/final/*.jsonl'
+      - '.github/workflows/verify.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Docker tests and verify the full dataset
+        run: |
+          python -m pip install -r requirements.txt
+          docker pull python:3.12-slim
+          python -m scripts.benchmark
+          python -m pytest -q -rs
+          python -m scripts.check_algorithms
+      - name: Recompute scores in isolated containers without API keys
+        run: |
+          python -m scripts.release --replay
+          diff -u results/final/leaderboard.md runs/release/leaderboard.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-bench
+          path: runs/release/

@@ -1,6 +1,7 @@
 """A self-contained report. No API credentials, network calls or external assets."""
 
 import base64
+from itertools import combinations
 import json
 import re
 from pathlib import Path
@@ -22,10 +23,18 @@ def render(groups, dest, archived, cases=None):
             r = rows[cid]
             answers[name] = dict(
                 ok=r["passed"],
+                limited=r.get("finish_reason") == "length"
+                or bool(
+                    r.get("answer_limit")
+                    and (r.get("usage") or {}).get("completion_tokens")
+                    == r["answer_limit"]
+                ),
                 ms=r["latency_ms"],
                 text=r["raw_output"],
                 metrics=r["metrics"],
                 cost=(r.get("billing") or {}).get("usd"),
+                input=(r.get("usage") or {}).get("prompt_tokens"),
+                output=(r.get("usage") or {}).get("completion_tokens"),
             )
         items.append(
             dict(
@@ -38,8 +47,33 @@ def render(groups, dest, archived, cases=None):
                 answers=answers,
             )
         )
+    stats = None
+    if not archived and len(cases) == 500:
+        from scripts.report import paired
+        from scripts.followup import MODELS
+
+        models = {name for name, _ in MODELS.values()} | {
+            f"Qwen2.5-Coder-{size}B-Instruct-Q4_K_M" for size in ["0.5", "1.5"]
+        }
+        if all(set(i["answers"]) == models for i in items):
+            pools = {
+                m: {key: groups[c.task][m][key] for key, c in cases.items()}
+                for m in models
+            }
+            rates = {}
+            for m in sorted(models):
+                rec = next(iter(pools[m].values()))
+                if rec.get("billing"):
+                    rates[m] = " / ".join(
+                        f"${r:.2f}" for r in rec["billing"]["rates"][:2]
+                    )
+            pairs = []
+            for a, b in combinations(sorted(models), 2):
+                _, d, l, h = paired(pools[a], pools[b])
+                pairs.append([a, b, 100 * d, 100 * l, 100 * h])
+            stats = dict(rates=rates, pairs=pairs)
     data = json.dumps(
-        dict(items=items, archived=archived),
+        dict(items=items, archived=archived, stats=stats),
         ensure_ascii=False,
         separators=(",", ":"),
         allow_nan=False,

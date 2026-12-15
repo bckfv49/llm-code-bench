@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Code Bench · Анализ кода</title>
 <!-- __OFLLICENSE__ -->
@@ -51,6 +51,34 @@ footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font
 .switch .on{background:white;color:#123e31;box-shadow:0 1px 3px #162b2020}.switch button:hover{color:var(--sea)}
 .scale{margin-top:11px;flex-wrap:wrap}.scale .lead{margin:0}.tbtn{line-height:1.28}
 @media(max-width:740px){.tasks{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.tbtn{min-width:0;padding:11px 1px;font-size:0}.tbtn .split{display:block;text-align:center;margin:0;font-size:12px}.tbtn i{display:block;font-size:10px;margin-top:3px;white-space:nowrap}.ribbon{gap:10px}.ribbon h2{font-size:20px}.switch{width:100%}.switch button{flex:1;text-align:center;padding:6px 2px;font-size:11px}.table{margin-top:16px}.dense .cell{height:16px}.legend{gap:12px}.legend .link{font-size:12px}.unit{padding-left:12px;padding-right:12px}}
+
+.runs{display:flex;gap:22px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.runs a,footer a{color:var(--faint);font-weight:500;text-decoration:none}
+.runs a{padding:5px 0;border-bottom:2px solid transparent}
+.runs a.current,.runs a:hover,footer a:hover{color:var(--sea);border-bottom-color:currentColor}
+.runs+.hero{padding-top:24px}
+.ranklist{display:grid;grid-template-columns: minmax(175px,1.3fr) minmax(106px,1.5fr) repeat(5,minmax(60px,.6fr)) 92px;align-items:stretch}
+.ranklist>*{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:15px 3px;font-variant-numeric:tabular-nums}
+.ranklist .name,.ranklist .first{justify-content:flex-start}
+.ranklist .last{justify-content:flex-end}
+.ranklist button{gap:4px}
+.ranklist button:hover,.ranklist button:focus-visible{background:var(--wash);color:var(--sea)}
+.ranklist .score{justify-content:flex-start;gap:9px;font:13px var(--mono);padding-right:18px}
+.score b{flex-grow:1;background:#e4e9e3;height:14px;border-radius:2px;overflow:hidden}
+.score i{display:block;height:100%;background:#08775f}
+.score span{width:3ch;text-align:right}
+.ranklist .percent{font-weight:600;letter-spacing:-.04em}
+.more{margin-block:36px 0}.more h2{margin-bottom:13px}.more details{border-top:1px solid var(--line);padding:16px 0}
+.more summary{cursor:pointer;font-size:17px;font-weight:600}
+.more summary:hover{color:var(--sea)}
+.scroll{overflow:auto;max-width:100%}.more table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;text-align:left}
+.more td,.more th{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}.more th{font-weight:500;color:var(--faint)}
+.more td:last-child,.more th:last-child{text-align:right}
+.extrahead{margin:31px 0 0}.extrahead .lead{max-width:75ch}.extrahead .link{margin:0}
+.btnreturn{margin-top:20px}.rates{font:13px/1.6 var(--mono)}.muted a,.note a{color:var(--sea)}
+.answer pre{max-height:380px;overflow:auto;tab-size:4}.answers{min-width:0}
+@media(min-width:741px) and (max-width:970px){.ranklist{grid-template-columns:170px 100px repeat(5,minmax(43px,1fr)) 76px}.ranklist button{font-size:13px}.ranklist .score{padding-right:8px}.ranklist .name{font-size:14px}}
+@media(max-width:740px){.ranklist{grid-template-columns: minmax(120px,1fr) minmax(65px,.8fr) 64px}.ranklist .taskscore{display:none}.ranklist .score{font-size:12px;gap:4px;padding-right:2px}.ranklist .name{font-size:13px}.ranklist .percent{font-size:19px}.ranklist .micro{font-size:10px}.ranklist>*{padding:13px 0}.runs{gap:6px 16px;font-size:13px;margin-top:13px}.more{margin-top:24px}.extrahead{flex-wrap:wrap;gap:8px}.more summary{font-size:15px}.extrahead .lead{font-size:13px}.runs+.hero{padding-top:18px}.btnreturn{margin-top:14px}.answer pre{max-height:300px}}
 </style></head>
 <body>
 <header><div class="wrap top">
@@ -59,12 +87,12 @@ footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font
 <button class="btn" id="download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="17"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Скачать CSV</button>
 </div></header>
 <main class="wrap"><div id="hero"></div><div id="view"></div><div id="detail"></div></main>
-<footer class="wrap split"><div>Code Bench &nbsp; / &nbsp; Ислам Сакалов</div><span>Анализ программного кода</span></footer>
+<footer class="wrap split"><div><a href="https://github.com/bckfv49/llm-code-bench">Проект на GitHub</a> &nbsp; / &nbsp; <a href="https://github.com/bckfv49/llm-code-bench/tree/main/data/licenses">Лицензии</a></div><span><a href="https://github.com/bckfv49/llm-code-bench/blob/main/results/final/leaderboard.md">Полный отчёт</a></span></footer>
 <div id="tip" hidden></div>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 'use strict';
-const {items,archived}=JSON.parse(document.getElementById('data').textContent);
+const {items,archived,stats}=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
@@ -75,13 +103,23 @@ const T={
  T5:['Алгоритмы','Сравниваем описание алгоритма с эталоном и проверяем оценки времени и памяти.']
 };
 const L={python:'Python',java:'Java',cpp:'C++'},ids=Object.keys(T);
+const full=Boolean(stats);
+const views={all:'Все модели',check:'GPT и GigaChat',pilot:'Пилот · GigaChat и Qwen'};
+const subset=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'all';
+if(full){
+ window.addEventListener('hashchange',()=>location.reload());
+ for(const c of items){
+  if(subset==='check')c.answers=Object.fromEntries(Object.entries(c.answers).filter(([m])=>m==='openai:gpt-5.4-mini'||m.startsWith('gigachat:')));
+  if(subset==='pilot')c.answers=Object.fromEntries(Object.entries(c.answers).filter(([m])=>m.includes('Qwen')||m.startsWith('gigachat:')));
+ }
+}
 const models=[...new Set(items.flatMap(c=>Object.keys(c.answers)))], rows=items.flatMap(c=>Object.entries(c.answers).map(([m,r])=>({c,m,r})));
 const known=items.filter(c=>Object.keys(c.answers).length),money=rows.filter(x=>x.r.cost!=null);
 const ico=d=>`<svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
 const left=ico('M12 4 6 10l6 6'),right=ico('M8 4l6 6-6 6');
-const name=m=>m.replace(/^(openai|gigachat|local):/,'').replace(/-Instruct-Q4_K_M$/,'').replace('Qwen2.5-Coder-','Qwen2.5 Coder ').replace('GigaChat-2-Pro','GigaChat 2 Pro');
+const name=m=>m.replace(/^(openai|gigachat|local):/,'').replace(/-Instruct-Q4_K_M$/,'').replace('Qwen2.5-Coder-','Qwen2.5 Coder ').replace('GigaChat-2-Pro','GigaChat 2 Pro').replace(/^gpt-([.0-9]+)-/,'GPT-$1 ');
 const variant=m=>m.includes('Q4_K_M')?'Instruct · Q4_K_M':(/^openai:/.test(m)?'OpenAI':/^gigachat:/.test(m)?'Сбер':'Локальная модель');
-let metric='both',section='results',task=known[0]?.t||'T1',chosen=known[0]||items[0],pool=[],page=0,search='',topic='',language='',state='',graphRows=[];
+let metric='both',section='results',task=full?'all':known[0]?.t||'T1',chosen=known[0]||items[0],pool=[],page=0,search='',topic='',language='',state='',graphRows=[];
 const pct=n=>(100*n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const word=(n,a,b,c)=>n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c;
 const passes=r=>task==='T1'&&metric!=='both'?Boolean(r.metrics[metric]):r.ok;
@@ -91,9 +129,38 @@ function draw(){
  all('[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===section));
  const title={results:'Сравнение моделей',cases:'Банк заданий',method:'Как устроена оценка'}[section];
  const nums=section==='cases'?[[items.length,'всего заданий'],[ids.length,'модулей'],[new Set(items.map(x=>x.l)).size,'языка']]:[[models.length,word(models.length,'модель','модели','моделей')],[known.length+' / '+items.length,'заданий в прогоне'],[rows.length,word(rows.length,'ответ','ответа','ответов')]];
- $('#hero').innerHTML=`<div class="hero split"><div><div class="kicker">${archived?'Пилотный прогон':'Результаты запуска'}</div><h1>${title}</h1></div><div class="numbers">${nums.map(([a,b])=>`<div class="unit"><strong>${a}</strong><small>${b}</small></div>`).join('')}</div></div>`;
+ $('#hero').innerHTML=(full?'<div class="runs" aria-label="Состав сравнения">'+Object.entries(views).map(([v,n])=>'<a class="'+(v===subset?'current':'')+'" href="#'+v+'">'+n+'</a>').join('')+'</div>':'')+`<div class="hero split"><div><div class="kicker">${archived?'Пилотный прогон':full?'Полный прогон · 5 модулей':'Результаты запуска'}</div><h1>${title}</h1></div><div class="numbers">${nums.map(([a,b])=>`<div class="unit"><strong>${a}</strong><small>${b}</small></div>`).join('')}</div></div>`;
  $('#detail').innerHTML='';
  if(section==='results')overview();else if(section==='cases')cases();else method();
+}
+function summary(base){
+ const scores=models.map(m=>{
+  const n=items.filter(c=>c.answers[m].ok).length;
+  const by=ids.map(t=>{const a=items.filter(c=>c.t===t);return a.filter(c=>c.answers[m].ok).length/a.length});
+  return {m,n,by}
+ }).sort((a,b)=>b.n-a.n||a.m.localeCompare(b.m));
+ const fail=items.filter(c=>models.every(m=>!c.answers[m].ok));
+ const int=n=>n.toLocaleString('ru-RU'),label=n=>n.toFixed(1).replace('.',',');
+ const cells=(a,tag='td')=>'<tr>'+a.map(v=>'<'+tag+'>'+safe(v)+'</'+tag+'>').join('')+'</tr>';
+ const table=(head,body)=>'<div class="scroll"><table>'+cells(head,'th')+body.map(a=>cells(a)).join('')+'</table></div>';
+ const groups=stats.pairs.filter(p=>models.includes(p[0])&&models.includes(p[1])).map(([a,b,d,l,h])=>[name(a)+' − '+name(b),label(d),label(l)+' … '+label(h),l<=0&&h>=0?'Включает ноль':'Исключает ноль']);
+ const leaderboard=scores.map(({m,n,by})=>
+  '<div class="name">'+safe(name(m))+'</div><div class="score"><b><i style="width:'+100*n/items.length+'%"></i></b><span>'+n+'</span></div>'+
+  by.map((p,j)=>'<button class="taskscore" data-t="'+ids[j]+'" title="'+T[ids[j]][0]+'">'+pct(p)+'</button>').join('')+
+  '<div class="percent last '+(n===scores[0].n?'pcthi':'')+'">'+pct(n/items.length)+'</div>').join('');
+ const fees=scores.map(({m})=>{
+  const a=items.map(c=>c.answers[m]),value=k=>a.every(r=>r[k]!=null)?int(a.reduce((s,r)=>s+r[k],0)):'н/д';
+  return [name(m),value('input'),value('output'),secs(a.reduce((s,r)=>s+r.ms,0)/a.length),stats.rates[m]||(m.startsWith('gigachat')?'$0 в квоте':'—'),a.every(r=>r.cost!=null)?'$'+a.reduce((s,r)=>s+r.cost,0).toFixed(5):m.includes('Qwen')?'Локально':'$0 в квоте'];
+ });
+ const breakdown=ids.map(t=>[T[t][0],fail.filter(c=>c.t===t).length,items.filter(c=>c.t===t).length]);
+ $('#view').innerHTML=base+'<div class="split extrahead"><h2>Итоги по всем заданиям</h2><button class="link" data-allfail="yes">Общие ошибки · '+fail.length+'</button></div>'+
+ '<p class="lead">Каждое задание даёт один балл. Выбери модуль, чтобы увидеть код, эталон и ответы моделей.</p>'+
+ '<div class="ranklist"><div class="first micro">Модель</div><div class="first micro">Из '+items.length+'</div>'+ids.map(t=>'<button class="micro taskscore" data-t="'+t+'">'+t+'</button>').join('')+'<div class="micro last">Успех</div>'+leaderboard+'</div>'+
+ '<p class="note">На исправление ошибок приходится 341 из 500 заданий. Результат с равным весом пяти модулей приведён ниже.</p>'+
+ '<div class="more"><details open><summary>Сравнение с равным весом модулей</summary>'+table(['Модель','По заданиям','По пяти модулям'],scores.map(({m,n,by})=>[name(m),pct(n/items.length),pct(by.reduce((s,p)=>s+p,0)/5)]))+'</details>'+
+ '<details><summary>Разница между моделями</summary><p class="note">Парный bootstrap, 5 000 повторов. Разница дана в процентных пунктах. Если интервал содержит ноль, превосходство не подтверждено. Интервалы рассчитаны для каждой пары без поправки на число сравнений.</p>'+table(['Пара','Разница','95% интервал','Вывод'],groups)+'</details>'+
+ '<details><summary>Общие ошибки</summary>'+table(['Модуль','Никто не справился','Заданий'],breakdown)+'<p class="note">Включены ответы с неверным форматом. Выводы относятся к выбранным моделям и заданиям.</p></details>'+
+ '<details><summary>Время, токены и стоимость</summary>'+table(['Модель','Вход','Выход','Среднее время','USD за 1 млн, вход / выход','Стоимость'],fees)+'<p class="note">У Qwen время включает обработку группы заданий. Облачные модели измерены по отдельным запросам. Учтены 500 полученных ответов каждой модели. Для GigaChat показан сценарий бесплатной квоты. Фактический тариф аккаунта неизвестен. Для Qwen не учитывается стоимость оборудования.</p></details></div>';
 }
 function overview(){
  const scope=items.filter(c=>c.t===task),responded=scope.filter(c=>Object.keys(c.answers).length);
@@ -102,9 +169,10 @@ function overview(){
  pool=shared.length?shared:responded;
  if(!pool.includes(chosen))chosen=pool[0];
  const base=`<div class="tasks">${ids.map(t=>`<button class="tbtn ${task===t?'on':''}" data-t="${t}" aria-pressed="${t===task}"><span class="split"><b>${t}</b><i>${known.filter(c=>c.t===t).length} / ${items.filter(c=>c.t===t).length}</i></span>${T[t][0]}</button>`).join('')}</div>`;
+ if(full&&task==='all'){summary(base);return}
  const title=present.length===1?`Одна модель · ${pool.length} ${word(pool.length,'задание','задания','заданий')}`:shared.length?`Общая выборка · ${pool.length}`:'Нет общих заданий';
  if(!responded.length){
-  $('#view').innerHTML=base+`<div class="empty"><h2>${T[task][0]}</h2><p class="lead">${T[task][1]}</p><p class="lead">В этом модуле ${scope.length} заданий. Ответов моделей пока нет.</p><button class="link" data-bank="${task}">Посмотреть задания →</button></div>`;
+  $('#view').innerHTML=base+`<div class="empty"><h2>${T[task][0]}</h2><p class="lead">${T[task][1]}</p><p class="lead">В этом модуле ${scope.length} заданий. Ответов моделей пока нет.</p><button class="link" data-bank="${task}">Посмотреть задания</button></div>`;
   return;
  }
  graphRows=present.map(m=>{
@@ -113,23 +181,43 @@ function overview(){
  }).sort((a,b)=>b.f-a.f||a.time-b.time);
  const cols=Math.min(pool.length>48&&innerWidth<740?18:48,pool.length);
  let hint=archived?(task==='T1'?'Условия запуска GigaChat и Qwen различались. Выводы ограничены общей выборкой.':'В этом модуле сохранились только ответы GigaChat.'):'Время включает ожидание ответа сервера.';
+ if(full&&subset!=='check')hint='У Qwen указано время от начала группы запросов до выдачи ответа. Оно несопоставимо с задержкой облачного API.';
  if(present.length>1&&!shared.length)hint='Модели решали разные задания. Проценты рассчитаны по доступным ответам каждой модели.';
  if(shared.length&&shared.length<responded.length)hint=`Показаны только ${shared.length} общих заданий из ${responded.length} с ответами.`;
  const switcher=task==='T1'?'<div class="switch">'+Object.entries({both:'Оба условия',type_accuracy:'Тип ошибки',exact_match:'Исправление'}).map(([v,l])=>`<button data-score="${v}" class="${metric===v?'on':''}">${l}</button>`).join('')+'</div>':'';
  const desc=task==='T1'&&metric!=='both'?(metric==='type_accuracy'?'Выделены задания, в которых модель верно назвала тип ошибки.':'Выделены задания, в которых предложенная правка совпала с эталоном.') : T[task][1];
- $('#view').innerHTML=base+`<div class="split ribbon" ><h2>${innerWidth<740?T[task][0]:title}</h2><div class="legend"><span class="inline"><i class="dot hit"></i>Зачтено</span><span class="inline"><i class="dot miss"></i>Ошибка</span>${!shared.length?'<span class="inline"><i class="dot na"></i>Нет ответа</span>':''}<button class="link" data-bank="${task}">К заданиям →</button></div></div><div class="split scale"><p class="lead">${desc}</p>${switcher}</div>
+ $('#view').innerHTML=base+(full?'<button class="link btnreturn" id="totals">Все пять модулей</button>':'')+`<div class="split ribbon" ><h2>${innerWidth<740?T[task][0]:title}</h2><div class="legend"><span class="inline"><i class="dot hit"></i>Зачтено</span><span class="inline"><i class="dot miss"></i>Ошибка</span>${!shared.length?'<span class="inline"><i class="dot na"></i>Нет ответа</span>':''}<button class="link" data-bank="${task}">К заданиям</button></div></div><div class="split scale"><p class="lead">${desc}</p>${switcher}</div>
  <div class="table"><div class="model thead micro"><div>Модель</div><div>Каждая отметка — задание</div><div>Зачтено</div><div>Время¹</div><div>Успех</div></div>
  ${graphRows.map(({m,n,len,f,time},j)=>`<div class="model"><div><div class="name">${safe(name(m))}</div><div class="sub">${safe(variant(m))}</div></div>
  <div class="cells ${pool.length>48?'dense':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${pool.map((c,i)=>{
  const r=c.answers[m],hint=safe(c.id+' · '+(r?(passes(r)?'Зачтено':'Ошибка')+' · '+secs(r.ms):'Нет ответа'));
  return `<button data-i="${i}" data-tip="${hint}" aria-label="${hint}" class="cell ${!r?'na':passes(r)?'hit':'miss'}"></button>`
  }).join('')}</div><div class="num">${n} / ${len}</div><div class="num ms">${secs(time)}</div><div class="percent ${f>0&&f===graphRows[0].f?'pcthi':''}">${pct(f)}</div></div>`).join('')}</div><p class="note">¹ Среднее время ответа. ${hint}</p>`;
+ if(full){
+  const tables={
+   T1:{type_accuracy:'Тип ошибки',exact_match:'Точная правка'},
+   T2:{line_precision:'Точность по строкам',line_recall:'Полнота по строкам',line_f1:'F1 по строкам',cwe_accuracy:'Верный CWE'},
+   T3:{tests_pass:'Все тесты пройдены'},
+   T4:{file_recall:'Найдено файлов',edge_recall:'Найдено связей',file_precision:'Точность по файлам',edge_precision:'Точность по связям'},
+   T5:{rouge_l:'ROUGE-L',time_accuracy:'Оценка времени',space_accuracy:'Оценка памяти'}
+  };
+  const labels=tables[task];
+  const body=graphRows.map(({m})=>{
+   const a=pool.map(c=>c.answers[m]);
+   return '<tr><td>'+safe(name(m))+'</td>'+Object.keys(labels).map(k=>{
+    const v=a.reduce((s,r)=>s+r.metrics[k],0)/a.length;
+    return '<td>'+(k==='rouge_l'?v.toFixed(3).replace('.',','):pct(v))+'</td>'
+   }).join('')+'<td>'+pct(a.filter(r=>r.ok).length/a.length)+'</td></tr>'
+  }).join('');
+  const note=task==='T4'?'<p class="note">Полнота показывает, какую долю нужных файлов или связей нашла модель. Точность показывает, какая доля названных элементов верна. Зачёт требует полного совпадения обоих списков.</p>':'';
+  $('#view').insertAdjacentHTML('beforeend','<div class="more"><details '+(task==='T4'?'open':'')+'><summary>Из чего складывается результат</summary>'+note+'<div class="scroll"><table><tr><th>Модель</th>'+Object.values(labels).map(l=>'<th>'+l+'</th>').join('')+'<th>Полный зачёт</th></tr>'+body+'</table></div></details></div>');
+ }
  detail();
 }
 function expected(c){
  const e=c.expected;
  if(c.t==='T1')return e.error_type+'\n'+(e.fix||'DELETE');
- if(c.t==='T2')return e.cwe+' · '+e.lines.join(', ');
+ if(c.t==='T2')return e.cwe+' · '+e.lines.join(', ')+'\n'+e.cause;
  if(c.t==='T3')return e.reference_solution;
  if(c.t==='T4')return e.files.join(', ')+'\n\n'+e.edges.map(a=>a.join(' → ')).join('\n');
  return e.summary+'\n\nВремя '+e.time+' · Память '+e.space;
@@ -146,15 +234,15 @@ function detail(){
  const c=chosen,i=pool.indexOf(c);
  if(!c||i<0){$('#detail').innerHTML='';return}
  all('.cell').forEach(el=>el.classList.toggle('pick',Number(el.dataset.i)===i));
- let ans=Object.entries(c.answers);
+ let ans=Object.entries(c.answers).sort((a,b)=>Number(b[1].ok)-Number(a[1].ok));
  const code=c.code.split('\n').map((x,i)=>`<span class="line"><span class="ln">${i+1}</span><span>${safe(x).replace(/\b(if|else|elif|def|from|import|return|try|except|class|static|int|void|for|in|while|public|private|throw|new|const)\b/g,'<b class="word">$1</b>')}</span></span>`).join('');
  $('#detail').innerHTML=`<section class="detail"><div class="split detailtop"><h2>Разбор задания</h2><div class="row"><button id="prev" class="btn sq" aria-label="Назад" ${i===0?'disabled':''}>${left}</button><span class="fine">${i+1} из ${pool.length}</span><button class="btn sq" aria-label="Вперёд" id="next" ${i+1>=pool.length?'disabled':''}>${right}</button></div></div>
  <div class="case"><div class="codebox"><div class="split"><span class="caseid">${safe(c.id)}</span><span class="micro">${safe(L[c.l]||c.l)}</span></div>${c.question?`<p class="question">${safe(c.question)}</p>`:''}<pre class="listing">${code}</pre><div class="gold"><div class="micro">Эталон</div><pre>${safe(expected(c))}</pre></div></div>
- <div class="answers">${ans.length?ans.map(([m,r])=>`<div class="answer"><div class="split"><span class="name">${safe(name(m))}</span><span class="badge ${r.ok?'':'fail'}">${r.ok?'✓ Зачтено':'× Ошибка'} &nbsp; <span class="fine">${secs(r.ms)}</span></span></div><pre>${safe(r.text||'Пустой ответ')}</pre><p class="why">${why(c.t,r)}</p></div>`).join(''):`<div class="answer"><h3>${T[c.t][0]}</h3><p class="lead">${T[c.t][1]}</p><p class="lead">Ответы ещё не получены.</p></div>`}</div></div></section>`;
+ <div class="answers">${ans.length?ans.map(([m,r])=>`<div class="answer"><div class="split"><span class="name">${safe(name(m))}</span><span class="badge ${r.ok?'':'fail'}">${r.ok?'✓ Зачтено':'× Ошибка'} &nbsp; <span class="fine">${secs(r.ms)}</span></span></div><pre>${safe(r.text||'Пустой ответ')}</pre><p class="why">${why(c.t,r)}${r.limited?' · Достигнут лимит длины ответа':''}</p></div>`).join(''):`<div class="answer"><h3>${T[c.t][0]}</h3><p class="lead">${T[c.t][1]}</p><p class="lead">Ответы ещё не получены.</p></div>`}</div></div></section>`;
 }
 
 function cases(){
- $('#view').innerHTML=`<div class="filters"><input type="search" id="query" aria-label="Поиск" placeholder="Поиск по коду или номеру задания" value="${safe(search)}"><select id="topic" class="select" aria-label="Модуль"><option value="">Все модули</option>${ids.map(t=>`<option value="${t}">${t} · ${T[t][0]}</option>`).join('')}</select><select id="language" class="select" aria-label="Язык"><option value="">Все языки</option>${Object.entries(L).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select id="state" class="select" aria-label="Статус"><option value="">Все задания</option><option value="yes">С ответами</option><option value="no">Без ответов</option><option value="fail">Все ошиблись</option><option value="diff">Разные оценки</option></select></div><div id="list"></div>`;
+ $('#view').innerHTML=`<div class="filters"><input type="search" id="query" aria-label="Поиск" placeholder="Поиск по коду или номеру задания" value="${safe(search)}"><select id="topic" class="select" aria-label="Модуль"><option value="">Все модули</option>${ids.map(t=>`<option value="${t}">${t} · ${T[t][0]}</option>`).join('')}</select><select id="language" class="select" aria-label="Язык"><option value="">Все языки</option>${Object.entries(L).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select id="state" class="select" aria-label="Статус"><option value="">Все задания</option><option value="yes">С ответами</option><option value="no">Без ответов</option><option value="fail">Все ошиблись</option><option value="diff">Разные оценки</option><option value="limited">Достигнут лимит</option></select></div><div id="list"></div>`;
  $('#topic').value=topic;$('#language').value=language;$('#state').value=state;
  $('.filters').oninput=()=>{topic=$('#topic').value;language=$('#language').value;state=$('#state').value;search=$('#query').value;page=0;updateList()};
  updateList();
@@ -162,7 +250,7 @@ function cases(){
 function updateList(){
  pool=items.filter(c=>{
   const a=Object.values(c.answers);
-  return (!topic||topic===c.t)&&(!language||language===c.l)&&(!search||(c.id+' '+c.code).toLowerCase().includes(search.toLowerCase()))&&(!state||{yes:a.length,no:!a.length,fail:a.length&&a.every(r=>!r.ok),diff:a.some(r=>r.ok)&&a.some(r=>!r.ok)}[state]);
+  return (!topic||topic===c.t)&&(!language||language===c.l)&&(!search||(c.id+' '+c.code).toLowerCase().includes(search.toLowerCase()))&&(!state||{yes:a.length,no:!a.length,limited:a.some(r=>r.limited),fail:a.length&&a.every(r=>!r.ok),diff:a.some(r=>r.ok)&&a.some(r=>!r.ok)}[state]);
  });
  if(!pool.includes(chosen)||Math.floor(pool.indexOf(chosen)/8)!==page)chosen=pool[page*8];
  $('#list').innerHTML=`<div class="index">${pool.slice(page*8,(page+1)*8).map((c,i)=>{
@@ -180,14 +268,15 @@ function method(){
  'Тесты новых решений выполняются в Docker. При повторном просмотре сохранённых результатов код модели не запускается.',
  'Граф показывает, какой файл вызывает функцию из другого файла. Для изменения сигнатуры в этих примерах достаточно обновить определение и прямые вызовы.',
  'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Для пилота выбран порог 0,25. Оценки времени и памяти должны совпасть с эталоном.'
- ][i]}</p><button class="link" data-bank="${t}">Все задания модуля (${items.filter(c=>c.t===t).length}) →</button></div></div>`).join('')}
+ ][i]}</p><button class="link" data-bank="${t}">Все задания модуля (${items.filter(c=>c.t===t).length})</button></div></div>`).join('')}
  <div class="method"><h2>Сравнение</h2><div><p>${archived?'GigaChat и две локальные версии Qwen отвечали на 41 общее задание. Параметры запуска различались. В этом пилоте GPT не участвовал.':'Для сравнения в каждом модуле выбираются задания, на которые ответили все представленные в нём модели.'}</p><p>Чтобы оценить разброс разницы между моделями, программа 5 000 раз выбирает пары ответов с возвращением. Интервалы для каждой пары приведены в отчёте Markdown.</p><div class="stack">${models.map(m=>`<span class="caseid">${safe(m)}</span>`).join('')}</div></div></div>
  <div class="method"><h2>Расходы</h2><div>${money.length?`По ${money.length} ответам с известной стоимостью получено $${money.reduce((s,x)=>s+x.r.cost,0).toFixed(6)}. Остальные ответы в сумму не входят.`:'Данных для расчёта стоимости нет. Отсутствие тарифа или числа токенов не означает нулевую стоимость.'}</div></div>`;
+ if(full)$('#view').innerHTML+='<div class="method"><h2>Границы исследования</h2><div><p>Модели выбраны по доступности и бюджету. Результаты охватывают три версии GPT, GigaChat и две локальные версии Qwen. В пилоте используется тот же набор ответов GigaChat.</p><p>В T2 используются учебные примеры. Для T4 сгенерированы мини-проекты. В T5 эталоны подготовлены для проекта и требуют экспертной проверки. Код на Java и C++ встречается только в T1.</p><p>Проверено сходство с CodeSearchNet и POJ-104. Из набора исключены и заменены 12 фрагментов Java. Состав закрытых обучающих наборов неизвестен.</p></div></div>';
 }
 function download(){
- const data=[['Модуль','Задание','Язык','Модель','Зачёт','Время (мс)','Стоимость (USD)'],...rows.map(({c,m,r})=>[c.t,c.id,L[c.l],m,Number(r.ok),r.ms,r.cost??''])];
+ const data=[['Модуль','Задание','Язык','Модель','Зачёт','Время (мс)','Стоимость (USD)','Токены вход','Токены выход','Достигнут лимит','Ответ','Метрики'],...rows.map(({c,m,r})=>[c.t,c.id,L[c.l],m,Number(r.ok),r.ms,r.cost??'',r.input??'',r.output??'',Number(r.limited),r.text,JSON.stringify(r.metrics)])];
  const csv=data.map(a=>a.map(v=>'"'+String(v).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='code-bench.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='code-bench-'+subset+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function pick(i,go){
  if(!pool[i])return;
@@ -200,6 +289,8 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.page||d.bank){section=d.page||'cases';page=0;language=state=search='';topic=d.bank||'';chosen=null;draw();window.scrollTo(0,0)}
  else if(d.score){metric=d.score;overview()}
+ else if(b.id==='totals'){task='all';metric='both';draw()}
+ else if(d.allfail){section='cases';chosen=null;page=0;search=language=topic='';state='fail';draw();window.scrollTo(0,0)}
  else if(d.t){metric='both';let pos=$('.tasks').scrollLeft;task=d.t;draw();$('.tasks').scrollLeft=pos;$('.tbtn.on').scrollIntoView({block:'nearest',inline:'nearest'})}
  else if(d.i!=null||d.row!=null){$('#tip').hidden=true;pick(Number(d.i??d.row),true)}
  else if(b.id==='prev'||b.id==='next')pick(pool.indexOf(chosen)+(b.id==='next'?1:-1),false);

@@ -66,6 +66,11 @@ def price(name, usage):
     ):
         rates = [0.75, 4.50, 0.075]
     if rates is None:
+        rates = {
+            "openai:gpt-5.4-nano": [0.20, 1.25, 0.02],
+            "openai:gpt-6-luna": [0.10, 0.50, 0.01],
+        }.get(name)
+    if rates is None:
         return None
     cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0
     inp = usage["prompt_tokens"]
@@ -118,7 +123,9 @@ def collect(cases, models, path, *, budget=None):
                         f"{model.name} {case.case_id}: {row['error']}. Повторите команду для продолжения."
                     )
                 if not (row["raw_output"] or "").strip():
-                    raise SystemExit(f"{model.name} {case.case_id}: пустой ответ. Нужен повтор запроса.")
+                    raise SystemExit(
+                        f"{model.name} {case.case_id}: пустой ответ. Нужен повтор запроса."
+                    )
                 row.update(
                     usage=model.usage,
                     billing=price(model.name, model.usage),

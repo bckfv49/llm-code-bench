@@ -54,9 +54,18 @@ def main():
         writer.writerow(["case_id", "neighbor", "cosine", "review"])
         writer.writerows(sorted(matches, key=lambda r: -r[2]))
     print(len(matches), "cases,", sum(m[-1] for m in matches), "flagged")
-    form = args.out / "review100.csv"
+    rng = random.Random(42)
+    sample = [
+        c
+        for task in ("T1", "T2", "T3", "T4", "T5")
+        for c in rng.sample([c for c in cases if c.task == task], 20)
+    ]
+    review_form(args.out / "review100.csv", sample)
+    review_form(args.out / "first100.csv", cases[:100])
+
+
+def review_form(form, selected):
     if not form.exists():
-        rng = random.Random(42)
         with form.open("x", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(
@@ -73,27 +82,26 @@ def main():
                     "comment",
                 ]
             )
-            for task in ("T1", "T2", "T3", "T4", "T5"):
-                for c in rng.sample([c for c in cases if c.task == task], 20):
-                    from src.evaluator import PROMPT_BUILDERS
+            for c in selected:
+                from src.evaluator import PROMPT_BUILDERS
 
-                    writer.writerow(
-                        [
-                            c.case_id,
-                            c.task,
-                            c.language,
-                            "\n".join(
-                                line.rstrip()
-                                for line in PROMPT_BUILDERS[c.task](c).split("\n")
-                            ),
-                            json.dumps(c.metadata, ensure_ascii=False),
-                            json.dumps(c.expected, ensure_ascii=False),
-                            "",
-                            "",
-                            "",
-                            "",
-                        ]
-                    )
+                writer.writerow(
+                    [
+                        c.case_id,
+                        c.task,
+                        c.language,
+                        "\n".join(
+                            line.rstrip()
+                            for line in PROMPT_BUILDERS[c.task](c).split("\n")
+                        ),
+                        json.dumps(c.metadata, ensure_ascii=False),
+                        json.dumps(c.expected, ensure_ascii=False),
+                        "",
+                        "",
+                        "",
+                        "",
+                    ]
+                )
 
 
 if __name__ == "__main__":

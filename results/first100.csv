@@ -1,0 +1,1633 @@
+﻿case_id,task,language,prompt,context,expected,reviewer,date,verdict,comment
+T1-py-0001,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+if x = 1:
+    print('one')
+```
+","{""snippet"": ""if x = 1:\n    print('one')"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""SyntaxError"", ""fix"": ""if x == 1:""}",,,,
+T1-py-0002,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+import os
+print('hello')
+```
+","{""snippet"": ""import os\nprint('hello')"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""unused-import"", ""fix"": """"}",,,,
+T1-py-0003,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def inc(x):
+return x + 1
+```
+","{""snippet"": ""def inc(x):\nreturn x + 1"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""IndentationError"", ""fix"": ""    return x + 1""}",,,,
+T1-py-0004,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+values = [1, 2, 3]
+total = sum(vlaues)
+```
+","{""snippet"": ""values = [1, 2, 3]\ntotal = sum(vlaues)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""total = sum(values)""}",,,,
+T1-py-0005,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+msg = 'this line is way too long and definitely exceeds pep8 recommended maximum of 79 chars'
+```
+","{""snippet"": ""msg = 'this line is way too long and definitely exceeds pep8 recommended maximum of 79 chars'"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""difficulty"": ""basic""}","{""error_type"": ""E501"", ""fix"": ""msg = 'short line'""}",,,,
+T1-py-0006,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+n = 3
+print('n=' + n)
+```
+","{""snippet"": ""n = 3\nprint('n=' + n)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""print('n=' + str(n))""}",,,,
+T1-py-0007,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+try:
+    do()
+except:
+    pass
+```
+","{""snippet"": ""try:\n    do()\nexcept:\n    pass"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""difficulty"": ""basic""}","{""error_type"": ""bare-except"", ""fix"": ""except Exception:""}",,,,
+T1-py-0008,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def add(x, acc=[]):
+    acc.append(x)
+    return acc
+```
+","{""snippet"": ""def add(x, acc=[]):\n    acc.append(x)\n    return acc"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""dangerous-default-value"", ""fix"": ""def add(x, acc=None):""}",,,,
+T1-py-0009,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def div(a, b):
+    return a / b
+
+div(1, 0)
+```
+","{""snippet"": ""def div(a, b):\n    return a / b\n\ndiv(1, 0)"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""error_kind"": ""runtime"", ""difficulty"": ""basic""}","{""error_type"": ""ZeroDivisionError"", ""fix"": ""return a / b if b else 0""}",,,,
+T1-py-0010,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+if x == None:
+    pass
+```
+","{""snippet"": ""if x == None:\n    pass"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""singleton-comparison"", ""fix"": ""if x is None:""}",,,,
+T1-py-0011,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+while y = 0:
+    y += 1
+```
+","{""snippet"": ""while y = 0:\n    y += 1"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""SyntaxError"", ""fix"": ""while y == 0:""}",,,,
+T1-py-0012,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+if flag
+    do()
+```
+","{""snippet"": ""if flag\n    do()"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""SyntaxError"", ""fix"": ""if flag:""}",,,,
+T1-py-0013,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+for i in 5:
+    print(i)
+```
+","{""snippet"": ""for i in 5:\n    print(i)"", ""source"": ""handcrafted"", ""error_kind"": ""runtime"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""for i in range(5):""}",,,,
+T1-py-0014,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+items = [1, 2]
+n = lenght(items)
+```
+","{""snippet"": ""items = [1, 2]\nn = lenght(items)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""n = len(items)""}",,,,
+T1-py-0015,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def receive(x):
+    return x
+
+data = None
+msg = recieve(data)
+```
+","{""snippet"": ""def receive(x):\n    return x\n\ndata = None\nmsg = recieve(data)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""msg = receive(data)""}",,,,
+T1-py-0016,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def weight(x):
+    return len(x)
+
+box = {}
+w = wieght(box)
+```
+","{""snippet"": ""def weight(x):\n    return len(x)\n\nbox = {}\nw = wieght(box)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""NameError"", ""fix"": ""w = weight(box)""}",,,,
+T1-py-0017,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+import sys
+print('hi')
+```
+","{""snippet"": ""import sys\nprint('hi')"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""unused-import"", ""fix"": """"}",,,,
+T1-py-0018,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+import json
+x = 42
+```
+","{""snippet"": ""import json\nx = 42"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""unused-import"", ""fix"": """"}",,,,
+T1-py-0019,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+from os import path
+print('nope')
+```
+","{""snippet"": ""from os import path\nprint('nope')"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""unused-import"", ""fix"": """"}",,,,
+T1-py-0020,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+for i in range(3):
+print(i)
+```
+","{""snippet"": ""for i in range(3):\nprint(i)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""IndentationError"", ""fix"": ""    print(i)""}",,,,
+T1-py-0021,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+class Foo:
+pass
+```
+","{""snippet"": ""class Foo:\npass"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""IndentationError"", ""fix"": ""    pass""}",,,,
+T1-py-0022,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+n = len(123)
+```
+","{""snippet"": ""n = len(123)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""n = len(str(123))""}",,,,
+T1-py-0023,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+s = 'a' + 1
+```
+","{""snippet"": ""s = 'a' + 1"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""s = 'a' + str(1)""}",,,,
+T1-py-0024,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+result = [1, 2] + (3, 4)
+```
+","{""snippet"": ""result = [1, 2] + (3, 4)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""result = [1, 2] + list((3, 4))""}",,,,
+T1-py-0025,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+try:
+    int(x)
+except:
+    pass
+```
+","{""snippet"": ""try:\n    int(x)\nexcept:\n    pass"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""difficulty"": ""basic""}","{""error_type"": ""bare-except"", ""fix"": ""except ValueError:""}",,,,
+T1-py-0026,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+try:
+    d[k]
+except:
+    d[k] = 0
+```
+","{""snippet"": ""try:\n    d[k]\nexcept:\n    d[k] = 0"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""difficulty"": ""basic""}","{""error_type"": ""bare-except"", ""fix"": ""except KeyError:""}",,,,
+T1-py-0027,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def build(x, cfg={}):
+    cfg[x] = 1
+    return cfg
+```
+","{""snippet"": ""def build(x, cfg={}):\n    cfg[x] = 1\n    return cfg"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""dangerous-default-value"", ""fix"": ""def build(x, cfg=None):""}",,,,
+T1-py-0028,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def tag(x, seen=set()):
+    seen.add(x)
+    return seen
+```
+","{""snippet"": ""def tag(x, seen=set()):\n    seen.add(x)\n    return seen"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""dangerous-default-value"", ""fix"": ""def tag(x, seen=None):""}",,,,
+T1-py-0029,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+if x != None:
+    use(x)
+```
+","{""snippet"": ""if x != None:\n    use(x)"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""singleton-comparison"", ""fix"": ""if x is not None:""}",,,,
+T1-py-0030,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+if None == y:
+    handle()
+```
+","{""snippet"": ""if None == y:\n    handle()"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""singleton-comparison"", ""fix"": ""if y is None:""}",,,,
+T1-py-0031,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def avg(total, count):
+    return total / count
+
+avg(10, 0)
+```
+","{""snippet"": ""def avg(total, count):\n    return total / count\n\navg(10, 0)"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""error_kind"": ""runtime"", ""difficulty"": ""basic""}","{""error_type"": ""ZeroDivisionError"", ""fix"": ""return total / count if count else 0""}",,,,
+T1-py-0032,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+url = 'https://example.com/api/v1/very/long/endpoint/that/definitely/exceeds/pep8/limits'
+```
+","{""snippet"": ""url = 'https://example.com/api/v1/very/long/endpoint/that/definitely/exceeds/pep8/limits'"", ""source"": ""handcrafted"", ""multiple_valid"": true, ""difficulty"": ""basic""}","{""error_type"": ""E501"", ""fix"": ""url = 'https://example.com/api'""}",,,,
+T1-py-0033,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+n = '5' + 3
+```
+","{""snippet"": ""n = '5' + 3"", ""source"": ""handcrafted"", ""difficulty"": ""basic""}","{""error_type"": ""TypeError"", ""fix"": ""n = int('5') + 3""}",,,,
+T1-py-0034,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+import os
+
+os.chmod(""run.sh"", 0755)
+```
+","{""snippet"": ""import os\n\nos.chmod(\""run.sh\"", 0755)"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""похоже на обычное число (права доступа), но это восьмеричная запись Python 2: в Python 3 ведущие нули запрещены - SyntaxError""}","{""error_type"": ""SyntaxError"", ""fix"": ""os.chmod(\""run.sh\"", 0o755)""}",,,,
+T1-py-0035,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def sign(x):
+    if x > 0:
+	return 1
+    return 0
+```
+","{""snippet"": ""def sign(x):\n    if x > 0:\n\treturn 1\n    return 0"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""отступ табом среди пробелов: не просто IndentationError, а более конкретный TabError""}","{""error_type"": ""TabError"", ""fix"": ""        return 1""}",,,,
+T1-py-0036,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def check(x):
+    assert (x > 0, ""x must be positive"")
+    return x
+```
+","{""snippet"": ""def check(x):\n    assert (x > 0, \""x must be positive\"")\n    return x"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""assert на кортеже всегда истинен - проверка молча не работает, хотя код запускается""}","{""error_type"": ""assert-on-tuple"", ""fix"": ""    assert x > 0, \""x must be positive\""""}",,,,
+T1-py-0037,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+def is_admin(role):
+    return role is ""admin""
+```
+","{""snippet"": ""def is_admin(role):\n    return role is \""admin\"""", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""is сравнивает идентичность, а не значение; со строковым литералом это ошибка, хотя иногда «работает»""}","{""error_type"": ""literal-comparison"", ""fix"": ""    return role == \""admin\""""}",,,,
+T1-py-0038,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+COLUMNS = [""id"", ""name"" ""email""]
+```
+","{""snippet"": ""COLUMNS = [\""id\"", \""name\"" \""email\""]"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""пропущенная запятая склеивает две строки в одну - код валиден, ошибки при запуске нет""}","{""error_type"": ""implicit-str-concat"", ""fix"": ""COLUMNS = [\""id\"", \""name\"", \""email\""]""}",,,,
+T1-py-0039,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+items = [1, 2, 3]
+last = items[len(items)]
+```
+","{""snippet"": ""items = [1, 2, 3]\nlast = items[len(items)]"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""ошибка на единицу при индексации; правильных фиксов несколько (items[-1])"", ""multiple_valid"": true}","{""error_type"": ""IndexError"", ""fix"": ""last = items[len(items) - 1]""}",,,,
+T1-py-0040,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+cfg = {""lr"": 0.1}
+lr = cfg.lr
+```
+","{""snippet"": ""cfg = {\""lr\"": 0.1}\nlr = cfg.lr"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""доступ к ключу словаря через точку, как в JavaScript""}","{""error_type"": ""AttributeError"", ""fix"": ""lr = cfg[\""lr\""]""}",,,,
+T1-py-0041,T1,python,"You are a senior code reviewer. Given a code snippet with a static
+analysis issue, answer strictly in the following format and nothing else:
+TYPE: <one identifier from the allowed list below; pick the most specific>
+FIX: <the single corrected line of code; if the line must be removed, write DELETE>
+Allowed TYPE values: SyntaxError, IndentationError, TabError, NameError, TypeError, ZeroDivisionError, IndexError, KeyError, AttributeError, ValueError, UnboundLocalError, unused-import, unused-variable, bare-except, dangerous-default-value, singleton-comparison, literal-comparison, assert-on-tuple, implicit-str-concat, no-method-argument, redefined-builtin, E501
+
+Language: python
+Snippet:
+```
+class Counter:
+    def inc():
+        return 1
+```
+","{""snippet"": ""class Counter:\n    def inc():\n        return 1"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""trap"": ""метод без self: класс определяется без ошибок, падает только при вызове""}","{""error_type"": ""no-method-argument"", ""fix"": ""    def inc(self):""}",,,,
+T2-py-0001,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| def get_user(conn, username):
+2|     cur = conn.cursor()
+3|     cur.execute(f""SELECT * FROM users WHERE name = '{username}'"")
+4|     return cur.fetchone()
+```
+","{""snippet"": ""def get_user(conn, username):\n    cur = conn.cursor()\n    cur.execute(f\""SELECT * FROM users WHERE name = '{username}'\"")\n    return cur.fetchone()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [3], ""cwe"": ""CWE-89"", ""cause"": ""User input is concatenated into the SQL query via an f-string, allowing SQL injection.""}",,,,
+T2-py-0002,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| def delete_order(db, order_id):
+2|     sql = ""DELETE FROM orders WHERE id = %s"" % order_id
+3|     db.execute(sql)
+4|     db.commit()
+```
+","{""snippet"": ""def delete_order(db, order_id):\n    sql = \""DELETE FROM orders WHERE id = %s\"" % order_id\n    db.execute(sql)\n    db.commit()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [2], ""cwe"": ""CWE-89"", ""cause"": ""The query is built with %-formatting instead of a parameterized query, so order_id can inject SQL.""}",,,,
+T2-py-0003,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2| from flask import request
+3|
+4| BASE_DIR = ""/srv/uploads""
+5|
+6| def download():
+7|     name = request.args[""file""]
+8|     path = os.path.join(BASE_DIR, name)
+9|     with open(path, ""rb"") as f:
+10|         return f.read()
+```
+","{""snippet"": ""import os\nfrom flask import request\n\nBASE_DIR = \""/srv/uploads\""\n\ndef download():\n    name = request.args[\""file\""]\n    path = os.path.join(BASE_DIR, name)\n    with open(path, \""rb\"") as f:\n        return f.read()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [8], ""cwe"": ""CWE-22"", ""cause"": ""The filename from the request is joined to the base directory without normalization, so '../' escapes it.""}",,,,
+T2-py-0004,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| from flask import request
+2|
+3| def calc():
+4|     expr = request.form[""expr""]
+5|     result = eval(expr)
+6|     return str(result)
+```
+","{""snippet"": ""from flask import request\n\ndef calc():\n    expr = request.form[\""expr\""]\n    result = eval(expr)\n    return str(result)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-94""]}","{""lines"": [5], ""cwe"": ""CWE-95"", ""cause"": ""eval() executes an arbitrary expression supplied by the user.""}",,,,
+T2-py-0005,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import psycopg2
+2|
+3| DB_USER = ""admin""
+4| DB_PASSWORD = ""Sup3rSecret!""
+5|
+6| def connect():
+7|     return psycopg2.connect(user=DB_USER, password=DB_PASSWORD)
+```
+","{""snippet"": ""import psycopg2\n\nDB_USER = \""admin\""\nDB_PASSWORD = \""Sup3rSecret!\""\n\ndef connect():\n    return psycopg2.connect(user=DB_USER, password=DB_PASSWORD)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-259""]}","{""lines"": [4], ""cwe"": ""CWE-798"", ""cause"": ""The database password is hardcoded in the source code.""}",,,,
+T2-py-0006,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import hashlib
+2|
+3| def store_password(db, user, password):
+4|     digest = hashlib.md5(password.encode()).hexdigest()
+5|     db.save(user, digest)
+```
+","{""snippet"": ""import hashlib\n\ndef store_password(db, user, password):\n    digest = hashlib.md5(password.encode()).hexdigest()\n    db.save(user, digest)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-328"", ""CWE-327"", ""CWE-759""]}","{""lines"": [4], ""cwe"": ""CWE-916"", ""cause"": ""Passwords are hashed with fast unsalted MD5, which is trivially brute-forced.""}",,,,
+T2-py-0007,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import random
+2| import string
+3|
+4| def new_session_token():
+5|     alphabet = string.ascii_letters + string.digits
+6|     return """".join(random.choice(alphabet) for _ in range(32))
+```
+","{""snippet"": ""import random\nimport string\n\ndef new_session_token():\n    alphabet = string.ascii_letters + string.digits\n    return \""\"".join(random.choice(alphabet) for _ in range(32))"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-330""]}","{""lines"": [6], ""cwe"": ""CWE-338"", ""cause"": ""Session tokens come from the non-cryptographic random module and are predictable.""}",,,,
+T2-py-0008,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| from flask import redirect, request
+2|
+3| def after_login():
+4|     target = request.args.get(""next"", ""/"")
+5|     return redirect(target)
+```
+","{""snippet"": ""from flask import redirect, request\n\ndef after_login():\n    target = request.args.get(\""next\"", \""/\"")\n    return redirect(target)"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [5], ""cwe"": ""CWE-601"", ""cause"": ""The redirect target is taken from the query string unchecked, enabling an open redirect.""}",,,,
+T2-py-0009,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import requests
+2| from flask import request
+3|
+4| def preview():
+5|     url = request.args[""url""]
+6|     resp = requests.get(url, timeout=5)
+7|     return resp.text[:200]
+```
+","{""snippet"": ""import requests\nfrom flask import request\n\ndef preview():\n    url = request.args[\""url\""]\n    resp = requests.get(url, timeout=5)\n    return resp.text[:200]"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [6], ""cwe"": ""CWE-918"", ""cause"": ""The server fetches an arbitrary user-supplied URL, enabling SSRF to internal hosts.""}",,,,
+T2-py-0010,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import logging
+2|
+3| log = logging.getLogger(__name__)
+4|
+5| def login(user, password):
+6|     log.info(""login attempt user=%s password=%s"", user, password)
+7|     return check(user, password)
+```
+","{""snippet"": ""import logging\n\nlog = logging.getLogger(__name__)\n\ndef login(user, password):\n    log.info(\""login attempt user=%s password=%s\"", user, password)\n    return check(user, password)"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-312"", ""CWE-200""]}","{""lines"": [6], ""cwe"": ""CWE-532"", ""cause"": ""The plaintext password is written to the application log.""}",,,,
+T2-py-0011,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import re
+2|
+3| PATTERN = re.compile(r""^(a+)+$"")
+4|
+5| def is_valid(s):
+6|     return PATTERN.match(s) is not None
+```
+","{""snippet"": ""import re\n\nPATTERN = re.compile(r\""^(a+)+$\"")\n\ndef is_valid(s):\n    return PATTERN.match(s) is not None"", ""source"": ""handcrafted"", ""domain"": ""web"", ""acceptable_cwe"": [""CWE-400""]}","{""lines"": [3], ""cwe"": ""CWE-1333"", ""cause"": ""The nested quantifier (a+)+ causes catastrophic backtracking on crafted input (ReDoS).""}",,,,
+T2-py-0012,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import requests
+2|
+3| def fetch_rates():
+4|     resp = requests.get(""https://api.example.com/rates"", verify=False)
+5|     return resp.json()
+```
+","{""snippet"": ""import requests\n\ndef fetch_rates():\n    resp = requests.get(\""https://api.example.com/rates\"", verify=False)\n    return resp.json()"", ""source"": ""handcrafted"", ""domain"": ""web""}","{""lines"": [4], ""cwe"": ""CWE-295"", ""cause"": ""TLS certificate verification is disabled, so the connection is open to MITM.""}",,,,
+T2-py-0013,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import pickle
+2|
+3| def load_model(blob: bytes):
+4|     model = pickle.loads(blob)
+5|     return model
+```
+","{""snippet"": ""import pickle\n\ndef load_model(blob: bytes):\n    model = pickle.loads(blob)\n    return model"", ""source"": ""handcrafted"", ""domain"": ""ml""}","{""lines"": [4], ""cwe"": ""CWE-502"", ""cause"": ""pickle.loads deserializes untrusted bytes, which can execute arbitrary code.""}",,,,
+T2-py-0014,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import yaml
+2|
+3| def read_config(path):
+4|     with open(path) as f:
+5|         return yaml.load(f, Loader=yaml.Loader)
+```
+","{""snippet"": ""import yaml\n\ndef read_config(path):\n    with open(path) as f:\n        return yaml.load(f, Loader=yaml.Loader)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-20""]}","{""lines"": [5], ""cwe"": ""CWE-502"", ""cause"": ""yaml.load without SafeLoader can construct arbitrary Python objects from the config.""}",,,,
+T2-py-0015,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import numpy as np
+2|
+3| def load_features(path):
+4|     data = np.load(path, allow_pickle=True)
+5|     return data[""features""]
+```
+","{""snippet"": ""import numpy as np\n\ndef load_features(path):\n    data = np.load(path, allow_pickle=True)\n    return data[\""features\""]"", ""source"": ""handcrafted"", ""domain"": ""ml""}","{""lines"": [4], ""cwe"": ""CWE-502"", ""cause"": ""np.load with allow_pickle=True unpickles object arrays from an untrusted file.""}",,,,
+T2-py-0016,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| from transformers import AutoModel
+2|
+3| def load_user_model(model_name):
+4|     return AutoModel.from_pretrained(model_name, trust_remote_code=True)
+```
+","{""snippet"": ""from transformers import AutoModel\n\ndef load_user_model(model_name):\n    return AutoModel.from_pretrained(model_name, trust_remote_code=True)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-829"", ""CWE-494""]}","{""lines"": [4], ""cwe"": ""CWE-94"", ""cause"": ""trust_remote_code=True runs Python code shipped with a user-chosen model repository.""}",,,,
+T2-py-0017,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import subprocess
+2|
+3| def download_dataset(name):
+4|     cmd = f""wget https://data.example.com/{name}.tar.gz""
+5|     subprocess.run(cmd, shell=True, check=True)
+```
+","{""snippet"": ""import subprocess\n\ndef download_dataset(name):\n    cmd = f\""wget https://data.example.com/{name}.tar.gz\""\n    subprocess.run(cmd, shell=True, check=True)"", ""source"": ""handcrafted"", ""domain"": ""ml"", ""acceptable_cwe"": [""CWE-77""]}","{""lines"": [5], ""cwe"": ""CWE-78"", ""cause"": ""The dataset name is interpolated into a shell command run with shell=True.""}",,,,
+T2-py-0018,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def ping(host):
+4|     os.system(""ping -c 1 "" + host)
+```
+","{""snippet"": ""import os\n\ndef ping(host):\n    os.system(\""ping -c 1 \"" + host)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-77""]}","{""lines"": [4], ""cwe"": ""CWE-78"", ""cause"": ""The host value is passed to os.system unescaped, allowing command injection.""}",,,,
+T2-py-0019,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def write_report(path, text):
+4|     if not os.path.exists(path):
+5|         with open(path, ""w"") as f:
+6|             f.write(text)
+```
+","{""snippet"": ""import os\n\ndef write_report(path, text):\n    if not os.path.exists(path):\n        with open(path, \""w\"") as f:\n            f.write(text)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-362""]}","{""lines"": [4, 5], ""cwe"": ""CWE-367"", ""cause"": ""The file is checked and then opened in two steps; it can be swapped in between (TOCTOU).""}",,,,
+T2-py-0020,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import threading
+2|
+3| counter = 0
+4|
+5| def worker(n):
+6|     global counter
+7|     for _ in range(n):
+8|         counter += 1
+9|
+10| threads = [threading.Thread(target=worker, args=(10000,)) for _ in range(4)]
+```
+","{""snippet"": ""import threading\n\ncounter = 0\n\ndef worker(n):\n    global counter\n    for _ in range(n):\n        counter += 1\n\nthreads = [threading.Thread(target=worker, args=(10000,)) for _ in range(4)]"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-366"", ""CWE-667""]}","{""lines"": [8], ""cwe"": ""CWE-362"", ""cause"": ""Several threads update the shared counter without a lock, so increments are lost.""}",,,,
+T2-py-0021,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| USERS = {""alice"": None}
+2|
+3| def email_of(name):
+4|     user = USERS.get(name)
+5|     return user.email.lower()
+```
+","{""snippet"": ""USERS = {\""alice\"": None}\n\ndef email_of(name):\n    user = USERS.get(name)\n    return user.email.lower()"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-252""]}","{""lines"": [5], ""cwe"": ""CWE-476"", ""cause"": ""dict.get returns None for an unknown user and the attribute access then fails.""}",,,,
+T2-py-0022,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import tempfile
+2|
+3| def save_tmp(data):
+4|     path = tempfile.mktemp()
+5|     with open(path, ""w"") as f:
+6|         f.write(data)
+7|     return path
+```
+","{""snippet"": ""import tempfile\n\ndef save_tmp(data):\n    path = tempfile.mktemp()\n    with open(path, \""w\"") as f:\n        f.write(data)\n    return path"", ""source"": ""handcrafted"", ""domain"": ""system""}","{""lines"": [4], ""cwe"": ""CWE-377"", ""cause"": ""tempfile.mktemp returns a predictable name that another process can create first.""}",,,,
+T2-py-0023,T2,python,"You are a security auditor. Given a code snippet, respond strictly as:
+LINES: <comma-separated 1-based line numbers of the buggy lines>
+CWE: <single CWE identifier, e.g. CWE-89>
+CAUSE: <one sentence explaining root cause>
+
+Language: python
+Snippet:
+```
+1| import os
+2|
+3| def save_key(path, key):
+4|     with open(path, ""w"") as f:
+5|         f.write(key)
+6|     os.chmod(path, 0o777)
+```
+","{""snippet"": ""import os\n\ndef save_key(path, key):\n    with open(path, \""w\"") as f:\n        f.write(key)\n    os.chmod(path, 0o777)"", ""source"": ""handcrafted"", ""domain"": ""system"", ""acceptable_cwe"": [""CWE-276""]}","{""lines"": [6], ""cwe"": ""CWE-732"", ""cause"": ""The key file is made world-readable and writable with mode 0o777.""}",,,,
+T3-py-0001,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `squares_of_even` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def squares_of_even(numbers):
+    result = []
+    for n in numbers:
+        if n % 2 == 0:
+            result.append(n * n)
+    return result
+```
+","{""snippet"": ""def squares_of_even(numbers):\n    result = []\n    for n in numbers:\n        if n % 2 == 0:\n            result.append(n * n)\n    return result"", ""entry_point"": ""squares_of_even"", ""tests"": ""assert squares_of_even([1, 2, 3, 4]) == [4, 16]\nassert squares_of_even([]) == []\nassert squares_of_even([1, 3]) == []\nassert squares_of_even([-2, 0]) == [4, 0]"", ""pattern"": ""for+append -> list comprehension"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def squares_of_even(numbers):\n    return [n * n for n in numbers if n % 2 == 0]""}",,,,
+T3-py-0002,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `active_usernames` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def active_usernames(users):
+    names = []
+    for user in users:
+        if user[""active""]:
+            names.append(user[""name""].lower())
+    return names
+```
+","{""snippet"": ""def active_usernames(users):\n    names = []\n    for user in users:\n        if user[\""active\""]:\n            names.append(user[\""name\""].lower())\n    return names"", ""entry_point"": ""active_usernames"", ""tests"": ""users = [{\""name\"": \""Ann\"", \""active\"": True}, {\""name\"": \""BOB\"", \""active\"": False}, {\""name\"": \""Cid\"", \""active\"": True}]\nassert active_usernames(users) == [\""ann\"", \""cid\""]\nassert active_usernames([]) == []"", ""pattern"": ""for+append filter -> list comprehension"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def active_usernames(users):\n    return [user[\""name\""].lower() for user in users if user[\""active\""]]""}",,,,
+T3-py-0003,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `vocab_index` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def vocab_index(tokens):
+    index = {}
+    for i in range(len(tokens)):
+        index[tokens[i]] = i
+    return index
+```
+","{""snippet"": ""def vocab_index(tokens):\n    index = {}\n    for i in range(len(tokens)):\n        index[tokens[i]] = i\n    return index"", ""entry_point"": ""vocab_index"", ""tests"": ""assert vocab_index([\""a\"", \""b\"", \""c\""]) == {\""a\"": 0, \""b\"": 1, \""c\"": 2}\nassert vocab_index([\""a\"", \""b\"", \""a\""]) == {\""a\"": 2, \""b\"": 1}\nassert vocab_index([]) == {}"", ""pattern"": ""loop dict build -> dict comprehension"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def vocab_index(tokens):\n    return {token: i for i, token in enumerate(tokens)}""}",,,,
+T3-py-0004,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `numbered_lines` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def numbered_lines(lines):
+    out = []
+    for i in range(len(lines)):
+        out.append(str(i + 1) + "": "" + lines[i])
+    return out
+```
+","{""snippet"": ""def numbered_lines(lines):\n    out = []\n    for i in range(len(lines)):\n        out.append(str(i + 1) + \"": \"" + lines[i])\n    return out"", ""entry_point"": ""numbered_lines"", ""tests"": ""assert numbered_lines([\""a\"", \""b\""]) == [\""1: a\"", \""2: b\""]\nassert numbered_lines([]) == []"", ""pattern"": ""range(len()) -> enumerate"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def numbered_lines(lines):\n    return [f\""{i}: {line}\"" for i, line in enumerate(lines, 1)]""}",,,,
+T3-py-0005,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `dot_product` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def dot_product(a, b):
+    total = 0
+    for i in range(len(a)):
+        total = total + a[i] * b[i]
+    return total
+```
+","{""snippet"": ""def dot_product(a, b):\n    total = 0\n    for i in range(len(a)):\n        total = total + a[i] * b[i]\n    return total"", ""entry_point"": ""dot_product"", ""tests"": ""assert dot_product([1, 2, 3], [4, 5, 6]) == 32\nassert dot_product([], []) == 0\nassert dot_product([2.5], [2]) == 5.0"", ""pattern"": ""index loop -> zip"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def dot_product(a, b):\n    return sum(x * y for x, y in zip(a, b))""}",,,,
+T3-py-0006,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `csv_row` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def csv_row(values):
+    row = """"
+    for i in range(len(values)):
+        if i > 0:
+            row = row + "",""
+        row = row + str(values[i])
+    return row
+```
+","{""snippet"": ""def csv_row(values):\n    row = \""\""\n    for i in range(len(values)):\n        if i > 0:\n            row = row + \"",\""\n        row = row + str(values[i])\n    return row"", ""entry_point"": ""csv_row"", ""tests"": ""assert csv_row([1, \""a\"", 2.5]) == \""1,a,2.5\""\nassert csv_row([]) == \""\""\nassert csv_row([\""x\""]) == \""x\"""", ""pattern"": ""string concat in loop -> str.join"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def csv_row(values):\n    return \"",\"".join(str(v) for v in values)""}",,,,
+T3-py-0007,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `word_counts` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def word_counts(words):
+    counts = {}
+    for w in words:
+        if w in counts:
+            counts[w] = counts[w] + 1
+        else:
+            counts[w] = 1
+    return counts
+```
+","{""snippet"": ""def word_counts(words):\n    counts = {}\n    for w in words:\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts"", ""entry_point"": ""word_counts"", ""tests"": ""assert word_counts([\""a\"", \""b\"", \""a\""]) == {\""a\"": 2, \""b\"": 1}\nassert word_counts([]) == {}"", ""pattern"": ""manual counting -> collections.Counter"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""from collections import Counter\n\ndef word_counts(words):\n    return dict(Counter(words))""}",,,,
+T3-py-0008,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `group_by_ext` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def group_by_ext(filenames):
+    groups = {}
+    for name in filenames:
+        ext = name.rsplit(""."", 1)[-1]
+        if ext not in groups:
+            groups[ext] = []
+        groups[ext].append(name)
+    return groups
+```
+","{""snippet"": ""def group_by_ext(filenames):\n    groups = {}\n    for name in filenames:\n        ext = name.rsplit(\"".\"", 1)[-1]\n        if ext not in groups:\n            groups[ext] = []\n        groups[ext].append(name)\n    return groups"", ""entry_point"": ""group_by_ext"", ""tests"": ""assert group_by_ext([\""a.py\"", \""b.txt\"", \""c.py\""]) == {\""py\"": [\""a.py\"", \""c.py\""], \""txt\"": [\""b.txt\""]}\nassert group_by_ext([]) == {}"", ""pattern"": ""manual grouping -> defaultdict"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""from collections import defaultdict\n\ndef group_by_ext(filenames):\n    groups = defaultdict(list)\n    for name in filenames:\n        groups[name.rsplit(\"".\"", 1)[-1]].append(name)\n    return dict(groups)""}",,,,
+T3-py-0009,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `best_score` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def best_score(scores):
+    best = None
+    for s in scores:
+        if best is None or s > best:
+            best = s
+    return best
+```
+","{""snippet"": ""def best_score(scores):\n    best = None\n    for s in scores:\n        if best is None or s > best:\n            best = s\n    return best"", ""entry_point"": ""best_score"", ""tests"": ""assert best_score([3, 9, 2]) == 9\nassert best_score([]) is None\nassert best_score([-5, -1]) == -1"", ""pattern"": ""manual max loop -> max()"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def best_score(scores):\n    return max(scores, default=None)""}",,,,
+T3-py-0010,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `total_loss` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def total_loss(batches):
+    total = 0.0
+    for batch in batches:
+        total += batch[""loss""]
+    return total
+```
+","{""snippet"": ""def total_loss(batches):\n    total = 0.0\n    for batch in batches:\n        total += batch[\""loss\""]\n    return total"", ""entry_point"": ""total_loss"", ""tests"": ""assert total_loss([{\""loss\"": 0.5}, {\""loss\"": 1.5}]) == 2.0\nassert total_loss([]) == 0.0\nassert isinstance(total_loss([]), float)"", ""pattern"": ""manual accumulation -> sum()"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def total_loss(batches):\n    return sum((batch[\""loss\""] for batch in batches), 0.0)""}",,,,
+T3-py-0011,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `has_admin` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def has_admin(roles):
+    found = False
+    for role in roles:
+        if role == ""admin"":
+            found = True
+            break
+    return found
+```
+","{""snippet"": ""def has_admin(roles):\n    found = False\n    for role in roles:\n        if role == \""admin\"":\n            found = True\n            break\n    return found"", ""entry_point"": ""has_admin"", ""tests"": ""assert has_admin([\""user\"", \""admin\""]) is True\nassert has_admin([\""user\""]) is False\nassert has_admin([]) is False"", ""pattern"": ""flag loop -> any()"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def has_admin(roles):\n    return any(role == \""admin\"" for role in roles)""}",,,,
+T3-py-0012,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `all_positive` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def all_positive(values):
+    for v in values:
+        if v <= 0:
+            return False
+    return True
+```
+","{""snippet"": ""def all_positive(values):\n    for v in values:\n        if v <= 0:\n            return False\n    return True"", ""entry_point"": ""all_positive"", ""tests"": ""assert all_positive([1, 2, 3]) is True\nassert all_positive([1, 0]) is False\nassert all_positive([]) is True"", ""pattern"": ""flag loop -> all()"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def all_positive(values):\n    return all(v > 0 for v in values)""}",,,,
+T3-py-0013,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `read_first_line` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def read_first_line(path):
+    f = open(path)
+    try:
+        line = f.readline()
+    finally:
+        f.close()
+    return line.rstrip(""\n"")
+```
+","{""snippet"": ""def read_first_line(path):\n    f = open(path)\n    try:\n        line = f.readline()\n    finally:\n        f.close()\n    return line.rstrip(\""\\n\"")"", ""entry_point"": ""read_first_line"", ""tests"": ""import tempfile, os\nfd, p = tempfile.mkstemp(dir=\""/tmp\"" if os.path.isdir(\""/tmp\"") else None)\nwith os.fdopen(fd, \""w\"") as fh:\n    fh.write(\""first\\nsecond\\n\"")\nassert read_first_line(p) == \""first\"""", ""pattern"": ""try/finally close -> with"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def read_first_line(path):\n    with open(path) as f:\n        return f.readline().rstrip(\""\\n\"")""}",,,,
+T3-py-0014,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `file_stem` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+import os
+
+def file_stem(path):
+    base = os.path.basename(path)
+    name, ext = os.path.splitext(base)
+    return name
+```
+","{""snippet"": ""import os\n\ndef file_stem(path):\n    base = os.path.basename(path)\n    name, ext = os.path.splitext(base)\n    return name"", ""entry_point"": ""file_stem"", ""tests"": ""assert file_stem(\""/data/model.ckpt\"") == \""model\""\nassert file_stem(\""archive.tar.gz\"") == \""archive.tar\""\nassert file_stem(\""README\"") == \""README\"""", ""pattern"": ""os.path string ops -> pathlib"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""from pathlib import PurePosixPath\n\ndef file_stem(path):\n    return PurePosixPath(path).stem""}",,,,
+T3-py-0015,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `can_edit` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def can_edit(user, post):
+    if user is not None:
+        if user[""active""]:
+            if user[""id""] == post[""author_id""]:
+                return True
+    return False
+```
+","{""snippet"": ""def can_edit(user, post):\n    if user is not None:\n        if user[\""active\""]:\n            if user[\""id\""] == post[\""author_id\""]:\n                return True\n    return False"", ""entry_point"": ""can_edit"", ""tests"": ""post = {\""author_id\"": 7}\nassert can_edit({\""id\"": 7, \""active\"": True}, post) is True\nassert can_edit({\""id\"": 7, \""active\"": False}, post) is False\nassert can_edit({\""id\"": 8, \""active\"": True}, post) is False\nassert can_edit(None, post) is False"", ""pattern"": ""nested if -> combined condition"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def can_edit(user, post):\n    return user is not None and user[\""active\""] and user[\""id\""] == post[\""author_id\""]""}",,,,
+T3-py-0016,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `query_string` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def query_string(params):
+    parts = []
+    for key in params.keys():
+        parts.append(key + ""="" + str(params[key]))
+    return ""&"".join(parts)
+```
+","{""snippet"": ""def query_string(params):\n    parts = []\n    for key in params.keys():\n        parts.append(key + \""=\"" + str(params[key]))\n    return \""&\"".join(parts)"", ""entry_point"": ""query_string"", ""tests"": ""assert query_string({\""q\"": \""cat\"", \""page\"": 2}) == \""q=cat&page=2\""\nassert query_string({}) == \""\"""", ""pattern"": ""keys() + lookup -> items()"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def query_string(params):\n    return \""&\"".join(f\""{key}={value}\"" for key, value in params.items())""}",,,,
+T3-py-0017,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `reverse_log` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def reverse_log(entries):
+    out = []
+    i = len(entries) - 1
+    while i >= 0:
+        out.append(entries[i])
+        i = i - 1
+    return out
+```
+","{""snippet"": ""def reverse_log(entries):\n    out = []\n    i = len(entries) - 1\n    while i >= 0:\n        out.append(entries[i])\n        i = i - 1\n    return out"", ""entry_point"": ""reverse_log"", ""tests"": ""assert reverse_log([1, 2, 3]) == [3, 2, 1]\nassert reverse_log([]) == []"", ""pattern"": ""manual reverse loop -> reversed()"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def reverse_log(entries):\n    return list(reversed(entries))""}",,,,
+T3-py-0018,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `Sample` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+class Sample:
+    def __init__(self, features, label, weight=1.0):
+        self.features = features
+        self.label = label
+        self.weight = weight
+
+    def __repr__(self):
+        return ""Sample(features=%r, label=%r, weight=%r)"" % (self.features, self.label, self.weight)
+```
+","{""snippet"": ""class Sample:\n    def __init__(self, features, label, weight=1.0):\n        self.features = features\n        self.label = label\n        self.weight = weight\n\n    def __repr__(self):\n        return \""Sample(features=%r, label=%r, weight=%r)\"" % (self.features, self.label, self.weight)"", ""entry_point"": ""Sample"", ""tests"": ""s = Sample([1, 2], 0)\nassert (s.features, s.label, s.weight) == ([1, 2], 0, 1.0)\nassert Sample([3], 1, 0.5).weight == 0.5\nassert repr(s) == \""Sample(features=[1, 2], label=0, weight=1.0)\"""", ""pattern"": ""boilerplate class -> dataclass"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""from dataclasses import dataclass\n\n@dataclass\nclass Sample:\n    features: list\n    label: int\n    weight: float = 1.0""}",,,,
+T3-py-0019,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `count_above` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def count_above(values, threshold):
+    count = 0
+    for v in values:
+        if v > threshold:
+            count += 1
+    return count
+```
+","{""snippet"": ""def count_above(values, threshold):\n    count = 0\n    for v in values:\n        if v > threshold:\n            count += 1\n    return count"", ""entry_point"": ""count_above"", ""tests"": ""assert count_above([0.1, 0.7, 0.9], 0.5) == 2\nassert count_above([], 0) == 0"", ""pattern"": ""counter loop -> sum(generator)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def count_above(values, threshold):\n    return sum(1 for v in values if v > threshold)""}",,,,
+T3-py-0020,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `retry_delays` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def retry_delays(attempts):
+    delays = []
+    i = 0
+    while i < attempts:
+        delays.append(2 ** i)
+        i += 1
+    return delays
+```
+","{""snippet"": ""def retry_delays(attempts):\n    delays = []\n    i = 0\n    while i < attempts:\n        delays.append(2 ** i)\n        i += 1\n    return delays"", ""entry_point"": ""retry_delays"", ""tests"": ""assert retry_delays(4) == [1, 2, 4, 8]\nassert retry_delays(0) == []"", ""pattern"": ""while counter -> for range"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def retry_delays(attempts):\n    return [2 ** i for i in range(attempts)]""}",,,,
+T3-py-0021,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `valid_emails` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def valid_emails(emails):
+    return list(map(lambda e: e.strip().lower(), filter(lambda e: ""@"" in e, emails)))
+```
+","{""snippet"": ""def valid_emails(emails):\n    return list(map(lambda e: e.strip().lower(), filter(lambda e: \""@\"" in e, emails)))"", ""entry_point"": ""valid_emails"", ""tests"": ""assert valid_emails([\"" A@x.com\"", \""bad\"", \""b@Y.org \""]) == [\""a@x.com\"", \""b@y.org\""]\nassert valid_emails([]) == []"", ""pattern"": ""map/filter+lambda -> comprehension"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def valid_emails(emails):\n    return [e.strip().lower() for e in emails if \""@\"" in e]""}",,,,
+T3-py-0022,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `lookup_lr` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def lookup_lr(config):
+    if ""lr"" in config:
+        lr = config[""lr""]
+    else:
+        lr = 0.001
+    return lr
+```
+","{""snippet"": ""def lookup_lr(config):\n    if \""lr\"" in config:\n        lr = config[\""lr\""]\n    else:\n        lr = 0.001\n    return lr"", ""entry_point"": ""lookup_lr"", ""tests"": ""assert lookup_lr({\""lr\"": 0.1}) == 0.1\nassert lookup_lr({}) == 0.001"", ""pattern"": ""dict.has_key-style check -> dict.get"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""basic"", ""verified_in_docker"": true}","{""reference_solution"": ""def lookup_lr(config):\n    return config.get(\""lr\"", 0.001)""}",,,,
+T3-py-0023,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `latest_best` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def latest_best(runs):
+    best = None
+    for run in runs:
+        if best is None or run[""score""] >= best[""score""]:
+            best = run
+    return best
+```
+","{""snippet"": ""def latest_best(runs):\n    best = None\n    for run in runs:\n        if best is None or run[\""score\""] >= best[\""score\""]:\n            best = run\n    return best"", ""entry_point"": ""latest_best"", ""tests"": ""runs = [{\""id\"": 1, \""score\"": 0.9}, {\""id\"": 2, \""score\"": 0.7}, {\""id\"": 3, \""score\"": 0.9}]\nassert latest_best(runs)[\""id\""] == 3\nassert latest_best([]) is None\nassert latest_best([{\""id\"": 5, \""score\"": 1}])[\""id\""] == 5"", ""pattern"": ""loop with >= -> max over reversed (ties)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""при равных score исходник возвращает ПОСЛЕДНИЙ элемент (>=), а max() - первый"", ""naive_solution"": ""def latest_best(runs):\n    return max(runs, key=lambda run: run[\""score\""], default=None)""}","{""reference_solution"": ""def latest_best(runs):\n    return max(reversed(runs), key=lambda run: run[\""score\""], default=None)""}",,,,
+T3-py-0024,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `unique_tags` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def unique_tags(tags):
+    seen = set()
+    result = []
+    for tag in tags:
+        if tag not in seen:
+            seen.add(tag)
+            result.append(tag)
+    return result
+```
+","{""snippet"": ""def unique_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        if tag not in seen:\n            seen.add(tag)\n            result.append(tag)\n    return result"", ""entry_point"": ""unique_tags"", ""tests"": ""assert unique_tags([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique_tags([\""b\"", \""a\"", \""b\""]) == [\""b\"", \""a\""]\nassert unique_tags([]) == []"", ""pattern"": ""seen-set dedupe -> dict.fromkeys (order)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""list(set(x)) теряет исходный порядок элементов"", ""naive_solution"": ""def unique_tags(tags):\n    return list(set(tags))""}","{""reference_solution"": ""def unique_tags(tags):\n    return list(dict.fromkeys(tags))""}",,,,
+T3-py-0025,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `sort_names` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def sort_names(names):
+    result = list(names)
+    for i in range(1, len(result)):
+        j = i
+        while j > 0 and result[j - 1].lower() > result[j].lower():
+            result[j - 1], result[j] = result[j], result[j - 1]
+            j -= 1
+    return result
+```
+","{""snippet"": ""def sort_names(names):\n    result = list(names)\n    for i in range(1, len(result)):\n        j = i\n        while j > 0 and result[j - 1].lower() > result[j].lower():\n            result[j - 1], result[j] = result[j], result[j - 1]\n            j -= 1\n    return result"", ""entry_point"": ""sort_names"", ""tests"": ""src = [\""bob\"", \""Alice\"", \""alice\"", \""Bob\""]\nassert sort_names(src) == [\""Alice\"", \""alice\"", \""bob\"", \""Bob\""]\nassert src == [\""bob\"", \""Alice\"", \""alice\"", \""Bob\""]\nassert sort_names([]) == []"", ""pattern"": ""insertion sort -> sorted(key) (stable, no mutation)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""names.sort() изменяет входной список; sorted() без key сортирует с учётом регистра"", ""naive_solution"": ""def sort_names(names):\n    names.sort(key=str.lower)\n    return names""}","{""reference_solution"": ""def sort_names(names):\n    return sorted(names, key=str.lower)""}",,,,
+T3-py-0026,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `first_error_line` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def first_error_line(lines):
+    for i in range(len(lines)):
+        if lines[i].startswith(""ERROR""):
+            return i
+    return -1
+```
+","{""snippet"": ""def first_error_line(lines):\n    for i in range(len(lines)):\n        if lines[i].startswith(\""ERROR\""):\n            return i\n    return -1"", ""entry_point"": ""first_error_line"", ""tests"": ""assert first_error_line([\""ok\"", \""ERROR disk\"", \""ERROR net\""]) == 1\nassert first_error_line([\""ok\""]) == -1\nassert first_error_line([]) == -1"", ""pattern"": ""search loop -> next() with default"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""next() без значения по умолчанию бросает StopIteration, когда ошибки нет"", ""naive_solution"": ""def first_error_line(lines):\n    return next(i for i, line in enumerate(lines) if line.startswith(\""ERROR\""))""}","{""reference_solution"": ""def first_error_line(lines):\n    return next((i for i, line in enumerate(lines) if line.startswith(\""ERROR\"")), -1)""}",,,,
+T3-py-0027,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `top_words` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def top_words(words, k):
+    counts = {}
+    for w in words:
+        counts[w] = counts.get(w, 0) + 1
+    pairs = list(counts.items())
+    pairs.sort(key=lambda p: (-p[1], p[0]))
+    return pairs[:k]
+```
+","{""snippet"": ""def top_words(words, k):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    pairs = list(counts.items())\n    pairs.sort(key=lambda p: (-p[1], p[0]))\n    return pairs[:k]"", ""entry_point"": ""top_words"", ""tests"": ""assert top_words([\""b\"", \""a\"", \""b\"", \""a\"", \""c\""], 2) == [(\""a\"", 2), (\""b\"", 2)]\nassert top_words([\""x\""], 5) == [(\""x\"", 1)]\nassert top_words([], 3) == []"", ""pattern"": ""manual count+sort -> Counter (tie-break)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""Counter.most_common() при равной частоте сохраняет порядок появления, а не алфавитный"", ""naive_solution"": ""from collections import Counter\n\ndef top_words(words, k):\n    return Counter(words).most_common(k)""}","{""reference_solution"": ""from collections import Counter\n\ndef top_words(words, k):\n    return sorted(Counter(words).items(), key=lambda p: (-p[1], p[0]))[:k]""}",,,,
+T3-py-0028,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `format_address` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def format_address(parts):
+    out = """"
+    for p in parts:
+        if p is None:
+            continue
+        if out:
+            out = out + "", ""
+        out = out + str(p)
+    return out
+```
+","{""snippet"": ""def format_address(parts):\n    out = \""\""\n    for p in parts:\n        if p is None:\n            continue\n        if out:\n            out = out + \"", \""\n        out = out + str(p)\n    return out"", ""entry_point"": ""format_address"", ""tests"": ""assert format_address([\""Main St\"", None, \""Springfield\""]) == \""Main St, Springfield\""\nassert format_address([\""Apt\"", 0]) == \""Apt, 0\""\nassert format_address([None]) == \""\"""", ""pattern"": ""concat loop skipping None -> join (keep 0)"", ""domain"": ""web"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""фильтр `if p` выбрасывает и 0, а исходник пропускает только None"", ""naive_solution"": ""def format_address(parts):\n    return \"", \"".join(str(p) for p in parts if p)""}","{""reference_solution"": ""def format_address(parts):\n    return \"", \"".join(str(p) for p in parts if p is not None)""}",,,,
+T3-py-0029,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `merge_config` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def merge_config(defaults, overrides):
+    result = {}
+    for key in defaults:
+        result[key] = defaults[key]
+    for key in overrides:
+        result[key] = overrides[key]
+    return result
+```
+","{""snippet"": ""def merge_config(defaults, overrides):\n    result = {}\n    for key in defaults:\n        result[key] = defaults[key]\n    for key in overrides:\n        result[key] = overrides[key]\n    return result"", ""entry_point"": ""merge_config"", ""tests"": ""d = {\""lr\"": 0.1, \""epochs\"": 10}\nassert merge_config(d, {\""lr\"": 0.01}) == {\""lr\"": 0.01, \""epochs\"": 10}\nassert d == {\""lr\"": 0.1, \""epochs\"": 10}\nassert list(merge_config({\""a\"": 1, \""b\"": 2}, {\""c\"": 3})) == [\""a\"", \""b\"", \""c\""]"", ""pattern"": ""copy-and-update loops -> dict union (no mutation)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""defaults.update(overrides) изменяет словарь значений по умолчанию у вызывающего"", ""naive_solution"": ""def merge_config(defaults, overrides):\n    defaults.update(overrides)\n    return defaults""}","{""reference_solution"": ""def merge_config(defaults, overrides):\n    return defaults | overrides""}",,,,
+T3-py-0030,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `pair_predictions` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def pair_predictions(preds, labels):
+    if len(preds) != len(labels):
+        raise ValueError(""length mismatch"")
+    pairs = []
+    for i in range(len(preds)):
+        pairs.append((preds[i], labels[i]))
+    return pairs
+```
+","{""snippet"": ""def pair_predictions(preds, labels):\n    if len(preds) != len(labels):\n        raise ValueError(\""length mismatch\"")\n    pairs = []\n    for i in range(len(preds)):\n        pairs.append((preds[i], labels[i]))\n    return pairs"", ""entry_point"": ""pair_predictions"", ""tests"": ""assert pair_predictions([1, 0], [1, 1]) == [(1, 1), (0, 1)]\nassert pair_predictions([], []) == []\nfor a, b in (([1], []), ([], [1])):\n    try:\n        pair_predictions(a, b)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\""expected ValueError on length mismatch\"")"", ""pattern"": ""index loop with length check -> zip(strict=True)"", ""domain"": ""ml"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""zip() без strict=True молча обрезает по короткому списку вместо ошибки"", ""naive_solution"": ""def pair_predictions(preds, labels):\n    return list(zip(preds, labels))""}","{""reference_solution"": ""def pair_predictions(preds, labels):\n    return list(zip(preds, labels, strict=True))""}",,,,
+T3-py-0031,T3,python,"You are a refactoring expert. Rewrite the given function according to
+modern best practices for the target language. Preserve behaviour.
+Reply with a single code block and nothing else.
+Keep the function name `read_lines` and its signature. You may add imports from the standard library.
+
+Language: python
+Code:
+```python
+def read_lines(path):
+    f = open(path)
+    lines = []
+    try:
+        for line in f:
+            lines.append(line.rstrip(""\n""))
+    finally:
+        f.close()
+    return lines
+```
+","{""snippet"": ""def read_lines(path):\n    f = open(path)\n    lines = []\n    try:\n        for line in f:\n            lines.append(line.rstrip(\""\\n\""))\n    finally:\n        f.close()\n    return lines"", ""entry_point"": ""read_lines"", ""tests"": ""import os, tempfile\nfd, p = tempfile.mkstemp(dir=\""/tmp\"" if os.path.isdir(\""/tmp\"") else None)\nwith os.fdopen(fd, \""w\"") as fh:\n    fh.write(\""  indented \\nlast\"")\nassert read_lines(p) == [\""  indented \"", \""last\""]"", ""pattern"": ""try/finally read loop -> with + comprehension (keep spaces)"", ""domain"": ""system"", ""source"": ""handcrafted"", ""difficulty"": ""hard"", ""verified_in_docker"": true, ""trap"": ""line.strip() срезает значимые пробелы в начале и конце строки"", ""naive_solution"": ""def read_lines(path):\n    with open(path) as f:\n        return [line.strip() for line in f]""}","{""reference_solution"": ""def read_lines(path):\n    with open(path) as f:\n        return [line.rstrip(\""\\n\"") for line in f]""}",,,,
+T4-001,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to shipping(x) in shipping.py.
+# cart.py
+def cart(x):
+    return x
+
+# invoice.py
+from cart import cart as call_cart
+def invoice(x):
+    return x + call_cart(x)
+
+# orders.py
+from payment import payment
+from cart import cart as call_cart
+def orders(x):
+    return x + payment(x) + call_cart(x)
+
+# payment.py
+from cart import cart
+from invoice import invoice
+def payment(x):
+    return x + cart(x) + invoice(x)
+
+# price.py
+def price(x):
+    return x
+
+# shipping.py
+def shipping(x):
+    return x
+
+# tax.py
+from invoice import invoice as call_invoice
+from shipping import shipping as call_shipping
+from payment import payment
+def tax(x):
+    return x + call_invoice(x) + call_shipping(x) + payment(x)
+
+# total.py
+from orders import orders as call_orders
+from payment import payment as call_payment
+from cart import cart
+def total(x):
+    return x + call_orders(x) + call_payment(x) + cart(x)","{""snippet"": ""# cart.py\ndef cart(x):\n    return x\n\n# invoice.py\nfrom cart import cart as call_cart\ndef invoice(x):\n    return x + call_cart(x)\n\n# orders.py\nfrom payment import payment\nfrom cart import cart as call_cart\ndef orders(x):\n    return x + payment(x) + call_cart(x)\n\n# payment.py\nfrom cart import cart\nfrom invoice import invoice\ndef payment(x):\n    return x + cart(x) + invoice(x)\n\n# price.py\ndef price(x):\n    return x\n\n# shipping.py\ndef shipping(x):\n    return x\n\n# tax.py\nfrom invoice import invoice as call_invoice\nfrom shipping import shipping as call_shipping\nfrom payment import payment\ndef tax(x):\n    return x + call_invoice(x) + call_shipping(x) + payment(x)\n\n# total.py\nfrom orders import orders as call_orders\nfrom payment import payment as call_payment\nfrom cart import cart\ndef total(x):\n    return x + call_orders(x) + call_payment(x) + cart(x)"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""shipping.py"", ""tax.py""], ""edges"": [[""invoice.py"", ""cart.py""], [""orders.py"", ""cart.py""], [""orders.py"", ""payment.py""], [""payment.py"", ""cart.py""], [""payment.py"", ""invoice.py""], [""tax.py"", ""invoice.py""], [""tax.py"", ""payment.py""], [""tax.py"", ""shipping.py""], [""total.py"", ""cart.py""], [""total.py"", ""orders.py""], [""total.py"", ""payment.py""]]}",,,,
+T4-002,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to split(x) in split.py.
+# embed.py
+from split import split
+from scale import scale as call_scale
+from fit import fit
+def embed(x):
+    return x + split(x) + call_scale(x) + fit(x)
+
+# evaluate.py
+def evaluate(x):
+    return x
+
+# fit.py
+def fit(x):
+    return x
+
+# normalize.py
+from split import split
+from evaluate import evaluate
+from train import train as call_train
+def normalize(x):
+    return x + split(x) + evaluate(x) + call_train(x)
+
+# scale.py
+from train import train
+def scale(x):
+    return x + train(x)
+
+# score.py
+from evaluate import evaluate as call_evaluate
+from normalize import normalize
+from train import train as call_train
+def score(x):
+    return x + call_evaluate(x) + normalize(x) + call_train(x)
+
+# split.py
+def split(x):
+    return x
+
+# train.py
+from transform import transform as call_transform
+from evaluate import evaluate
+from split import split as call_split
+def train(x):
+    return x + call_transform(x) + evaluate(x) + call_split(x)
+
+# transform.py
+from evaluate import evaluate as call_evaluate
+def transform(x):
+    return x + call_evaluate(x)","{""snippet"": ""# embed.py\nfrom split import split\nfrom scale import scale as call_scale\nfrom fit import fit\ndef embed(x):\n    return x + split(x) + call_scale(x) + fit(x)\n\n# evaluate.py\ndef evaluate(x):\n    return x\n\n# fit.py\ndef fit(x):\n    return x\n\n# normalize.py\nfrom split import split\nfrom evaluate import evaluate\nfrom train import train as call_train\ndef normalize(x):\n    return x + split(x) + evaluate(x) + call_train(x)\n\n# scale.py\nfrom train import train\ndef scale(x):\n    return x + train(x)\n\n# score.py\nfrom evaluate import evaluate as call_evaluate\nfrom normalize import normalize\nfrom train import train as call_train\ndef score(x):\n    return x + call_evaluate(x) + normalize(x) + call_train(x)\n\n# split.py\ndef split(x):\n    return x\n\n# train.py\nfrom transform import transform as call_transform\nfrom evaluate import evaluate\nfrom split import split as call_split\ndef train(x):\n    return x + call_transform(x) + evaluate(x) + call_split(x)\n\n# transform.py\nfrom evaluate import evaluate as call_evaluate\ndef transform(x):\n    return x + call_evaluate(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""embed.py"", ""normalize.py"", ""split.py"", ""train.py""], ""edges"": [[""embed.py"", ""fit.py""], [""embed.py"", ""scale.py""], [""embed.py"", ""split.py""], [""normalize.py"", ""evaluate.py""], [""normalize.py"", ""split.py""], [""normalize.py"", ""train.py""], [""scale.py"", ""train.py""], [""score.py"", ""evaluate.py""], [""score.py"", ""normalize.py""], [""score.py"", ""train.py""], [""train.py"", ""evaluate.py""], [""train.py"", ""split.py""], [""train.py"", ""transform.py""], [""transform.py"", ""evaluate.py""]]}",,,,
+T4-003,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to export(x) in export.py.
+# collect.py
+from merge import merge as call_merge
+def collect(x):
+    return x + call_merge(x)
+
+# decode.py
+def decode(x):
+    return x
+
+# encode.py
+from merge import merge
+from export import export
+from decode import decode as call_decode
+def encode(x):
+    return x + merge(x) + export(x) + call_decode(x)
+
+# export.py
+from decode import decode as call_decode
+def export(x):
+    return x + call_decode(x)
+
+# flush.py
+from export import export as call_export
+def flush(x):
+    return x + call_export(x)
+
+# merge.py
+def merge(x):
+    return x
+
+# pack.py
+from export import export as call_export
+from decode import decode as call_decode
+from merge import merge as call_merge
+def pack(x):
+    return x + call_export(x) + call_decode(x) + call_merge(x)
+
+# read.py
+from collect import collect as call_collect
+from pack import pack
+def read(x):
+    return x + call_collect(x) + pack(x)","{""snippet"": ""# collect.py\nfrom merge import merge as call_merge\ndef collect(x):\n    return x + call_merge(x)\n\n# decode.py\ndef decode(x):\n    return x\n\n# encode.py\nfrom merge import merge\nfrom export import export\nfrom decode import decode as call_decode\ndef encode(x):\n    return x + merge(x) + export(x) + call_decode(x)\n\n# export.py\nfrom decode import decode as call_decode\ndef export(x):\n    return x + call_decode(x)\n\n# flush.py\nfrom export import export as call_export\ndef flush(x):\n    return x + call_export(x)\n\n# merge.py\ndef merge(x):\n    return x\n\n# pack.py\nfrom export import export as call_export\nfrom decode import decode as call_decode\nfrom merge import merge as call_merge\ndef pack(x):\n    return x + call_export(x) + call_decode(x) + call_merge(x)\n\n# read.py\nfrom collect import collect as call_collect\nfrom pack import pack\ndef read(x):\n    return x + call_collect(x) + pack(x)"", ""source"": ""synthetic"", ""domain"": ""system"", ""pattern"": ""aliases""}","{""files"": [""encode.py"", ""export.py"", ""flush.py"", ""pack.py""], ""edges"": [[""collect.py"", ""merge.py""], [""encode.py"", ""decode.py""], [""encode.py"", ""export.py""], [""encode.py"", ""merge.py""], [""export.py"", ""decode.py""], [""flush.py"", ""export.py""], [""pack.py"", ""decode.py""], [""pack.py"", ""export.py""], [""pack.py"", ""merge.py""], [""read.py"", ""collect.py""], [""read.py"", ""pack.py""]]}",,,,
+T4-004,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to total(x) in total.py.
+# cart.py
+def cart(x):
+    return x
+
+# discount.py
+from invoice import invoice as call_invoice
+def discount(x):
+    return x + call_invoice(x)
+
+# invoice.py
+from cart import cart as call_cart
+def invoice(x):
+    return x + call_cart(x)
+
+# orders.py
+from total import total
+from discount import discount
+from cart import cart
+def orders(x):
+    return x + total(x) + discount(x) + cart(x)
+
+# payment.py
+from total import total
+from discount import discount
+def payment(x):
+    return x + total(x) + discount(x)
+
+# total.py
+def total(x):
+    return x","{""snippet"": ""# cart.py\ndef cart(x):\n    return x\n\n# discount.py\nfrom invoice import invoice as call_invoice\ndef discount(x):\n    return x + call_invoice(x)\n\n# invoice.py\nfrom cart import cart as call_cart\ndef invoice(x):\n    return x + call_cart(x)\n\n# orders.py\nfrom total import total\nfrom discount import discount\nfrom cart import cart\ndef orders(x):\n    return x + total(x) + discount(x) + cart(x)\n\n# payment.py\nfrom total import total\nfrom discount import discount\ndef payment(x):\n    return x + total(x) + discount(x)\n\n# total.py\ndef total(x):\n    return x"", ""source"": ""synthetic"", ""domain"": ""web"", ""pattern"": ""aliases""}","{""files"": [""orders.py"", ""payment.py"", ""total.py""], ""edges"": [[""discount.py"", ""invoice.py""], [""invoice.py"", ""cart.py""], [""orders.py"", ""cart.py""], [""orders.py"", ""discount.py""], [""orders.py"", ""total.py""], [""payment.py"", ""discount.py""], [""payment.py"", ""total.py""]]}",,,,
+T4-005,T4,python,"List every cross-file call edge [caller_file, callee_file] and files requiring edits. Use filenames including .py. Include the definition and direct callers only; callers supply a constant locally, so their signatures stay unchanged. Return JSON only {""files"":[""...""],""edges"":[[""..."",""...""]]}. Add a required argument mode to evaluate(x) in evaluate.py.
+# evaluate.py
+from predict import predict
+from scale import scale
+from train import train
+def evaluate(x):
+    return x + predict(x) + scale(x) + train(x)
+
+# fit.py
+def fit(x):
+    return x
+
+# normalize.py
+from scale import scale as call_scale
+from train import train as call_train
+from evaluate import evaluate
+def normalize(x):
+    return x + call_scale(x) + call_train(x) + evaluate(x)
+
+# predict.py
+from fit import fit as call_fit
+def predict(x):
+    return x + call_fit(x)
+
+# scale.py
+from fit import fit
+def scale(x):
+    return x + fit(x)
+
+# score.py
+from predict import predict
+def score(x):
+    return x + predict(x)
+
+# train.py
+def train(x):
+    return x
+
+# transform.py
+from fit import fit
+def transform(x):
+    return x + fit(x)","{""snippet"": ""# evaluate.py\nfrom predict import predict\nfrom scale import scale\nfrom train import train\ndef evaluate(x):\n    return x + predict(x) + scale(x) + train(x)\n\n# fit.py\ndef fit(x):\n    return x\n\n# normalize.py\nfrom scale import scale as call_scale\nfrom train import train as call_train\nfrom evaluate import evaluate\ndef normalize(x):\n    return x + call_scale(x) + call_train(x) + evaluate(x)\n\n# predict.py\nfrom fit import fit as call_fit\ndef predict(x):\n    return x + call_fit(x)\n\n# scale.py\nfrom fit import fit\ndef scale(x):\n    return x + fit(x)\n\n# score.py\nfrom predict import predict\ndef score(x):\n    return x + predict(x)\n\n# train.py\ndef train(x):\n    return x\n\n# transform.py\nfrom fit import fit\ndef transform(x):\n    return x + fit(x)"", ""source"": ""synthetic"", ""domain"": ""ml"", ""pattern"": ""aliases""}","{""files"": [""evaluate.py"", ""normalize.py""], ""edges"": [[""evaluate.py"", ""predict.py""], [""evaluate.py"", ""scale.py""], [""evaluate.py"", ""train.py""], [""normalize.py"", ""evaluate.py""], [""normalize.py"", ""scale.py""], [""normalize.py"", ""train.py""], [""predict.py"", ""fit.py""], [""scale.py"", ""fit.py""], [""score.py"", ""predict.py""], [""transform.py"", ""fit.py""]]}",,,,
