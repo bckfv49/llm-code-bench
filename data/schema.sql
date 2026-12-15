@@ -16,7 +16,7 @@ CREATE TABLE answers (
     model TEXT NOT NULL,
     actual_model TEXT NOT NULL,
     raw_output TEXT NOT NULL CHECK(length(trim(raw_output)) > 0),
-    passed INTEGER NOT NULL CHECK(passed IN (0,1)),
+    passed INTEGER CHECK(passed IN (0,1)),
     latency_ms REAL NOT NULL CHECK(latency_ms >= 0),
     metrics TEXT NOT NULL CHECK(json_valid(metrics)),
     input_tokens INTEGER,
@@ -25,8 +25,16 @@ CREATE TABLE answers (
     PRIMARY KEY (case_id, model)
 );
 
+CREATE TABLE module_metrics (
+    task TEXT NOT NULL,
+    model TEXT NOT NULL,
+    metrics TEXT NOT NULL CHECK(json_valid(metrics)),
+    PRIMARY KEY(task,model)
+);
+
 CREATE VIEW scores AS
-    SELECT model, task, count(*) AS answered, sum(passed) AS correct, avg(passed) AS accuracy,
-           avg(latency_ms) AS mean_ms, sum(usd) AS known_usd
-      FROM answers JOIN cases USING(case_id)
-     GROUP BY model,task;
+    SELECT a.model, c.task, count(*) AS answered, m.metrics,
+           avg(a.latency_ms) AS mean_ms, sum(a.usd) AS known_usd
+      FROM answers a JOIN cases c USING(case_id)
+      JOIN module_metrics m ON m.task=c.task AND m.model=a.model
+     GROUP BY a.model,c.task,m.metrics;

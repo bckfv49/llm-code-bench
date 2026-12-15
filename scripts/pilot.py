@@ -47,4 +47,4 @@ if __name__ == "__main__":
                 raise RuntimeError(record["error"])
             record.update(usage=model.usage, weights_sha256=digest)
             print(json.dumps(record, ensure_ascii=False), file=f, flush=True)
-            print(case.case_id, record["passed"], flush=True)
+            print(case.case_id, record["metrics"], flush=True)

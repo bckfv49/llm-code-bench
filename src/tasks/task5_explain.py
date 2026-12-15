@@ -46,13 +46,10 @@ def score(case, pred):
         for k in ("time", "space")
     }
     metrics["rouge_l"] = rouge_l(fields.get("summary", ""), case.expected["summary"])
-    passed = metrics["rouge_l"] >= 0.25 and all(
-        metrics[k + "_accuracy"] for k in ("time", "space")
-    )
     return CaseResult(
         case_id=case.case_id,
         model_name=pred.model_name,
         task="T5",
         metrics=metrics,
-        passed=passed,
+        passed=None,
     )

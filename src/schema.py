@@ -56,7 +56,7 @@ class CaseResult(BaseModel):
     model_name: str
     task: TaskId
     metrics: dict[str, float] = Field(default_factory=dict)
-    passed: bool = False
+    passed: bool | None = None  # Only T3 specifies a binary decision.
     labels: dict[str, str] = Field(
         default_factory=dict,
         description="Эталонный и предсказанный класс ({'gold', 'pred'}) для macro-F1",

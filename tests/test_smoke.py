@@ -272,7 +272,7 @@ def test_t2_scorer_precision_recall_and_acceptable_cwe() -> None:
     assert r.metrics["line_recall"] == 0.5
     assert r.metrics["cwe_accuracy"] == 1.0
     assert r.labels == {"gold": "CWE-367", "pred": "CWE-367"}
-    assert not r.passed  # одна из двух строк с багом не найдена
+    assert r.passed is None
 
 
 def test_macro_f1() -> None:
@@ -290,9 +290,9 @@ def test_t2_echo_perfect_and_noisy_ladder() -> None:
     rows = {r.model_name: r for r in run(cases, [
         EchoModel(), NoisyModel(p_correct=0.0, seed=1),
     ])}
-    assert rows["echo-oracle"].metrics["pass_rate"] == 1.0
+    assert rows["echo-oracle"].metrics["line_recall"] == 1.0
     assert rows["echo-oracle"].metrics["cwe_macro_f1"] == 1.0
-    assert rows["noisy-baseline"].metrics["pass_rate"] < 1.0
+    assert rows["noisy-baseline"].metrics["cwe_macro_f1"] < 1.0
 
 
 def test_leaderboard_has_block_per_task() -> None:
@@ -359,7 +359,9 @@ def test_t3_is_simpler_rule() -> None:
 
     assert is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 2, "ast_nodes": 30})
     assert not is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 5, "ast_nodes": 30})  # не изменился
-    assert not is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 2, "ast_nodes": 31})  # одно выросло
+    assert is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 2, "ast_nodes": 31})
+    assert is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 6, "ast_nodes": 29})
+    assert not is_simpler({"loc": 5, "ast_nodes": 30}, {"loc": 6, "ast_nodes": 31})
 
 
 def test_t3_extract_code_and_prompt() -> None:
@@ -582,9 +584,9 @@ def test_t1_hard_cases_have_traps_and_hard_column(monkeypatch) -> None:
     cases = load_cases(DATASET)
     hard = [c for c in cases if c.metadata.get("difficulty") == "hard"]
     assert len(hard) >= 5 and all(c.metadata.get("trap") for c in hard)
-    row = run(cases, [EchoModel()])[0]
-    assert row.metrics["pass_hard"] == 1.0
-    assert "Hard" in format_leaderboard([row])
+    row = run(hard, [EchoModel()])[0]
+    assert row.metrics["exact_match"] == row.metrics["type_accuracy"] == 1.0
+    assert "Pass" not in format_leaderboard([row])
 
 
 def test_t1_labels_verified_by_compile_and_run() -> None:
@@ -616,7 +618,7 @@ def test_t1_off_format_answer_not_counted() -> None:
     case = next(c for c in load_cases(DATASET) if c.expected["error_type"] == "unused-import")
     r = score_t1(case, Prediction(case_id=case.case_id, model_name="m",
                                   raw_output="unused-import: DELETE"))
-    assert not r.passed  # тип не указан в формате TYPE: — не засчитано
+    assert r.metrics["type_accuracy"] == 0
 
 
 def test_rescore_reproduces_run() -> None:

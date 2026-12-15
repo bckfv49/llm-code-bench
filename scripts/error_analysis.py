@@ -199,6 +199,19 @@ def _section_common(by_model: dict[str, list[dict]]) -> list[str]:
 
 
 def build_report(records: list[dict]) -> str:
+    if any(r.get("passed") is None for r in records):
+        from scripts.benchmark import corpus
+        from scripts.metrics import common_issues
+        bank={c.case_id:c for c in corpus()}
+        groups={}
+        for r in records:
+            if not r.get("baseline"):
+                groups.setdefault(r["task"],{}).setdefault(r["model"],{})[r["case_id"]]=r
+        lines=["# Общие ошибки по модулям",""]
+        for task,label,ids,n,categories in common_issues(groups,bank):
+            lines.extend([f"## {task} · {label} · {len(ids)} из {n}","",", ".join(ids),""])
+        return "\n".join(lines)
+
     real = [r for r in records if not r.get("baseline")]
     note = ""
     if not real:

@@ -57,17 +57,21 @@ footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font
 .runs a{padding:5px 0;border-bottom:2px solid transparent}
 .runs a.current,.runs a:hover,footer a:hover{color:var(--sea);border-bottom-color:currentColor}
 .runs+.hero{padding-top:24px}
-.ranklist{display:grid;grid-template-columns: minmax(175px,1.3fr) minmax(106px,1.5fr) repeat(5,minmax(60px,.6fr)) 92px;align-items:stretch}
-.ranklist>*{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:15px 3px;font-variant-numeric:tabular-nums}
-.ranklist .name,.ranklist .first{justify-content:flex-start}
-.ranklist .last{justify-content:flex-end}
-.ranklist button{gap:4px}
-.ranklist button:hover,.ranklist button:focus-visible{background:var(--wash);color:var(--sea)}
-.ranklist .score{justify-content:flex-start;gap:9px;font:13px var(--mono);padding-right:18px}
-.score b{flex-grow:1;background:#e4e9e3;height:14px;border-radius:2px;overflow:hidden}
-.score i{display:block;height:100%;background:#08775f}
-.score span{width:3ch;text-align:right}
-.ranklist .percent{font-weight:600;letter-spacing:-.04em}
+.ramp{display:inline-block;width:70px;height:10px;border-radius:2px;background:linear-gradient(to right,#d4e5db,#08795f)}
+.summarygrid.more{margin-top:12px}
+.more .matrix{min-width:940px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.matrix td,.matrix th{padding:0;text-align:right}
+.matrix tr>:first-child{position:sticky;left:0;text-align:left;background:var(--paper);padding-right:10px;z-index:1}
+.matrix button{display:block;width:100%;text-align:right;padding:15px 8px;line-height:1.55}
+.matrix button small{display:block;font:12px var(--mono);letter-spacing:.03em}
+.matrix th button{font-size:13px;font-weight:500}
+.matrix th button.active{color:var(--sea);box-shadow:inset 0 -2px var(--sea)}
+.matrix th button.active small:after{content:' ↓'}
+.matrix tr:hover td,.matrix button:hover{background:#edf3ed}
+.matrix .best{font-weight:650;color:var(--sea);background:#e2eee7}
+.matrix td button{font-size:16px}
+.more details details{margin-left:14px;padding-block:12px}
+.more details details summary{font-size:15px}
 .more{margin-block:36px 0}.more h2{margin-bottom:13px}.more details{border-top:1px solid var(--line);padding:16px 0}
 .more summary{cursor:pointer;font-size:17px;font-weight:600}
 .more summary:hover{color:var(--sea)}
@@ -77,8 +81,7 @@ footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font
 .extrahead{margin:31px 0 0}.extrahead .lead{max-width:75ch}.extrahead .link{margin:0}
 .btnreturn{margin-top:20px}.rates{font:13px/1.6 var(--mono)}.muted a,.note a{color:var(--sea)}
 .answer pre{max-height:380px;overflow:auto;tab-size:4}.answers{min-width:0}
-@media(min-width:741px) and (max-width:970px){.ranklist{grid-template-columns:170px 100px repeat(5,minmax(43px,1fr)) 76px}.ranklist button{font-size:13px}.ranklist .score{padding-right:8px}.ranklist .name{font-size:14px}}
-@media(max-width:740px){.ranklist{grid-template-columns: minmax(120px,1fr) minmax(65px,.8fr) 64px}.ranklist .taskscore{display:none}.ranklist .score{font-size:12px;gap:4px;padding-right:2px}.ranklist .name{font-size:13px}.ranklist .percent{font-size:19px}.ranklist .micro{font-size:10px}.ranklist>*{padding:13px 0}.runs{gap:6px 16px;font-size:13px;margin-top:13px}.more{margin-top:24px}.extrahead{flex-wrap:wrap;gap:8px}.more summary{font-size:15px}.extrahead .lead{font-size:13px}.runs+.hero{padding-top:18px}.btnreturn{margin-top:14px}.answer pre{max-height:300px}}
+@media(max-width:740px){.matrix tr>:first-child{max-width:108px;white-space:normal;font-size:13px}.matrix td button{font-size:14px}.matrix button{padding:12px 6px}.runs{gap:6px 16px;font-size:13px;margin-top:13px}.more{margin-top:24px}.extrahead{flex-wrap:wrap;gap:8px}.more summary{font-size:15px}.extrahead .lead{font-size:13px}.runs+.hero{padding-top:18px}.btnreturn{margin-top:14px}.answer pre{max-height:300px}}
 </style></head>
 <body>
 <header><div class="wrap top">
@@ -95,15 +98,16 @@ footer{padding:22px 0 35px;margin-top:44px;border-top:1px solid var(--line);font
 const {items,archived,stats}=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T={
- T1:['Исправление ошибок','Зачёт требует правильного типа ошибки и точного совпадения исправленной строки.'],
- T2:['Поиск дефектов','Проверяем тип дефекта и строки, которые указала модель. В наборе 23 учебных примера.'],
- T3:['Рефакторинг','Исправленная функция должна пройти тесты и стать проще по числу строк или размеру дерева кода.'],
- T4:['Зависимости','Нужны все связи между файлами и точный список файлов, которые потребуется изменить.'],
- T5:['Алгоритмы','Сравниваем описание алгоритма с эталоном и проверяем оценки времени и памяти.']
+const titles={
+ T1:['Исправление ошибок','Exact Match показывает долю точных исправлений. Classification Accuracy показывает долю правильно определённых типов ошибок.'],
+ T2:['Поиск дефектов','Precision показывает, какая доля названных строк верна. Recall показывает, какая доля нужных строк найдена. Классы CWE сравниваются по Macro-F1.'],
+ T3:['Рефакторинг','Решение должно пройти тесты и сократить число строк или число узлов синтаксического дерева.'],
+ T4:['Зависимости','Recall показывает, какую долю затронутых файлов нашла модель. Считаем долю для каждого задания и берём среднее по заданиям.'],
+ T5:['Алгоритмы','ROUGE-L сравнивает последовательности слов в объяснении и эталоне. Оценки времени и памяти можно проверить в каждом ответе.']
 };
+const T=titles;
 const L={python:'Python',java:'Java',cpp:'C++'},ids=Object.keys(T);
-const full=Boolean(stats);
+const full=stats.full;
 const views={all:'Все модели',check:'GPT и GigaChat',pilot:'Пилот · GigaChat и Qwen'};
 const subset=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'all';
 if(full){
@@ -117,12 +121,11 @@ const models=[...new Set(items.flatMap(c=>Object.keys(c.answers)))], rows=items.
 const known=items.filter(c=>Object.keys(c.answers).length),money=rows.filter(x=>x.r.cost!=null);
 const ico=d=>`<svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg>`;
 const left=ico('M12 4 6 10l6 6'),right=ico('M8 4l6 6-6 6');
-const name=m=>m.replace(/^(openai|gigachat|local):/,'').replace(/-Instruct-Q4_K_M$/,'').replace('Qwen2.5-Coder-','Qwen2.5 Coder ').replace('GigaChat-2-Pro','GigaChat 2 Pro').replace(/^gpt-([.0-9]+)-/,'GPT-$1 ');
+const name=m=>m.replace(/^(openai|gigachat|local):/,'').replace(/-Instruct-Q4_K_M$/,'').replace('Qwen2.5-Coder-','Qwen2.5 Coder ').replace('GigaChat-2-Pro','GigaChat 2 Pro').replace(/^gpt-([.0-9]+)-/,'GPT-$1 ').replace('GPT-6 luna','GPT-6 Luna');
 const variant=m=>m.includes('Q4_K_M')?'Instruct · Q4_K_M':(/^openai:/.test(m)?'OpenAI':/^gigachat:/.test(m)?'Сбер':'Локальная модель');
-let metric='both',section='results',task=full?'all':known[0]?.t||'T1',chosen=known[0]||items[0],pool=[],page=0,search='',topic='',language='',state='',graphRows=[];
+let metric='',section='results',task=full?'all':known[0]?.t||'T1',chosen=known[0]||items[0],pool=[],page=0,search='',topic='',language='',state='';
 const pct=n=>(100*n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const word=(n,a,b,c)=>n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c;
-const passes=r=>task==='T1'&&metric!=='both'?Boolean(r.metrics[metric]):r.ok;
 const secs=ms=>(ms/1000).toFixed(2).replace('.',',')+' с';
 function draw(){
  $('#tip').hidden=true;
@@ -133,85 +136,83 @@ function draw(){
  $('#detail').innerHTML='';
  if(section==='results')overview();else if(section==='cases')cases();else method();
 }
+const keys=t=>Object.keys(stats.metrics[t]);
+const labels={exact_match:'Exact Match',type_accuracy:'Тип ошибки',line_precision:'Precision',line_recall:'Recall',cwe_macro_f1:'F1 по CWE',refactor:'Рефакторинг',file_recall:'Recall файлов',rouge_l:'ROUGE-L'};
+const per=(r,k)=>k==='refactor'?Number(r.ok):r.metrics[k];
+const display=(n,k)=>n==null?'—':['cwe_macro_f1','rouge_l'].includes(k)?n.toFixed(3).replace('.',','):pct(n);
+const fmt=x=>Number(x).toFixed(4).replace('.',',');
+const value=(t,m,k)=>stats.values[t]?.[m]?.[k];
+const table=(head,body)=>'<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+safe(v)+'</th>').join('')+'</tr></thead><tbody>'+body.map(a=>'<tr>'+a.map(v=>'<td>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const info=(title,body)=>'<details><summary>'+safe(title)+'</summary>'+body+'</details>';
+let sortKey='exact_match';
+const commonCase=c=>{
+ const a=Object.values(c.answers);
+ if(a.length!==models.length||a.length<2)return '';
+ const checks={
+  T1:[['exact_match','Правка отличается от эталона'],['type_accuracy','Не совпал тип ошибки']],
+  T2:[['line_recall','Пропущена строка'],['cwe_accuracy','Не совпал CWE']],
+  T3:[['refactor','Не выполнены условия рефакторинга']],
+  T4:[['file_recall','Пропущен нужный файл']],
+  T5:[['time_accuracy','Не совпала оценка времени'],['space_accuracy','Не совпала оценка памяти']]
+ };
+ return checks[c.t].filter(([k])=>a.every(r=>per(r,k)<1)).map(x=>x[1]).join(' · ');
+};
 function summary(base){
- const scores=models.map(m=>{
-  const n=items.filter(c=>c.answers[m].ok).length;
-  const by=ids.map(t=>{const a=items.filter(c=>c.t===t);return a.filter(c=>c.answers[m].ok).length/a.length});
-  return {m,n,by}
- }).sort((a,b)=>b.n-a.n||a.m.localeCompare(b.m));
- const fail=items.filter(c=>models.every(m=>!c.answers[m].ok));
- const int=n=>n.toLocaleString('ru-RU'),label=n=>n.toFixed(1).replace('.',',');
- const cells=(a,tag='td')=>'<tr>'+a.map(v=>'<'+tag+'>'+safe(v)+'</'+tag+'>').join('')+'</tr>';
- const table=(head,body)=>'<div class="scroll"><table>'+cells(head,'th')+body.map(a=>cells(a)).join('')+'</table></div>';
- const groups=stats.pairs.filter(p=>models.includes(p[0])&&models.includes(p[1])).map(([a,b,d,l,h])=>[name(a)+' − '+name(b),label(d),label(l)+' … '+label(h),l<=0&&h>=0?'Включает ноль':'Исключает ноль']);
- const leaderboard=scores.map(({m,n,by})=>
-  '<div class="name">'+safe(name(m))+'</div><div class="score"><b><i style="width:'+100*n/items.length+'%"></i></b><span>'+n+'</span></div>'+
-  by.map((p,j)=>'<button class="taskscore" data-t="'+ids[j]+'" title="'+T[ids[j]][0]+'">'+pct(p)+'</button>').join('')+
-  '<div class="percent last '+(n===scores[0].n?'pcthi':'')+'">'+pct(n/items.length)+'</div>').join('');
- const fees=scores.map(({m})=>{
-  const a=items.map(c=>c.answers[m]),value=k=>a.every(r=>r[k]!=null)?int(a.reduce((s,r)=>s+r[k],0)):'н/д';
-  return [name(m),value('input'),value('output'),secs(a.reduce((s,r)=>s+r.ms,0)/a.length),stats.rates[m]||(m.startsWith('gigachat')?'$0 в квоте':'—'),a.every(r=>r.cost!=null)?'$'+a.reduce((s,r)=>s+r.cost,0).toFixed(5):m.includes('Qwen')?'Локально':'$0 в квоте'];
+ const cols=ids.flatMap(t=>keys(t).map(k=>[t,k]));
+ const sorted=[...models].sort((a,b)=>{
+    const t=cols.find(x=>x[1]===sortKey)[0];
+    return (value(t,b,sortKey)??-1)-(value(t,a,sortKey)??-1)||name(a).localeCompare(name(b))
  });
- const breakdown=ids.map(t=>[T[t][0],fail.filter(c=>c.t===t).length,items.filter(c=>c.t===t).length]);
- $('#view').innerHTML=base+'<div class="split extrahead"><h2>Итоги по всем заданиям</h2><button class="link" data-allfail="yes">Общие ошибки · '+fail.length+'</button></div>'+
- '<p class="lead">Каждое задание даёт один балл. Выбери модуль, чтобы увидеть код, эталон и ответы моделей.</p>'+
- '<div class="ranklist"><div class="first micro">Модель</div><div class="first micro">Из '+items.length+'</div>'+ids.map(t=>'<button class="micro taskscore" data-t="'+t+'">'+t+'</button>').join('')+'<div class="micro last">Успех</div>'+leaderboard+'</div>'+
- '<p class="note">На исправление ошибок приходится 341 из 500 заданий. Результат с равным весом пяти модулей приведён ниже.</p>'+
- '<div class="more"><details open><summary>Сравнение с равным весом модулей</summary>'+table(['Модель','По заданиям','По пяти модулям'],scores.map(({m,n,by})=>[name(m),pct(n/items.length),pct(by.reduce((s,p)=>s+p,0)/5)]))+'</details>'+
- '<details><summary>Разница между моделями</summary><p class="note">Парный bootstrap, 5 000 повторов. Разница дана в процентных пунктах. Если интервал содержит ноль, превосходство не подтверждено. Интервалы рассчитаны для каждой пары без поправки на число сравнений.</p>'+table(['Пара','Разница','95% интервал','Вывод'],groups)+'</details>'+
- '<details><summary>Общие ошибки</summary>'+table(['Модуль','Никто не справился','Заданий'],breakdown)+'<p class="note">Включены ответы с неверным форматом. Выводы относятся к выбранным моделям и заданиям.</p></details>'+
- '<details><summary>Время, токены и стоимость</summary>'+table(['Модель','Вход','Выход','Среднее время','USD за 1 млн, вход / выход','Стоимость'],fees)+'<p class="note">У Qwen время включает обработку группы заданий. Облачные модели измерены по отдельным запросам. Учтены 500 полученных ответов каждой модели. Для GigaChat показан сценарий бесплатной квоты. Фактический тариф аккаунта неизвестен. Для Qwen не учитывается стоимость оборудования.</p></details></div>';
+ const matrix='<div class="scroll"><table class="matrix"><thead><tr><th>Модель</th>'+cols.map(([t,k])=>'<th><button data-rank="'+k+'" class="'+(k===sortKey?'active':'')+'" title="'+stats.metrics[t][k]+'"><small>'+t+'</small>'+labels[k]+'</button></th>').join('')+'</tr></thead><tbody>'+
+ sorted.map(m=>'<tr><td class="name">'+safe(name(m))+'</td>'+cols.map(([t,k])=>{
+  const v=value(t,m,k), high=v>0&&v===Math.max(...models.map(n=>value(t,n,k)??-1));
+  return '<td><button class="'+(high?'best':'')+'" data-t="'+t+'" data-column="'+k+'">'+display(v,k)+'</button></td>';
+ }).join('')+'</tr>').join('')+'</tbody></table></div>';
+ const fee=sorted.map(m=>{
+  const a=items.map(c=>c.answers[m]).filter(Boolean),tokens=k=>a.every(r=>r[k]!=null)?a.reduce((s,r)=>s+r[k],0).toLocaleString('ru-RU'):'н/д';
+  return [name(m),tokens('input'),tokens('output'),secs(a.reduce((s,r)=>s+r.ms,0)/a.length),stats.rates[m]||(m.startsWith('gigachat')?'$0 в квоте':'—'),a.every(r=>r.cost!=null)?'$'+a.reduce((s,r)=>s+r.cost,0).toFixed(6):m.includes('Qwen')?'Локально':m.startsWith('gigachat')?'$0 в квоте':'н/д'];
+ });
+ const costs=info('Время, токены и стоимость',table(['Модель','Вход','Выход','Среднее время','USD за 1 млн, вход / выход','Стоимость'],fee)+'<p class="note">У Qwen время включает обработку группы заданий. Для GigaChat приведён сценарий доступной бесплатной квоты. Тариф аккаунта неизвестен.</p>');
+ const issues=items.filter(c=>commonCase(c));
+ const errors=issues.length?info('Разбор общих ошибок',table(['Модуль','Расхождение с эталоном','Задания'],ids.flatMap(t=>{
+    const f=issues.filter(c=>c.t===t);
+    return [...new Set(f.flatMap(c=>commonCase(c).split(' · ')))].map(label=>[t,label,f.filter(c=>commonCase(c).split(' · ').includes(label)).map(c=>c.id).join(', ')]);
+ }))+'<button class="link" data-allfail="yes">Открыть задания с общими ошибками</button>'):'';
+ const pairs=stats.pairs.filter(p=>models.includes(p.a)&&models.includes(p.b));
+ const diffs=pairs.length?info('Разница между моделями','<p class="note">Парный bootstrap, 5 000 повторов. Все значения даны по шкале от 0 до 1. Если интервал содержит ноль, различие не подтверждено.</p>'+ids.map(t=>info(t+' · '+T[t][0],table(['Метрика','Пара','Разность','95% интервал'],pairs.filter(p=>p.task===t).map(p=>[labels[p.key],name(p.a)+' − '+name(p.b),fmt(p.delta),fmt(p.low)+' … '+fmt(p.high)])))).join('')):'';
+ $('#view').innerHTML=base+'<div class="extrahead"><h2>Результаты по модулям</h2><p class="lead">Нажмите на заголовок, чтобы отсортировать модели по метрике, или на значение, чтобы посмотреть ответы.</p></div><div class="more summarygrid">'+matrix+'<p class="note">В T4 учитывается доля найденных файлов. Перечисление лишних файлов не снижает Recall. Значения F1 и ROUGE-L показаны по шкале от 0 до 1.</p></div><div class="more">'+diffs+errors+costs+'</div>';
 }
 function overview(){
  const scope=items.filter(c=>c.t===task),responded=scope.filter(c=>Object.keys(c.answers).length);
  const present=models.filter(m=>scope.some(c=>c.answers[m]));
- const shared=responded.filter(c=>present.every(m=>c.answers[m]));
- pool=shared.length?shared:responded;
+ const base='<div class="tasks">'+ids.map(t=>'<button class="tbtn '+(task===t?'on':'')+'" data-t="'+t+'" aria-pressed="'+(t===task)+'"><span class="split"><b>'+t+'</b><i>'+known.filter(c=>c.t===t).length+' / '+items.filter(c=>c.t===t).length+'</i></span>'+T[t][0]+'</button>').join('')+'</div>';
+ if(task==='all'){summary(base);return}
+ pool=responded;
  if(!pool.includes(chosen))chosen=pool[0];
- const base=`<div class="tasks">${ids.map(t=>`<button class="tbtn ${task===t?'on':''}" data-t="${t}" aria-pressed="${t===task}"><span class="split"><b>${t}</b><i>${known.filter(c=>c.t===t).length} / ${items.filter(c=>c.t===t).length}</i></span>${T[t][0]}</button>`).join('')}</div>`;
- if(full&&task==='all'){summary(base);return}
- const title=present.length===1?`Одна модель · ${pool.length} ${word(pool.length,'задание','задания','заданий')}`:shared.length?`Общая выборка · ${pool.length}`:'Нет общих заданий';
- if(!responded.length){
-  $('#view').innerHTML=base+`<div class="empty"><h2>${T[task][0]}</h2><p class="lead">${T[task][1]}</p><p class="lead">В этом модуле ${scope.length} заданий. Ответов моделей пока нет.</p><button class="link" data-bank="${task}">Посмотреть задания</button></div>`;
-  return;
- }
- graphRows=present.map(m=>{
- const a=pool.map(c=>c.answers[m]).filter(Boolean), n=a.filter(passes).length;
- return {m,n,len:a.length,f:n/a.length,time:a.reduce((s,x)=>s+x.ms,0)/a.length}
- }).sort((a,b)=>b.f-a.f||a.time-b.time);
- const cols=Math.min(pool.length>48&&innerWidth<740?18:48,pool.length);
- let hint=archived?(task==='T1'?'Условия запуска GigaChat и Qwen различались. Выводы ограничены общей выборкой.':'В этом модуле сохранились только ответы GigaChat.'):'Время включает ожидание ответа сервера.';
- if(full&&subset!=='check')hint='У Qwen указано время от начала группы запросов до выдачи ответа. Оно несопоставимо с задержкой облачного API.';
- if(present.length>1&&!shared.length)hint='Модели решали разные задания. Проценты рассчитаны по доступным ответам каждой модели.';
- if(shared.length&&shared.length<responded.length)hint=`Показаны только ${shared.length} общих заданий из ${responded.length} с ответами.`;
- const switcher=task==='T1'?'<div class="switch">'+Object.entries({both:'Оба условия',type_accuracy:'Тип ошибки',exact_match:'Исправление'}).map(([v,l])=>`<button data-score="${v}" class="${metric===v?'on':''}">${l}</button>`).join('')+'</div>':'';
- const desc=task==='T1'&&metric!=='both'?(metric==='type_accuracy'?'Выделены задания, в которых модель верно назвала тип ошибки.':'Выделены задания, в которых предложенная правка совпала с эталоном.') : T[task][1];
- $('#view').innerHTML=base+(full?'<button class="link btnreturn" id="totals">Все пять модулей</button>':'')+`<div class="split ribbon" ><h2>${innerWidth<740?T[task][0]:title}</h2><div class="legend"><span class="inline"><i class="dot hit"></i>Зачтено</span><span class="inline"><i class="dot miss"></i>Ошибка</span>${!shared.length?'<span class="inline"><i class="dot na"></i>Нет ответа</span>':''}<button class="link" data-bank="${task}">К заданиям</button></div></div><div class="split scale"><p class="lead">${desc}</p>${switcher}</div>
- <div class="table"><div class="model thead micro"><div>Модель</div><div>Каждая отметка — задание</div><div>Зачтено</div><div>Время¹</div><div>Успех</div></div>
- ${graphRows.map(({m,n,len,f,time},j)=>`<div class="model"><div><div class="name">${safe(name(m))}</div><div class="sub">${safe(variant(m))}</div></div>
- <div class="cells ${pool.length>48?'dense':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${pool.map((c,i)=>{
- const r=c.answers[m],hint=safe(c.id+' · '+(r?(passes(r)?'Зачтено':'Ошибка')+' · '+secs(r.ms):'Нет ответа'));
- return `<button data-i="${i}" data-tip="${hint}" aria-label="${hint}" class="cell ${!r?'na':passes(r)?'hit':'miss'}"></button>`
- }).join('')}</div><div class="num">${n} / ${len}</div><div class="num ms">${secs(time)}</div><div class="percent ${f>0&&f===graphRows[0].f?'pcthi':''}">${pct(f)}</div></div>`).join('')}</div><p class="note">¹ Среднее время ответа. ${hint}</p>`;
- if(full){
-  const tables={
-   T1:{type_accuracy:'Тип ошибки',exact_match:'Точная правка'},
-   T2:{line_precision:'Точность по строкам',line_recall:'Полнота по строкам',line_f1:'F1 по строкам',cwe_accuracy:'Верный CWE'},
-   T3:{tests_pass:'Все тесты пройдены'},
-   T4:{file_recall:'Найдено файлов',edge_recall:'Найдено связей',file_precision:'Точность по файлам',edge_precision:'Точность по связям'},
-   T5:{rouge_l:'ROUGE-L',time_accuracy:'Оценка времени',space_accuracy:'Оценка памяти'}
-  };
-  const labels=tables[task];
-  const body=graphRows.map(({m})=>{
-   const a=pool.map(c=>c.answers[m]);
-   return '<tr><td>'+safe(name(m))+'</td>'+Object.keys(labels).map(k=>{
-    const v=a.reduce((s,r)=>s+r.metrics[k],0)/a.length;
-    return '<td>'+(k==='rouge_l'?v.toFixed(3).replace('.',','):pct(v))+'</td>'
-   }).join('')+'<td>'+pct(a.filter(r=>r.ok).length/a.length)+'</td></tr>'
+ if(!pool.length){$('#view').innerHTML=base+'<div class="empty">В этой выборке нет ответов для модуля '+task+'.</div>';return}
+ const options=keys(task).filter(k=>k!=='cwe_macro_f1');
+ if(!options.includes(metric))metric=options[0];
+ const selector=options.length>1?'<div class="switch">'+options.map(k=>'<button data-score="'+k+'" class="'+(metric===k?'on':'')+'">'+stats.metrics[task][k]+'</button>').join('')+'</div>':'';
+ const title=task==='T4'?'Recall затронутых файлов':task==='T3'?'Тесты и упрощение':stats.metrics[task][metric];
+ const sorted=present.map(m=>{
+  const a=pool.map(c=>c.answers[m]).filter(Boolean);
+  return {m,n:a.length,f:value(task,m,metric),ms:a.reduce((s,x)=>s+x.ms,0)/a.length};
+ }).sort((a,b)=>b.f-a.f||name(a.m).localeCompare(name(b.m)));
+ const count=Math.min(innerWidth<740?22:48,pool.length);
+ const grid=sorted.map(({m,n,f,ms})=>{
+  const cells=pool.map((c,i)=>{
+    const r=c.answers[m],v=r?per(r,metric):null;
+    const hint=safe(c.id+' · '+display(v,metric)+(task==='T4'&&r?' · найдено '+r.found.length+' из '+c.expected.files.length:''));
+    const bg=v>0?'background:color-mix(in srgb,#08795f '+(13+87*v)+'%,#f2f6f1)':'';
+    return '<button data-i="'+i+'" data-tip="'+hint+'" aria-label="'+hint+'" class="cell '+(v==null?'na':v===0?'miss':'hit')+'" style="'+bg+'"></button>';
   }).join('');
-  const note=task==='T4'?'<p class="note">Полнота показывает, какую долю нужных файлов или связей нашла модель. Точность показывает, какая доля названных элементов верна. Зачёт требует полного совпадения обоих списков.</p>':'';
-  $('#view').insertAdjacentHTML('beforeend','<div class="more"><details '+(task==='T4'?'open':'')+'><summary>Из чего складывается результат</summary>'+note+'<div class="scroll"><table><tr><th>Модель</th>'+Object.values(labels).map(l=>'<th>'+l+'</th>').join('')+'<th>Полный зачёт</th></tr>'+body+'</table></div></details></div>');
- }
+  return '<div class="model"><div><div class="name">'+safe(name(m))+'</div><div class="sub">'+safe(variant(m))+'</div></div><div class="cells '+(pool.length>count?'dense':'')+'" style="grid-template-columns:repeat('+count+',1fr)">'+cells+'</div><div class="num">'+(task==='T3'?pool.filter(c=>c.answers[m]?.ok).length+' / '+n:n)+'</div><div class="num ms">'+secs(ms)+'</div><div class="percent '+(f===sorted[0].f&&f>0?'pcthi':'')+'">'+display(f,metric)+'</div></div>';
+ }).join('');
+ const note=task==='T4'?'В ответах сохранён граф вызовов. Лишние файлы не снижают Recall. Нажмите на отметку, чтобы увидеть найденные и пропущенные файлы.':'Каждая отметка открывает условие, эталон и ответы на одно задание.';
+ const second=task==='T2'?'<div class="more">'+table(['Модель','Precision строк','Recall строк','Macro-F1 по CWE'],sorted.map(({m})=>[name(m),...keys('T2').map(k=>display(value('T2',m,k),k))]))+'</div>':'';
+ const top=full?'<button id="totals" class="link btnreturn">Все пять модулей</button>':'';
+ const high=task==='T5'?'1':'100%';
+ $('#view').innerHTML=base+top+'<div class="split ribbon"><h2>'+title+' · '+pool.length+'</h2><div class="legend"><span class="inline"><i class="dot miss"></i>0</span><span class="ramp"></span><span>'+high+'</span><button class="link" data-bank="'+task+'">К заданиям</button></div></div><div class="split scale"><p class="lead">'+T[task][1]+'</p>'+selector+'</div><div class="table"><div class="model thead micro"><div>Модель</div><div>Каждая отметка — задание</div><div>'+(task==='T3'?'Зачтено':'Ответы')+'</div><div>Время</div><div>'+(task==='T4'?'Recall':task==='T5'?'ROUGE-L':'Результат')+'</div></div>'+grid+'</div><p class="note">'+note+'</p>'+second;
  detail();
 }
 function expected(c){
@@ -222,27 +223,33 @@ function expected(c){
  if(c.t==='T4')return e.files.join(', ')+'\n\n'+e.edges.map(a=>a.join(' → ')).join('\n');
  return e.summary+'\n\nВремя '+e.time+' · Память '+e.space;
 }
-function why(t,r){
+function why(c,r){
+ const t=c.t;
  const v=r.metrics;
  if(t==='T1')return (v.type_accuracy?'Тип определён верно':'Тип не совпал')+' · '+(v.exact_match?'Строка совпала':'Правка не совпала');
  if(t==='T2')return (v.cwe_accuracy?'Класс совпал':'Класс не совпал')+' · Полнота '+pct(v.line_recall)+' · Точность '+pct(v.line_precision);
  if(t==='T3')return r.ok?'Все тесты пройдены, функция стала проще.':v.tests_pass?'Тесты пройдены, упрощения нет.':'Функциональная проверка не пройдена.';
- if(t==='T4')return 'Найдено файлов '+pct(v.file_recall)+' · Связей '+pct(v.edge_recall)+' · Точность по файлам '+pct(v.file_precision);
- return 'ROUGE-L '+v.rouge_l.toFixed(2)+' · Время '+(v.time_accuracy?'✓':'×')+' · Память '+(v.space_accuracy?'✓':'×');
+ if(t==='T4'){
+  const missed=c.expected.files.filter(x=>!r.found.includes(x));
+  return safe('Найдено '+r.found.length+' из '+c.expected.files.length+' · Названо файлов '+r.named+
+   (r.found.length?' · Найдены '+r.found.join(', '):'')+(missed.length?' · Пропущены '+missed.join(', '):''));
+ }
+ return 'ROUGE-L '+display(v.rouge_l,'rouge_l')+' · Время '+(v.time_accuracy?'✓':'×')+' · Память '+(v.space_accuracy?'✓':'×');
 }
 function detail(){
  const c=chosen,i=pool.indexOf(c);
  if(!c||i<0){$('#detail').innerHTML='';return}
  all('.cell').forEach(el=>el.classList.toggle('pick',Number(el.dataset.i)===i));
- let ans=Object.entries(c.answers).sort((a,b)=>Number(b[1].ok)-Number(a[1].ok));
+ const detailKey=section==='results'&&task===c.t?metric:keys(c.t)[0];
+ const ans=Object.entries(c.answers).sort((a,b)=>per(b[1],detailKey)-per(a[1],detailKey));
  const code=c.code.split('\n').map((x,i)=>`<span class="line"><span class="ln">${i+1}</span><span>${safe(x).replace(/\b(if|else|elif|def|from|import|return|try|except|class|static|int|void|for|in|while|public|private|throw|new|const)\b/g,'<b class="word">$1</b>')}</span></span>`).join('');
  $('#detail').innerHTML=`<section class="detail"><div class="split detailtop"><h2>Разбор задания</h2><div class="row"><button id="prev" class="btn sq" aria-label="Назад" ${i===0?'disabled':''}>${left}</button><span class="fine">${i+1} из ${pool.length}</span><button class="btn sq" aria-label="Вперёд" id="next" ${i+1>=pool.length?'disabled':''}>${right}</button></div></div>
  <div class="case"><div class="codebox"><div class="split"><span class="caseid">${safe(c.id)}</span><span class="micro">${safe(L[c.l]||c.l)}</span></div>${c.question?`<p class="question">${safe(c.question)}</p>`:''}<pre class="listing">${code}</pre><div class="gold"><div class="micro">Эталон</div><pre>${safe(expected(c))}</pre></div></div>
- <div class="answers">${ans.length?ans.map(([m,r])=>`<div class="answer"><div class="split"><span class="name">${safe(name(m))}</span><span class="badge ${r.ok?'':'fail'}">${r.ok?'✓ Зачтено':'× Ошибка'} &nbsp; <span class="fine">${secs(r.ms)}</span></span></div><pre>${safe(r.text||'Пустой ответ')}</pre><p class="why">${why(c.t,r)}${r.limited?' · Достигнут лимит длины ответа':''}</p></div>`).join(''):`<div class="answer"><h3>${T[c.t][0]}</h3><p class="lead">${T[c.t][1]}</p><p class="lead">Ответы ещё не получены.</p></div>`}</div></div></section>`;
+ <div class="answers">${ans.length?ans.map(([m,r])=>`<div class="answer"><div class="split"><span class="name">${safe(name(m))}</span><span class="badge ${c.t==='T3'&&!r.ok?'fail':''}">${c.t==='T3'?(r.ok?'Зачтено':'Не зачтено'):safe(labels[detailKey]+' '+display(per(r,detailKey),detailKey))} &nbsp; <span class="fine">${secs(r.ms)}</span></span></div><pre>${safe(r.text||'Пустой ответ')}</pre><p class="why">${why(c,r)}${r.limited?' · Достигнут лимит длины ответа':''}</p></div>`).join(''):`<div class="answer"><h3>${T[c.t][0]}</h3><p class="lead">${T[c.t][1]}</p><p class="lead">Ответы ещё не получены.</p></div>`}</div></div></section>`;
 }
 
 function cases(){
- $('#view').innerHTML=`<div class="filters"><input type="search" id="query" aria-label="Поиск" placeholder="Поиск по коду или номеру задания" value="${safe(search)}"><select id="topic" class="select" aria-label="Модуль"><option value="">Все модули</option>${ids.map(t=>`<option value="${t}">${t} · ${T[t][0]}</option>`).join('')}</select><select id="language" class="select" aria-label="Язык"><option value="">Все языки</option>${Object.entries(L).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select id="state" class="select" aria-label="Статус"><option value="">Все задания</option><option value="yes">С ответами</option><option value="no">Без ответов</option><option value="fail">Все ошиблись</option><option value="diff">Разные оценки</option><option value="limited">Достигнут лимит</option></select></div><div id="list"></div>`;
+ $('#view').innerHTML=`<div class="filters"><input type="search" id="query" aria-label="Поиск" placeholder="Поиск по коду или номеру задания" value="${safe(search)}"><select id="topic" class="select" aria-label="Модуль"><option value="">Все модули</option>${ids.map(t=>`<option value="${t}">${t} · ${T[t][0]}</option>`).join('')}</select><select id="language" class="select" aria-label="Язык"><option value="">Все языки</option>${Object.entries(L).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select id="state" class="select" aria-label="Статус"><option value="">Все задания</option><option value="yes">С ответами</option><option value="no">Без ответов</option><option value="fail">Общая ошибка</option><option value="diff">Разные оценки</option><option value="limited">Достигнут лимит</option></select></div><div id="list"></div>`;
  $('#topic').value=topic;$('#language').value=language;$('#state').value=state;
  $('.filters').oninput=()=>{topic=$('#topic').value;language=$('#language').value;state=$('#state').value;search=$('#query').value;page=0;updateList()};
  updateList();
@@ -250,12 +257,12 @@ function cases(){
 function updateList(){
  pool=items.filter(c=>{
   const a=Object.values(c.answers);
-  return (!topic||topic===c.t)&&(!language||language===c.l)&&(!search||(c.id+' '+c.code).toLowerCase().includes(search.toLowerCase()))&&(!state||{yes:a.length,no:!a.length,limited:a.some(r=>r.limited),fail:a.length&&a.every(r=>!r.ok),diff:a.some(r=>r.ok)&&a.some(r=>!r.ok)}[state]);
+  return (!topic||topic===c.t)&&(!language||language===c.l)&&(!search||(c.id+' '+c.code).toLowerCase().includes(search.toLowerCase()))&&(!state||{yes:a.length,no:!a.length,limited:a.some(r=>r.limited),fail:Boolean(commonCase(c)),diff:keys(c.t).some(k=>k!=='cwe_macro_f1'&&new Set(a.map(r=>per(r,k))).size>1)}[state]);
  });
  if(!pool.includes(chosen)||Math.floor(pool.indexOf(chosen)/8)!==page)chosen=pool[page*8];
  $('#list').innerHTML=`<div class="index">${pool.slice(page*8,(page+1)*8).map((c,i)=>{
  const a=Object.values(c.answers);
- return `<button class="item ${chosen===c?'selected':''}" data-row="${page*8+i}"><span>${safe(c.id)}</span><span>${T[c.t][0]}</span><span>${L[c.l]}</span><span class="muted">${a.length?'Зачёт '+a.filter(r=>r.ok).length+' из '+a.length:'Нет ответа'}</span>${right}</button>`;
+ return `<button class="item ${chosen===c?'selected':''}" data-row="${page*8+i}"><span>${safe(c.id)}</span><span>${T[c.t][0]}</span><span>${L[c.l]}</span><span class="muted">${a.length?'Ответов · '+a.length:'Нет ответа'}</span>${right}</button>`;
  }).join('')}</div><div class="split page"><span class="muted">${pool.length?`${page*8+1}–${Math.min(pool.length,(page+1)*8)} из ${pool.length}`:'Совпадений нет'}</span><div class="row"><button id="back" class="btn sq" aria-label="Предыдущая страница" ${page?'':'disabled'}>${left}</button><button id="forward" class="btn sq" aria-label="Следующая страница" ${(page+1)*8>=pool.length?'disabled':''}>${right}</button></div></div>`;
  detail();
 }
@@ -264,17 +271,19 @@ function method(){
  $('#view').innerHTML=`<div class="method"><h2>Состав набора</h2><div><h3>${items.length} заданий на трёх языках</h3><div class="meter">${ids.map((t,i)=>`<i style="width:${100*items.filter(c=>c.t===t).length/items.length}%;background:${colors[i]}"></i>`).join('')}</div><p>${Object.entries(L).map(([k,l])=>l+' — '+items.filter(c=>c.l===k).length).join(' &nbsp; · &nbsp; ')}</p><p class="muted">Java и C++ представлены только в первом модуле. Поэтому мы сравниваем результаты отдельно по каждому виду задания.</p></div></div>
  ${ids.map((t,i)=>`<div class="method"><h3><span style="color:${colors[i]}">${t}</span> &nbsp; ${T[t][0]}</h3><div><p>${T[t][1]}</p><p class="muted">${[
  'Внешние пробелы не учитываются. Решения с тем же смыслом могут не совпасть с эталонной строкой.',
- 'Для зачёта нужен подходящий класс CWE и все отмеченные в эталоне строки. Как минимум половина указанных моделью строк должна быть верной.',
- 'Тесты новых решений выполняются в Docker. При повторном просмотре сохранённых результатов код модели не запускается.',
- 'Граф показывает, какой файл вызывает функцию из другого файла. Для изменения сигнатуры в этих примерах достаточно обновить определение и прямые вызовы.',
- 'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Для пилота выбран порог 0,25. Оценки времени и памяти должны совпасть с эталоном.'
+ 'Precision и Recall усредняются по заданиям. Для каждого класса CWE считаем F1 и берём среднее по классам. Объяснение причины доступно в тексте ответа.',
+ 'Каждое решение проверяется в отдельном контейнере Docker. В отчёте также приведены CodeBLEU и расстояние между синтаксическими деревьями.',
+ 'В эталоне учитываем определение функции и места её прямого вызова. Если из двух нужных файлов найден один, Recall равен 50%. Лишние файлы и ошибки в графе не уменьшают Recall. Граф можно сверить с эталоном в разборе задания.',
+ 'ROUGE-L оценивает совпадение последовательностей слов с английским описанием. Чем ближе значение к 1, тем сильнее совпадение. Правильный пересказ другими словами может получить низкий результат.'
  ][i]}</p><button class="link" data-bank="${t}">Все задания модуля (${items.filter(c=>c.t===t).length})</button></div></div>`).join('')}
- <div class="method"><h2>Сравнение</h2><div><p>${archived?'GigaChat и две локальные версии Qwen отвечали на 41 общее задание. Параметры запуска различались. В этом пилоте GPT не участвовал.':'Для сравнения в каждом модуле выбираются задания, на которые ответили все представленные в нём модели.'}</p><p>Чтобы оценить разброс разницы между моделями, программа 5 000 раз выбирает пары ответов с возвращением. Интервалы для каждой пары приведены в отчёте Markdown.</p><div class="stack">${models.map(m=>`<span class="caseid">${safe(m)}</span>`).join('')}</div></div></div>
+ <div class="method"><h2>Сравнение</h2><div><p>Для каждой метрики сравниваются пары моделей на общих заданиях модуля. Показатели разных модулей приводятся по отдельности.</p><p>Чтобы оценить разброс разницы между моделями, программа 5 000 раз выбирает пары ответов с возвращением. Интервалы для каждой пары приведены в отчёте Markdown.</p><div class="stack">${models.map(m=>`<span class="caseid">${safe(m)}</span>`).join('')}</div></div></div>
  <div class="method"><h2>Расходы</h2><div>${money.length?`По ${money.length} ответам с известной стоимостью получено $${money.reduce((s,x)=>s+x.r.cost,0).toFixed(6)}. Остальные ответы в сумму не входят.`:'Данных для расчёта стоимости нет. Отсутствие тарифа или числа токенов не означает нулевую стоимость.'}</div></div>`;
- if(full)$('#view').innerHTML+='<div class="method"><h2>Границы исследования</h2><div><p>Модели выбраны по доступности и бюджету. Результаты охватывают три версии GPT, GigaChat и две локальные версии Qwen. В пилоте используется тот же набор ответов GigaChat.</p><p>В T2 используются учебные примеры. Для T4 сгенерированы мини-проекты. В T5 эталоны подготовлены для проекта и требуют экспертной проверки. Код на Java и C++ встречается только в T1.</p><p>Проверено сходство с CodeSearchNet и POJ-104. Из набора исключены и заменены 12 фрагментов Java. Состав закрытых обучающих наборов неизвестен.</p></div></div>';
+ if(full)$('#view').innerHTML+='<div class="method"><h2>Границы исследования</h2><div><p>Модели выбраны по доступности и бюджету. Результаты охватывают три версии GPT, GigaChat и две локальные версии Qwen. В пилоте используется тот же набор ответов GigaChat.</p><p>Для первых 100 заданий требуется ручная проверка экспертами. В T2 используются учебные примеры. Для T4 сгенерированы мини-проекты. В T5 эталоны подготовлены для проекта и требуют экспертной проверки. Код на Java и C++ встречается только в T1.</p><p>Проверено сходство с CodeSearchNet и POJ-104. Из набора исключены и заменены 12 фрагментов Java. Состав закрытых обучающих наборов неизвестен.</p></div></div>';
 }
 function download(){
- const data=[['Модуль','Задание','Язык','Модель','Зачёт','Время (мс)','Стоимость (USD)','Токены вход','Токены выход','Достигнут лимит','Ответ','Метрики'],...rows.map(({c,m,r})=>[c.t,c.id,L[c.l],m,Number(r.ok),r.ms,r.cost??'',r.input??'',r.output??'',Number(r.limited),r.text,JSON.stringify(r.metrics)])];
+ const data=[['Модуль','Задание','Язык','Модель','T1 Exact Match','T1 Classification Accuracy','T2 Precision','T2 Recall','T2 CWE эталон','T2 CWE ответ','T2 Macro-F1 модели по модулю','T3 Зачёт','T4 Recall файлов','T5 ROUGE-L','Время (мс)','Стоимость (USD)','Токены вход','Токены выход','Достигнут лимит','Ответ','Метрики'],...rows.map(({c,m,r})=>[
+  c.t,c.id,L[c.l],m,r.metrics.exact_match??'',r.metrics.type_accuracy??'',r.metrics.line_precision??'',r.metrics.line_recall??'',c.expected.cwe??'',r.cwe??'',c.t==='T2'?value('T2',m,'cwe_macro_f1'):'',c.t==='T3'?Number(r.ok):'',r.metrics.file_recall??'',r.metrics.rouge_l??'',r.ms,r.cost??'',r.input??'',r.output??'',Number(r.limited),r.text,JSON.stringify(r.metrics)
+ ])];
  const csv=data.map(a=>a.map(v=>'"'+String(v).replace(/^[\s=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='code-bench-'+subset+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
@@ -288,10 +297,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
  if(d.page||d.bank){section=d.page||'cases';page=0;language=state=search='';topic=d.bank||'';chosen=null;draw();window.scrollTo(0,0)}
+ else if(d.rank){sortKey=d.rank;overview()}
  else if(d.score){metric=d.score;overview()}
- else if(b.id==='totals'){task='all';metric='both';draw()}
+ else if(b.id==='totals'){task='all';metric='';draw()}
  else if(d.allfail){section='cases';chosen=null;page=0;search=language=topic='';state='fail';draw();window.scrollTo(0,0)}
- else if(d.t){metric='both';let pos=$('.tasks').scrollLeft;task=d.t;draw();$('.tasks').scrollLeft=pos;$('.tbtn.on').scrollIntoView({block:'nearest',inline:'nearest'})}
+ else if(d.t){metric=d.column||'';let pos=$('.tasks').scrollLeft;task=d.t;draw();$('.tasks').scrollLeft=pos;$('.tbtn.on').scrollIntoView({block:'nearest',inline:'nearest'})}
  else if(d.i!=null||d.row!=null){$('#tip').hidden=true;pick(Number(d.i??d.row),true)}
  else if(b.id==='prev'||b.id==='next')pick(pool.indexOf(chosen)+(b.id==='next'?1:-1),false);
  else if(b.id==='back'||b.id==='forward'){page+=b.id==='back'?-1:1;updateList()}

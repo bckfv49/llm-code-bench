@@ -42,31 +42,25 @@ def score(case, pred):
             .removeprefix(chr(96) * 3 + "json")
             .removesuffix(chr(96) * 3)
         )
-        files, edges = answer["files"], answer["edges"]
-        if not isinstance(files, list) or not all(isinstance(s, str) for s in files):
-            raise ValueError
-        if not isinstance(edges, list) or not all(
-            isinstance(e, list) and len(e) == 2 and all(isinstance(s, str) for s in e)
-            for e in edges
-        ):
-            raise ValueError
-        pred.parsed = {"files": files, "edges": edges}
-    except (ValueError, TypeError, KeyError):
+        files = answer.get("files", []) if isinstance(answer, dict) else []
+        edges = answer.get("edges", []) if isinstance(answer, dict) else []
+    except (ValueError, TypeError):
         files, edges = [], []
-    metrics = {}
-    ok = True
-    for label, guess, truth in [
-        ("file", set(files), set(case.expected["files"])),
-        ("edge", set(map(tuple, edges)), set(map(tuple, case.expected["edges"]))),
-    ]:
-        hit = len(guess & truth)
-        metrics[label + "_recall"] = hit / len(truth)
-        metrics[label + "_precision"] = hit / max(1, len(guess))
-        ok &= guess == truth
+    if not isinstance(files, list) or not all(isinstance(s, str) for s in files):
+        files = []
+    if not isinstance(edges, list) or not all(
+        isinstance(e, list) and len(e) == 2 and all(isinstance(s, str) for s in e)
+        for e in edges
+    ):
+        edges = []
+    # Keep the requested graph for inspection. Its completeness is not a gate.
+    pred.parsed = {"files": files, "edges": edges}
+    affected = set(case.expected["files"])
+    recall = len(affected.intersection(files)) / len(affected)
     return CaseResult(
         case_id=case.case_id,
         model_name=pred.model_name,
         task="T4",
-        metrics=metrics,
-        passed=ok,
+        metrics={"file_recall": recall},
+        passed=None,
     )

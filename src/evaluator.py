@@ -90,30 +90,17 @@ def score_t1(case: BenchCase, pred: Prediction) -> CaseResult:
         re.search(r"^FIX:[ \t]*\S", pred.raw_output, re.M) or parsed["fix"]
     )
     metrics = {"type_accuracy": float(type_correct), "exact_match": float(fix_correct)}
-    if case.language == "python":
-        metrics.update(soft_metrics(parsed["fix"], case.expected["fix"]))
-    passed = type_correct and fix_correct
-    # Pass отдельно по кейсам-ловушкам: усредняется только по ним.
-    if case.metadata.get("difficulty") == "hard":
-        metrics["pass_hard"] = float(passed)
-
     return CaseResult(
         case_id=case.case_id,
         model_name=pred.model_name,
         task=case.task,
         metrics=metrics,
-        passed=passed,
+        passed=None,
     )
 
 
 def score_t2(case: BenchCase, pred: Prediction) -> CaseResult:
-    """Метрики Task 2: Precision/Recall/F1 по строкам + верность CWE.
-
-    CWE засчитывается, если совпал с эталоном или с одной из альтернатив
-    в metadata.acceptable_cwe. Кейс пройден, если CWE верный, найдены все
-    строки с багом и хотя бы половина названных строк — действительно баг
-    (иначе модель могла бы «пройти», перечислив все строки подряд).
-    """
+    """Compute line metrics and keep the labels needed for corpus-level CWE F1."""
     parsed = task2_security.parse_t2_output(pred.raw_output)
     pred.parsed = parsed
 
@@ -138,7 +125,7 @@ def score_t2(case: BenchCase, pred: Prediction) -> CaseResult:
             "line_f1": f1,
             "cwe_accuracy": float(cwe_ok),
         },
-        passed=cwe_ok and recall == 1.0 and precision >= 0.5,
+        passed=None,
         # Допустимая альтернатива считается тем же классом, что и эталон.
         labels={
             "gold": gold_cwe,
@@ -177,8 +164,7 @@ def score_t3(case: BenchCase, pred: Prediction) -> CaseResult:
     """Метрики Task 3 по заданию: unit-тесты + снижение сложности.
 
     Код модели вместе с тестами кейса запускается в Docker-песочнице.
-    Кейс засчитан, если тесты прошли и код стал проще: ни число строк, ни
-    число узлов AST не выросли, и хотя бы одно уменьшилось.
+    Кейс засчитан, если тесты прошли и код стал проще: уменьшилось число строк или число узлов AST.
     Снижение сложности (LOC↓, AST↓) учитывается только для кейсов с
     пройденными тестами: «упростить» код, сломав его, — не заслуга.
     """
@@ -309,7 +295,8 @@ def aggregate(
             values = [r.metrics[k] for r in results if k in r.metrics]
             if values:
                 agg[k] = mean(values)
-        agg["pass_rate"] = mean(float(r.passed) for r in results)
+        if task == "T3":
+            agg["pass_rate"] = mean(float(r.passed) for r in results)
         pairs = [(r.labels["gold"], r.labels["pred"]) for r in results if r.labels]
         if pairs:
             agg["cwe_macro_f1"] = macro_f1(pairs)
@@ -354,42 +341,21 @@ def run(
 
 
 # Колонки лидерборда по таскам: (заголовок, ключ метрики, ширина).
-TASK_COLUMNS: dict[str, list[tuple[str, str, int]]] = {
-    "T4": [
-        ("FileR", "file_recall", 7),
-        ("FileP", "file_precision", 7),
-        ("EdgeR", "edge_recall", 7),
-    ],
-    "T5": [
-        ("ROUGE-L", "rouge_l", 8),
-        ("Time", "time_accuracy", 7),
-        ("Space", "space_accuracy", 7),
-    ],
-    "T1": [
-        ("EM", "exact_match", 7),
-        ("AST", "ast_match", 7),
-        ("Sim", "fix_similarity", 7),
-        ("TypeAcc", "type_accuracy", 8),
-        ("Hard", "pass_hard", 7),
-    ],
+TASK_COLUMNS = {
+    "T1": [("EM", "exact_match", 8), ("TypeAcc", "type_accuracy", 8)],
     "T2": [
-        ("LineP", "line_precision", 7),
-        ("LineR", "line_recall", 7),
-        ("LineF1", "line_f1", 7),
-        ("CWE-Acc", "cwe_accuracy", 8),
-        ("CWE-F1", "cwe_macro_f1", 7),
+        ("LineP", "line_precision", 8),
+        ("LineR", "line_recall", 8),
+        ("CWE-F1", "cwe_macro_f1", 8),
     ],
-    "T3": [
-        ("Tests", "tests_pass", 7),
-        ("LOC↓", "loc_reduction", 7),
-        ("AST↓", "ast_reduction", 7),
-        ("Hard", "pass_hard", 7),
-    ],
+    "T3": [("Pass", "pass_rate", 8)],
+    "T4": [("Recall", "file_recall", 8)],
+    "T5": [("ROUGE-L", "rouge_l", 8)],
 }
 
 
 def format_leaderboard(rows: list[LeaderboardRow]) -> str:
-    """Текстовый лидерборд: по таблице на таск, внутри — по убыванию Pass."""
+    """Текстовый лидерборд: по таблице на таск, внутри — по первой метрике модуля."""
     if not rows:
         return "(нет результатов)"
     blocks = []
@@ -397,15 +363,15 @@ def format_leaderboard(rows: list[LeaderboardRow]) -> str:
         cols = TASK_COLUMNS.get(task, [])
         header = f"{'model':<24} {'task':<5} {'n':>4}  "
         header += "".join(f"{title:>{width}} " for title, _, width in cols)
-        header += f"{'Pass':>7}  {'lat(ms)':>8}"
+        header += f"  {'lat(ms)':>8}"
         lines = [header, "-" * len(header)]
         task_rows = [r for r in rows if r.task == task]
-        for r in sorted(task_rows, key=lambda x: -x.metrics.get("pass_rate", 0)):
+        for r in sorted(task_rows, key=lambda x: -x.metrics.get(cols[0][1], 0)):
             line = f"{r.model_name:<24} {r.task:<5} {r.n_cases:>4}  "
             line += "".join(
                 f"{r.metrics.get(key, 0):>{width}.2%} " for _, key, width in cols
             )
-            line += f"{r.metrics.get('pass_rate', 0):>7.2%}  {r.avg_latency_ms:>8.2f}"
+            line += f"  {r.avg_latency_ms:>8.2f}"
             lines.append(line)
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)

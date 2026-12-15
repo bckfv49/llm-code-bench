@@ -32,7 +32,10 @@ def verify(path, model, cases, require_all=True):
                 or r["task"] != expected[k].task
                 or r.get("fingerprint") != fingerprint(expected[k])
                 or not (r.get("raw_output") or "").strip()
-                or type(r.get("passed")) is not bool
+                or r.get("pending")
+                or (r["task"] == "T3" and type(r.get("passed")) is not bool)
+                or ("passed" not in r)
+                or (r["task"] != "T3" and (r["passed"] is not None or not r.get("metrics")))
             ):
                 raise ValueError(f"Недостоверная строка {k}")
             seen.add(k)

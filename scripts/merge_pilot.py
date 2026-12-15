@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from scripts.release import MODEL_IDS, records
+from scripts.regrade import assessed
 from scripts.benchmark import corpus
 from scripts.cloud import verify
 
@@ -41,7 +42,13 @@ def combine(local, parts, dest):
         path = dest / f"{key}.jsonl"
         path.write_text(
             "".join(
-                json.dumps(rows[c.case_id], ensure_ascii=False) + "\n" for c in cases
+                json.dumps(
+                    assessed(c, rows[c.case_id]),
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                )
+                + "\n"
+                for c in cases
             ),
             encoding="utf-8",
         )

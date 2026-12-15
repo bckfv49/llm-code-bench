@@ -14,7 +14,9 @@ def grade(path, dest):
     if dest.exists():
         for line in dest.read_text(encoding="utf-8").splitlines():
             r = json.loads(line)
-            if r.get("pending") or not isinstance(r.get("passed"), bool):
+            if r.get("pending") or (
+                r["task"] == "T3" and not isinstance(r.get("passed"), bool)
+            ):
                 raise ValueError("Unscored row in completed results")
             seen[r["case_id"]] = r
     dest.parent.mkdir(exist_ok=True, parents=True)

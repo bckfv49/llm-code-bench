@@ -18,6 +18,10 @@ def test_sqlite_and_all_answers(tmp_path):
     with closing(sqlite3.connect(dest)) as db:
         assert db.execute("SELECT COUNT(*) FROM cases").fetchone() == (500,)
         assert db.execute("SELECT COUNT(*) FROM answers").fetchone() == (3000,)
+        assert db.execute("SELECT COUNT(passed) FROM answers").fetchone() == (186,)
+        assert db.execute(
+            "SELECT count(*) FROM scores WHERE task='T4' AND json_extract(metrics,'$.file_recall')>0"
+        ).fetchone() == (6,)
         assert db.execute("SELECT count(*) FROM scores").fetchone() == (30,)
         assert db.execute(
             "SELECT DISTINCT count(*) FROM answers GROUP BY case_id"
@@ -41,7 +45,7 @@ def test_first_100_template(tmp_path):
 def test_score_tampering(tmp_path):
     row = json.loads((OUT / "gpt.jsonl").read_text(encoding="utf-8").splitlines()[0])
     path = tmp_path / "gpt.jsonl"
-    row["passed"] = not row["passed"]
+    row["metrics"]["exact_match"] = 1 - row["metrics"]["exact_match"]
     path.write_text(json.dumps(row) + "\n")
     with pytest.raises(ValueError, match="Score drift"):
         list(records([path], [c for c in corpus() if c.case_id == row["case_id"]]))

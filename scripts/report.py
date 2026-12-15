@@ -1,28 +1,20 @@
-"""Per-task scores, matched bootstrap and common failures."""
+"""Produce a report from stored predictions, with no paid requests."""
 
-from collections import Counter, defaultdict
-from itertools import combinations
+from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 import json
-import random
 import sys
 from scripts.benchmark import corpus
-from src.evaluator import macro_f1
+from scripts.regrade import assessed
+from scripts.metrics import METRICS, TASKS, common_issues, summary, intervals
 
 
-def paired(a, b):
-    ids = sorted(a.keys() & b.keys())
-    if not ids:
-        return None
-    diff = [int(a[k]["passed"]) - int(b[k]["passed"]) for k in ids]
-    rng = random.Random(42)
-    dist = sorted(sum(rng.choices(diff, k=len(ids))) / len(ids) for _ in range(5000))
-    return len(ids), mean(diff), dist[125], dist[4874]
+def number(x):
+    return f"{x:.4f}".replace(".", ",")
 
 
-def report(paths, dest):
-    cases = {c.case_id: c for c in corpus()}
+def read_groups(paths, cases):
     groups = defaultdict(lambda: defaultdict(dict))
     totals = defaultdict(list)
     modes = set()
@@ -34,166 +26,159 @@ def report(paths, dest):
             modes.add("fingerprint" in r)
             task, model, key = r["task"], r["model"], r["case_id"]
             if key in groups[task][model] or cases[key].task != task or r.get("error"):
-                raise ValueError(f"Дубль, несовпадение или ошибка запроса: {key}")
-            if r.get("fingerprint"):
-                from scripts.benchmark import fingerprint
-
-                if r["fingerprint"] != fingerprint(cases[key]):
-                    raise ValueError("Изменён кейс " + key)
-            if task in ("T1", "T2", "T4", "T5"):
-                from src.evaluator import SCORERS
-                from src.schema import Prediction
-
-                score = SCORERS[task](
-                    cases[key],
-                    Prediction(
-                        case_id=key, model_name=model, raw_output=r["raw_output"]
-                    ),
-                )
-                r.update(metrics=score.metrics, passed=score.passed)
-            if r.get("pending") or not isinstance(r.get("passed"), bool):
-                raise ValueError(f"Сначала завершите проверку {key} в Docker.")
+                raise ValueError(f"Дубль, несовпадение или ошибка запроса {key}")
+            r = assessed(cases[key], r)
             groups[task][model][key] = r
             totals[model].append(r)
     if len(modes) > 1:
-        raise ValueError("Не смешивайте архивный и новый протоколы.")
+        raise ValueError("Разные протоколы")
+    if not groups:
+        raise ValueError("Нет ответов для сравнения")
+    return groups, totals, modes == {False}
+
+
+def report(paths, dest):
+    cases = {c.case_id: c for c in corpus()}
+    groups, totals, archived = read_groups(paths, cases)
+    values = summary(groups)
+    pairs = intervals(groups)
     out = [
-        "# Сравнение моделей",
+        "# Сравнение моделей по метрикам задания",
         "",
-        "Сводка по отдельным модулям. Доля успехов учитывает все ответы, включая неверный формат.",
-        "Пары сравниваются только по общим ID. Парный bootstrap, 5 000 выборок, 95% интервал в процентных пунктах. Малые выборки и связанные примеры ограничивают выводы.",
-        "",
-    ]
-    if modes == {False}:
-        out += [
-            "Архивный пилот. У GigaChat и Qwen различались шаблоны диалога, параметры генерации и оборудование. Интервалы показывают разброс по примерам, а не превосходство при равных условиях.",
-            "",
-        ]
-    out += [
-        "В T1 заново проверяем сохранённые ответы. Для успеха нужны и верный тип, и точное исправление. Прежняя оценка допускала совпадение структуры или только типа для неоднозначных задач.",
+        "У каждого модуля свои показатели. Одна строка содержит результаты одной модели. Метрики приведены по шкале от 0 до 1. Время указано в миллисекундах.",
         "",
     ]
-    for task, models in sorted(groups.items()):
+    if archived:
+        out += ["Архивная выборка. Условия запуска могли различаться.", ""]
+    for task, pool in sorted(groups.items()):
+        keys = METRICS[task]
         out += [
-            f"## {task}",
+            f"## {task} · {TASKS[task]}",
             "",
-            "| Модель | Пройдено | Доля | Среднее, мс |",
-            "|---|---:|---:|---:|",
+            "| Модель | Ответы | "
+            + " | ".join(keys.values())
+            + " | Среднее время, мс |",
+            "|---|---:|" + "---:|" * len(keys) + "---:|",
         ]
-        for name, rows in sorted(
-            models.items(), key=lambda x: -mean(r["passed"] for r in x[1].values())
+        ids = set.union(*(set(rows) for rows in pool.values()))
+        for model in sorted(
+            pool, key=lambda m: (-values[task][m][next(iter(keys))], m)
         ):
-            n = sum(r["passed"] for r in rows.values())
+            rows = pool[model]
+            scores = " | ".join(number(values[task][model][k]) for k in keys)
             out.append(
-                f"| {name} | {n}/{len(rows)} | {n / len(rows):.1%} | {mean(r['latency_ms'] for r in rows.values()):.0f} |"
+                f"| {model} | {len(rows)}/{len(ids)} | {scores} | {mean(r['latency_ms'] for r in rows.values()):.1f} |"
             )
         out.append("")
-        for name, rows in models.items():
-            metrics = defaultdict(list)
-            for r in rows.values():
-                for k, v in r["metrics"].items():
-                    metrics[k].append(v)
-            if task == "T1":
-                for language in sorted({cases[k].language for k in rows}):
-                    subset = [
-                        r["passed"]
-                        for k, r in rows.items()
-                        if cases[k].language == language
-                    ]
-                    out.extend(
-                        [f"{name} · {language} · {sum(subset)}/{len(subset)}", ""]
-                    )
-            if task == "T3":
-                from src.similarity import similarity
-                from src.tasks.task3_refactor import extract_code
+        if task == "T2":
+            out += [
+                "Precision и Recall усреднены по заданиям. Для классификации сначала считается F1 для каждого класса CWE, затем среднее по классам. Причины дефектов сохранены в ответах для разбора.",
+                "",
+            ]
+        if task == "T3":
+            from src.similarity import similarity
+            from src.tasks.task3_refactor import extract_code
 
-                for key, r in rows.items():
-                    extra = similarity(
-                        cases[key].expected["reference_solution"],
+            out += [
+                "Зачёт требует прохождения тестов и уменьшения числа строк или числа узлов AST. CodeBLEU и расстояние редактирования дерева рассчитаны отдельно по разбираемым решениям.",
+                "",
+                "| Модель | Тесты | Зачёт | CodeBLEU | Tree Edit Distance | Сравнено |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+            for model, rows in sorted(pool.items()):
+                extras = [
+                    similarity(
+                        cases[k].expected["reference_solution"],
                         extract_code(r["raw_output"]),
                     )
-                    for k, v in extra.items():
-                        metrics[k].append(v)
-                out += [
-                    f"CodeBLEU и расстояние между деревьями AST рассчитаны для {len(metrics.get('ast_ted', []))} из {len(rows)} ответов {name}.",
-                    "",
-                ]
-            if task == "T2":
-                from src.evaluator import score_t2
-                from src.schema import Prediction
-
-                labels = [
-                    score_t2(
-                        cases[k],
-                        Prediction(
-                            case_id=k, model_name=name, raw_output=r["raw_output"]
-                        ),
-                    ).labels
                     for k, r in rows.items()
                 ]
-                metrics["cwe_macro_f1"] = [
-                    macro_f1([(p["gold"], p["pred"]) for p in labels if p])
-                ]
-            out += [
-                f"**{name}** · "
-                + ", ".join(f"{k} {mean(v):.3f}" for k, v in sorted(metrics.items())),
-                "",
-            ]
-        for a, b in combinations(sorted(models), 2):
-            info = paired(models[a], models[b])
-            if info:
-                n, d, lo, hi = info
-                verdict = (
-                    "интервал включает ноль"
-                    if lo <= 0 <= hi
-                    else "интервал исключает ноль"
+                extras = [e for e in extras if e]
+
+                def avg(k):
+                    return number(mean(e[k] for e in extras)) if extras else "н/д"
+
+                out.append(
+                    f"| {model} | {sum(int(r['metrics']['tests_pass']) for r in rows.values())} | {sum(r['passed'] for r in rows.values())} | {avg('codebleu')} | {avg('ast_ted')} | {len(extras)}/{len(rows)} |"
                 )
-                out += [
-                    f"{a} минус {b}, n={n} · {d * 100:+.1f} п.п., 95% ДИ [{lo * 100:+.1f}, {hi * 100:+.1f}], {verdict}.",
-                    "",
-                ]
-        if len(models) > 1:
-            common = set.intersection(*(set(rows) for rows in models.values()))
-            failed = sorted(
-                k for k in common if all(not m[k]["passed"] for m in models.values())
-            )
-            cats = Counter(
-                cases[k].metadata.get("pattern")
-                or cases[k].expected.get("error_type")
-                or cases[k].metadata.get("domain", "прочие")
-                for k in failed
-            )
+            out.append("")
+        if task == "T4":
             out += [
-                f"Общие провалы на пересечении выборок · {len(failed)} из {len(common)}.",
-                ", ".join(f"{k} ({v})" for k, v in cats.most_common()),
-                ", ".join(failed),
+                "Для каждого примера делим число найденных затронутых файлов на число затронутых файлов в эталоне. Затем берём среднее по примерам. Граф вызовов доступен в ответе. Лишние названия файлов не уменьшают Recall.",
                 "",
             ]
+        if task == "T5":
+            out += [
+                "ROUGE-L сравнивает текст объяснения с эталоном. Оценки времени и памяти сохранены для сопоставления с эталоном. Бинарный порог отсутствует.",
+                "",
+            ]
+        task_pairs = [p for p in pairs if p["task"] == task]
+        if task_pairs:
+            out += [
+                "### Парный bootstrap",
+                "",
+                "Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.",
+                "",
+                "| Метрика | A | B | Общих заданий | Разность | 95% интервал |",
+                "|---|---|---|---:|---:|---:|",
+            ]
+            for d in task_pairs:
+                out.append(
+                    f"| {keys[d['key']]} | {d['a']} | {d['b']} | {d['n']} | {number(d['delta'])} | [{number(d['low'])}, {number(d['high'])}] |"
+                )
+            out.append("")
+    out += [
+        "## Общие ошибки",
+        "",
+        "Отмечены конкретные расхождения с эталоном у всех сравниваемых моделей модуля. Один пример может входить в несколько категорий. Расхождение в написании ответа также может повлиять на результат.",
+        "",
+    ]
+    issues = list(common_issues(groups, cases))
+    if not issues:
+        out += ["Общих расхождений на доступных записях не найдено.", ""]
+    for task, label, keys, n, categories in issues:
+        out += [
+            f"### {task} · {label} · {len(keys)} из {n}",
+            "",
+            ", ".join(f"{k} ({v})" for k, v in categories.most_common()),
+            "",
+            ", ".join(keys),
+            "",
+        ]
     out += [
         "## Токены и расходы",
         "",
-        "Только фактический объём измеренной выборки. Пропущенные тарифы или токены обозначены как н/д.",
+        "Ставки приведены в USD за 1 млн токенов. У GigaChat показан сценарий бесплатной квоты при её наличии. Фактический тариф аккаунта неизвестен. Для локальных моделей стоимость оборудования не учитывается. Задержка Qwen включает обработку группы заданий и несопоставима с временем одного запроса к API.",
         "",
+        "| Модель | Ответы | Вход | Выход | USD за млн, вход / выход / кеш | USD по токенам |",
+        "|---|---:|---:|---:|---|---:|",
     ]
-    for name, rows in totals.items():
-        usage = [r.get("usage") or {} for r in rows]
-        tokens = "н/д"
-        if all(
-            u.get("prompt_tokens") is not None
-            and u.get("completion_tokens") is not None
-            for u in usage
-        ):
-            tokens = f"{sum(u['prompt_tokens'] for u in usage)} входных и {sum(u['completion_tokens'] for u in usage)} выходных"
-        price = "н/д"
+    for name, rows in sorted(totals.items()):
+
+        def tokens(key):
+            counts = [(r.get("usage") or {}).get(key) for r in rows]
+            return "н/д" if None in counts else sum(counts)
+
+        rate = price = "н/д"
         if all(r.get("billing") for r in rows):
-            rates = sorted({str(r["billing"]["rates"]) for r in rows})
-            price = f"USD {sum(r['billing']['usd'] for r in rows):.6f}, за млн токенов [вход, выход, при наличии кеш] {', '.join(rates)}"
-        out += [f"- {name} · {len(rows)} ответов, токены {tokens}, стоимость {price}."]
+            rate = ", ".join(
+                sorted({" / ".join(map(str, r["billing"]["rates"])) for r in rows})
+            )
+            price = f"{sum(r['billing']['usd'] for r in rows):.7f}"
+        elif name.startswith("gigachat:"):
+            rate = price = "0 в квоте"
+        elif "Qwen" in name:
+            rate = price = "Локально"
+        out.append(
+            f"| {name} | {len(rows)} | {tokens('prompt_tokens')} | {tokens('completion_tokens')} | {rate} | {price} |"
+        )
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("\n".join(out) + "\n", encoding="utf-8")
     from scripts.dashboard import render
 
-    render(groups, dest.with_suffix(".html"), modes == {False}, cases)
+    render(
+        groups, dest.with_suffix(".html"), archived, cases, values=values, pairs=pairs
+    )
     print(dest)
 
 

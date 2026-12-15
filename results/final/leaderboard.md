@@ -1,401 +1,277 @@
-# Сравнение моделей
+# Сравнение моделей по метрикам задания
 
-Сводка по отдельным модулям. Доля успехов учитывает все ответы, включая неверный формат.
-Пары сравниваются только по общим ID. Парный bootstrap, 5 000 выборок, 95% интервал в процентных пунктах. Малые выборки и связанные примеры ограничивают выводы.
+У каждого модуля свои показатели. Одна строка содержит результаты одной модели. Метрики приведены по шкале от 0 до 1. Время указано в миллисекундах.
 
-В T1 заново проверяем сохранённые ответы. Для успеха нужны и верный тип, и точное исправление. Прежняя оценка допускала совпадение структуры или только типа для неоднозначных задач.
+## T1 · Исправление ошибок
 
-## T1
+| Модель | Ответы | Exact Match | Classification Accuracy | Среднее время, мс |
+|---|---:|---:|---:|---:|
+| openai:gpt-6-luna | 341/341 | 0,9677 | 0,9971 | 1059.1 |
+| openai:gpt-5.4-mini | 341/341 | 0,9531 | 0,9853 | 822.0 |
+| openai:gpt-5.4-nano | 341/341 | 0,8798 | 0,9355 | 756.3 |
+| gigachat:GigaChat-2-Pro | 341/341 | 0,8592 | 0,6657 | 897.6 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 341/341 | 0,0587 | 0,4076 | 62697.7 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 341/341 | 0,0235 | 0,3372 | 31970.1 |
 
-| Модель | Пройдено | Доля | Среднее, мс |
+### Парный bootstrap
+
+Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.
+
+| Метрика | A | B | Общих заданий | Разность | 95% интервал |
+|---|---|---|---:|---:|---:|
+| Exact Match | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 341 | -0,0352 | [-0,0616, -0,0117] |
+| Exact Match | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 341 | -0,8358 | [-0,8768, -0,7947] |
+| Exact Match | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 341 | -0,9296 | [-0,9560, -0,9003] |
+| Exact Match | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 341 | -0,8563 | [-0,8915, -0,8182] |
+| Exact Match | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 341 | -0,9443 | [-0,9677, -0,9208] |
+| Exact Match | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 341 | -0,8006 | [-0,8446, -0,7537] |
+| Exact Match | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 341 | -0,8944 | [-0,9267, -0,8622] |
+| Exact Match | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 341 | -0,8211 | [-0,8592, -0,7801] |
+| Exact Match | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 341 | -0,9091 | [-0,9384, -0,8768] |
+| Exact Match | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 341 | -0,0938 | [-0,1290, -0,0587] |
+| Exact Match | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 341 | -0,0205 | [-0,0674, 0,0235] |
+| Exact Match | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 341 | -0,1085 | [-0,1496, -0,0704] |
+| Exact Match | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 341 | 0,0733 | [0,0381, 0,1085] |
+| Exact Match | openai:gpt-5.4-mini | openai:gpt-6-luna | 341 | -0,0147 | [-0,0381, 0,0059] |
+| Exact Match | openai:gpt-5.4-nano | openai:gpt-6-luna | 341 | -0,0880 | [-0,1202, -0,0587] |
+| Classification Accuracy | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 341 | -0,0704 | [-0,1349, -0,0029] |
+| Classification Accuracy | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 341 | -0,3284 | [-0,4194, -0,2287] |
+| Classification Accuracy | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 341 | -0,6481 | [-0,7009, -0,5953] |
+| Classification Accuracy | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 341 | -0,5982 | [-0,6510, -0,5425] |
+| Classification Accuracy | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 341 | -0,6598 | [-0,7097, -0,6070] |
+| Classification Accuracy | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 341 | -0,2581 | [-0,3343, -0,1818] |
+| Classification Accuracy | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 341 | -0,5777 | [-0,6305, -0,5279] |
+| Classification Accuracy | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 341 | -0,5279 | [-0,5836, -0,4751] |
+| Classification Accuracy | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 341 | -0,5894 | [-0,6422, -0,5396] |
+| Classification Accuracy | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 341 | -0,3196 | [-0,3724, -0,2698] |
+| Classification Accuracy | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 341 | -0,2698 | [-0,3284, -0,2141] |
+| Classification Accuracy | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 341 | -0,3314 | [-0,3812, -0,2815] |
+| Classification Accuracy | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 341 | 0,0499 | [0,0235, 0,0762] |
+| Classification Accuracy | openai:gpt-5.4-mini | openai:gpt-6-luna | 341 | -0,0117 | [-0,0235, -0,0029] |
+| Classification Accuracy | openai:gpt-5.4-nano | openai:gpt-6-luna | 341 | -0,0616 | [-0,0880, -0,0381] |
+
+## T2 · Поиск дефектов
+
+| Модель | Ответы | Precision строк | Recall строк | Macro-F1 по CWE | Среднее время, мс |
+|---|---:|---:|---:|---:|---:|
+| gigachat:GigaChat-2-Pro | 23/23 | 0,9130 | 0,9348 | 0,5611 | 1145.9 |
+| openai:gpt-6-luna | 23/23 | 0,9130 | 1,0000 | 1,0000 | 913.0 |
+| openai:gpt-5.4-mini | 23/23 | 0,7428 | 1,0000 | 1,0000 | 965.5 |
+| openai:gpt-5.4-nano | 23/23 | 0,7246 | 0,9130 | 0,8733 | 808.2 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 23/23 | 0,2971 | 0,6522 | 0,0084 | 28403.0 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 23/23 | 0,1411 | 0,6739 | 0,0091 | 24842.4 |
+
+Precision и Recall усреднены по заданиям. Для классификации сначала считается F1 для каждого класса CWE, затем среднее по классам. Причины дефектов сохранены в ответах для разбора.
+
+### Парный bootstrap
+
+Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.
+
+| Метрика | A | B | Общих заданий | Разность | 95% интервал |
+|---|---|---|---:|---:|---:|
+| Precision строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 23 | -0,1560 | [-0,2636, -0,0535] |
+| Precision строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,7719 | [-0,8731, -0,6484] |
+| Precision строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,6016 | [-0,7339, -0,4758] |
+| Precision строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,5835 | [-0,7321, -0,4264] |
+| Precision строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,7719 | [-0,8596, -0,6703] |
+| Precision строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,6159 | [-0,7536, -0,4710] |
+| Precision строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,4457 | [-0,5797, -0,3116] |
+| Precision строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,4275 | [-0,5797, -0,2826] |
+| Precision строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,6159 | [-0,7319, -0,5000] |
+| Precision строк | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 23 | 0,1703 | [0,0471, 0,3007] |
+| Precision строк | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 23 | 0,1884 | [0,0507, 0,3406] |
+| Precision строк | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 23 | 0,0000 | [-0,1304, 0,1087] |
+| Precision строк | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 23 | 0,0181 | [-0,0616, 0,1014] |
+| Precision строк | openai:gpt-5.4-mini | openai:gpt-6-luna | 23 | -0,1703 | [-0,3080, -0,0399] |
+| Precision строк | openai:gpt-5.4-nano | openai:gpt-6-luna | 23 | -0,1884 | [-0,3116, -0,0652] |
+| Recall строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 23 | 0,0217 | [-0,2391, 0,2826] |
+| Recall строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,2609 | [-0,4783, -0,0435] |
+| Recall строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,3261 | [-0,5217, -0,1522] |
+| Recall строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,2391 | [-0,4783, 0,0000] |
+| Recall строк | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,3261 | [-0,5217, -0,1522] |
+| Recall строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,2826 | [-0,5217, -0,0435] |
+| Recall строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,3478 | [-0,5652, -0,1739] |
+| Recall строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,2609 | [-0,4783, -0,0435] |
+| Recall строк | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,3478 | [-0,5652, -0,1739] |
+| Recall строк | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 23 | -0,0652 | [-0,1739, 0,0000] |
+| Recall строк | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 23 | 0,0217 | [-0,1304, 0,1739] |
+| Recall строк | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 23 | -0,0652 | [-0,1739, 0,0000] |
+| Recall строк | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 23 | 0,0870 | [0,0000, 0,2174] |
+| Recall строк | openai:gpt-5.4-mini | openai:gpt-6-luna | 23 | 0,0000 | [0,0000, 0,0000] |
+| Recall строк | openai:gpt-5.4-nano | openai:gpt-6-luna | 23 | -0,0870 | [-0,2174, 0,0000] |
+| Macro-F1 по CWE | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 23 | 0,0007 | [-0,0008, 0,0034] |
+| Macro-F1 по CWE | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,5520 | [-0,7714, -0,3979] |
+| Macro-F1 по CWE | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,9909 | [-1,0000, -0,9684] |
+| Macro-F1 по CWE | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,8642 | [-0,9933, -0,7220] |
+| Macro-F1 по CWE | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,9909 | [-1,0000, -0,9684] |
+| Macro-F1 по CWE | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 23 | -0,5527 | [-0,7718, -0,3984] |
+| Macro-F1 по CWE | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 23 | -0,9916 | [-1,0000, -0,9702] |
+| Macro-F1 по CWE | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 23 | -0,8649 | [-0,9936, -0,7222] |
+| Macro-F1 по CWE | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 23 | -0,9916 | [-1,0000, -0,9702] |
+| Macro-F1 по CWE | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 23 | -0,4389 | [-0,5882, -0,2188] |
+| Macro-F1 по CWE | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 23 | -0,3122 | [-0,4912, -0,0505] |
+| Macro-F1 по CWE | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 23 | -0,4389 | [-0,5882, -0,2188] |
+| Macro-F1 по CWE | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 23 | 0,1267 | [0,0000, 0,2619] |
+| Macro-F1 по CWE | openai:gpt-5.4-mini | openai:gpt-6-luna | 23 | 0,0000 | [0,0000, 0,0000] |
+| Macro-F1 по CWE | openai:gpt-5.4-nano | openai:gpt-6-luna | 23 | -0,1267 | [-0,2619, 0,0000] |
+
+## T3 · Рефакторинг
+
+| Модель | Ответы | Тесты и упрощение | Среднее время, мс |
 |---|---:|---:|---:|
-| openai:gpt-6-luna | 329/341 | 96.5% | 1059 |
-| openai:gpt-5.4-mini | 321/341 | 94.1% | 822 |
-| openai:gpt-5.4-nano | 289/341 | 84.8% | 756 |
-| gigachat:GigaChat-2-Pro | 195/341 | 57.2% | 898 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 11/341 | 3.2% | 62698 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 2/341 | 0.6% | 31970 |
+| gigachat:GigaChat-2-Pro | 31/31 | 0,9355 | 1228.6 |
+| openai:gpt-5.4-mini | 31/31 | 0,9032 | 856.2 |
+| openai:gpt-6-luna | 31/31 | 0,9032 | 916.8 |
+| openai:gpt-5.4-nano | 31/31 | 0,8710 | 747.5 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 31/31 | 0,7419 | 24514.4 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 31/31 | 0,6452 | 18482.2 |
 
-openai:gpt-5.4-mini · cpp · 58/60
+Зачёт требует прохождения тестов и уменьшения числа строк или числа узлов AST. CodeBLEU и расстояние редактирования дерева рассчитаны отдельно по разбираемым решениям.
 
-openai:gpt-5.4-mini · java · 57/60
+| Модель | Тесты | Зачёт | CodeBLEU | Tree Edit Distance | Сравнено |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 27 | 20 | 0,5797 | 14,4839 | 31/31 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 27 | 23 | 0,6391 | 14,7742 | 31/31 |
+| gigachat:GigaChat-2-Pro | 29 | 29 | 0,6419 | 12,2581 | 31/31 |
+| openai:gpt-5.4-mini | 29 | 28 | 0,7585 | 7,0968 | 31/31 |
+| openai:gpt-5.4-nano | 30 | 27 | 0,7028 | 13,0645 | 31/31 |
+| openai:gpt-6-luna | 31 | 28 | 0,7157 | 10,1935 | 31/31 |
 
-openai:gpt-5.4-mini · python · 206/221
+### Парный bootstrap
 
-**openai:gpt-5.4-mini** · ast_match 0.967, exact_match 0.953, fix_similarity 0.971, pass_hard 0.750, type_accuracy 0.985
+Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.
 
-gigachat:GigaChat-2-Pro · cpp · 49/60
+| Метрика | A | B | Общих заданий | Разность | 95% интервал |
+|---|---|---|---:|---:|---:|
+| Тесты и упрощение | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 31 | -0,0968 | [-0,2581, 0,0645] |
+| Тесты и упрощение | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 31 | -0,2903 | [-0,4516, -0,1290] |
+| Тесты и упрощение | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 31 | -0,2581 | [-0,4194, -0,1290] |
+| Тесты и упрощение | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 31 | -0,2258 | [-0,3871, -0,0968] |
+| Тесты и упрощение | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 31 | -0,2581 | [-0,4194, -0,1290] |
+| Тесты и упрощение | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 31 | -0,1935 | [-0,3548, -0,0645] |
+| Тесты и упрощение | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 31 | -0,1613 | [-0,2903, -0,0323] |
+| Тесты и упрощение | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 31 | -0,1290 | [-0,2581, -0,0323] |
+| Тесты и упрощение | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 31 | -0,1613 | [-0,2903, -0,0323] |
+| Тесты и упрощение | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 31 | 0,0323 | [0,0000, 0,0968] |
+| Тесты и упрощение | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 31 | 0,0645 | [0,0000, 0,1613] |
+| Тесты и упрощение | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 31 | 0,0323 | [-0,0645, 0,1290] |
+| Тесты и упрощение | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 31 | 0,0323 | [0,0000, 0,0968] |
+| Тесты и упрощение | openai:gpt-5.4-mini | openai:gpt-6-luna | 31 | 0,0000 | [-0,0968, 0,0968] |
+| Тесты и упрощение | openai:gpt-5.4-nano | openai:gpt-6-luna | 31 | -0,0323 | [-0,1290, 0,0645] |
 
-gigachat:GigaChat-2-Pro · java · 50/60
+## T4 · Зависимости
 
-gigachat:GigaChat-2-Pro · python · 96/221
-
-**gigachat:GigaChat-2-Pro** · ast_match 0.907, exact_match 0.859, fix_similarity 0.931, pass_hard 0.625, type_accuracy 0.666
-
-openai:gpt-5.4-nano · cpp · 52/60
-
-openai:gpt-5.4-nano · java · 53/60
-
-openai:gpt-5.4-nano · python · 184/221
-
-**openai:gpt-5.4-nano** · ast_match 0.898, exact_match 0.880, fix_similarity 0.933, pass_hard 0.750, type_accuracy 0.935
-
-openai:gpt-6-luna · cpp · 60/60
-
-openai:gpt-6-luna · java · 60/60
-
-openai:gpt-6-luna · python · 209/221
-
-**openai:gpt-6-luna** · ast_match 0.971, exact_match 0.968, fix_similarity 0.980, pass_hard 0.875, type_accuracy 0.997
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M · cpp · 0/60
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M · java · 0/60
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M · python · 2/221
-
-**Qwen2.5-Coder-0.5B-Instruct-Q4_K_M** · ast_match 0.053, exact_match 0.023, fix_similarity 0.285, pass_hard 0.000, type_accuracy 0.337
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M · cpp · 0/60
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M · java · 0/60
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M · python · 11/221
-
-**Qwen2.5-Coder-1.5B-Instruct-Q4_K_M** · ast_match 0.082, exact_match 0.059, fix_similarity 0.231, pass_hard 0.000, type_accuracy 0.408
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус Qwen2.5-Coder-1.5B-Instruct-Q4_K_M, n=341 · -2.6 п.п., 95% ДИ [-5.0, -0.6], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=341 · -56.6 п.п., 95% ДИ [-62.2, -51.0], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=341 · -93.5 п.п., 95% ДИ [-96.2, -90.6], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=341 · -84.2 п.п., 95% ДИ [-88.0, -80.4], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=341 · -95.9 п.п., 95% ДИ [-97.9, -93.5], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=341 · -54.0 п.п., 95% ДИ [-59.8, -47.8], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=341 · -90.9 п.п., 95% ДИ [-93.8, -87.7], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=341 · -81.5 п.п., 95% ДИ [-85.6, -77.4], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=341 · -93.3 п.п., 95% ДИ [-95.9, -90.6], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-mini, n=341 · -37.0 п.п., 95% ДИ [-42.5, -31.7], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-nano, n=341 · -27.6 п.п., 95% ДИ [-34.0, -21.1], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-6-luna, n=341 · -39.3 п.п., 95% ДИ [-44.9, -34.0], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-5.4-nano, n=341 · +9.4 п.п., 95% ДИ [+5.6, +13.2], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-6-luna, n=341 · -2.3 п.п., 95% ДИ [-5.0, +0.0], интервал включает ноль.
-
-openai:gpt-5.4-nano минус openai:gpt-6-luna, n=341 · -11.7 п.п., 95% ДИ [-15.5, -8.2], интервал исключает ноль.
-
-Общие провалы на пересечении выборок · 7 из 341.
-E501 (2), ZeroDivisionError (2), TypeError (1), bare-except (1), TabError (1)
-T1-py-0005, T1-py-0009, T1-py-0022, T1-py-0025, T1-py-0031, T1-py-0032, T1-py-0035
-
-## T2
-
-| Модель | Пройдено | Доля | Среднее, мс |
+| Модель | Ответы | Recall файлов | Среднее время, мс |
 |---|---:|---:|---:|
-| openai:gpt-6-luna | 23/23 | 100.0% | 913 |
-| openai:gpt-5.4-mini | 19/23 | 82.6% | 965 |
-| gigachat:GigaChat-2-Pro | 16/23 | 69.6% | 1146 |
-| openai:gpt-5.4-nano | 16/23 | 69.6% | 808 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 2/23 | 8.7% | 28403 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 0/23 | 0.0% | 24842 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80/80 | 0,8500 | 79385.0 |
+| openai:gpt-6-luna | 80/80 | 0,7817 | 936.8 |
+| openai:gpt-5.4-mini | 80/80 | 0,6417 | 943.0 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 80/80 | 0,6079 | 60502.3 |
+| openai:gpt-5.4-nano | 80/80 | 0,5883 | 957.4 |
+| gigachat:GigaChat-2-Pro | 80/80 | 0,4519 | 1900.2 |
 
-**openai:gpt-5.4-mini** · cwe_accuracy 1.000, cwe_macro_f1 1.000, line_f1 0.812, line_precision 0.743, line_recall 1.000
+Для каждого примера делим число найденных затронутых файлов на число затронутых файлов в эталоне. Затем берём среднее по примерам. Граф вызовов доступен в ответе. Лишние названия файлов не уменьшают Recall.
 
-**gigachat:GigaChat-2-Pro** · cwe_accuracy 0.739, cwe_macro_f1 0.561, line_f1 0.913, line_precision 0.913, line_recall 0.935
+### Парный bootstrap
 
-**openai:gpt-5.4-nano** · cwe_accuracy 0.913, cwe_macro_f1 0.873, line_f1 0.781, line_precision 0.725, line_recall 0.913
+Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.
 
-**openai:gpt-6-luna** · cwe_accuracy 1.000, cwe_macro_f1 1.000, line_f1 0.942, line_precision 0.913, line_recall 1.000
+| Метрика | A | B | Общих заданий | Разность | 95% интервал |
+|---|---|---|---:|---:|---:|
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 80 | -0,2421 | [-0,3729, -0,1119] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,1560 | [0,0487, 0,2610] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | -0,0337 | [-0,1573, 0,0833] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,0196 | [-0,0940, 0,1271] |
+| Recall файлов | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | -0,1737 | [-0,3008, -0,0515] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 80 | 0,3981 | [0,3058, 0,4837] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 80 | 0,2083 | [0,0979, 0,3125] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 80 | 0,2617 | [0,1658, 0,3571] |
+| Recall файлов | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 80 | 0,0683 | [-0,0244, 0,1608] |
+| Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 80 | -0,1898 | [-0,2642, -0,1169] |
+| Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 80 | -0,1365 | [-0,2188, -0,0521] |
+| Recall файлов | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 80 | -0,3298 | [-0,4121, -0,2433] |
+| Recall файлов | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 80 | 0,0533 | [-0,0473, 0,1540] |
+| Recall файлов | openai:gpt-5.4-mini | openai:gpt-6-luna | 80 | -0,1400 | [-0,2313, -0,0404] |
+| Recall файлов | openai:gpt-5.4-nano | openai:gpt-6-luna | 80 | -0,1933 | [-0,2802, -0,1042] |
 
-**Qwen2.5-Coder-0.5B-Instruct-Q4_K_M** · cwe_accuracy 0.087, cwe_macro_f1 0.009, line_f1 0.224, line_precision 0.141, line_recall 0.674
+## T5 · Объяснение алгоритмов
 
-**Qwen2.5-Coder-1.5B-Instruct-Q4_K_M** · cwe_accuracy 0.087, cwe_macro_f1 0.008, line_f1 0.395, line_precision 0.297, line_recall 0.652
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус Qwen2.5-Coder-1.5B-Instruct-Q4_K_M, n=23 · -8.7 п.п., 95% ДИ [-21.7, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=23 · -69.6 п.п., 95% ДИ [-87.0, -47.8], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=23 · -82.6 п.п., 95% ДИ [-95.7, -65.2], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=23 · -69.6 п.п., 95% ДИ [-87.0, -52.2], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=23 · -100.0 п.п., 95% ДИ [-100.0, -100.0], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=23 · -60.9 п.п., 95% ДИ [-82.6, -39.1], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=23 · -73.9 п.п., 95% ДИ [-91.3, -56.5], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=23 · -60.9 п.п., 95% ДИ [-78.3, -39.1], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=23 · -91.3 п.п., 95% ДИ [-100.0, -78.3], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-mini, n=23 · -13.0 п.п., 95% ДИ [-39.1, +13.0], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-nano, n=23 · +0.0 п.п., 95% ДИ [-26.1, +26.1], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-6-luna, n=23 · -30.4 п.п., 95% ДИ [-52.2, -13.0], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-5.4-nano, n=23 · +13.0 п.п., 95% ДИ [-4.3, +30.4], интервал включает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-6-luna, n=23 · -17.4 п.п., 95% ДИ [-34.8, -4.3], интервал исключает ноль.
-
-openai:gpt-5.4-nano минус openai:gpt-6-luna, n=23 · -30.4 п.п., 95% ДИ [-47.8, -13.0], интервал исключает ноль.
-
-Общие провалы на пересечении выборок · 0 из 23.
-
-
-
-## T3
-
-| Модель | Пройдено | Доля | Среднее, мс |
+| Модель | Ответы | ROUGE-L | Среднее время, мс |
 |---|---:|---:|---:|
-| openai:gpt-5.4-mini | 28/31 | 90.3% | 856 |
-| openai:gpt-6-luna | 28/31 | 90.3% | 917 |
-| gigachat:GigaChat-2-Pro | 27/31 | 87.1% | 1229 |
-| openai:gpt-5.4-nano | 24/31 | 77.4% | 748 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 23/31 | 74.2% | 24514 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 20/31 | 64.5% | 18482 |
+| openai:gpt-6-luna | 25/25 | 0,3604 | 1201.3 |
+| gigachat:GigaChat-2-Pro | 25/25 | 0,2881 | 1547.1 |
+| openai:gpt-5.4-mini | 25/25 | 0,2789 | 1123.4 |
+| openai:gpt-5.4-nano | 25/25 | 0,2351 | 1034.9 |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25/25 | 0,1154 | 20786.0 |
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 25/25 | 0,0000 | 379264.8 |
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов openai:gpt-5.4-mini.
+ROUGE-L сравнивает текст объяснения с эталоном. Оценки времени и памяти сохранены для сопоставления с эталоном. Бинарный порог отсутствует.
 
-**openai:gpt-5.4-mini** · ast_reduction 0.386, ast_ted 7.097, codebleu 0.758, loc_reduction 0.528, pass_hard 0.889, tests_pass 0.935
+### Парный bootstrap
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов gigachat:GigaChat-2-Pro.
+Сравниваем A − B на одних и тех же заданиях. Для каждого показателя выполнено 5 000 повторов с возвращением. Интервал от 2,5-го до 97,5-го процентиля приведён без поправки за множественные сравнения. Если он содержит ноль, различие не подтверждено. Повторяющиеся шаблоны могут сужать интервал.
 
-**gigachat:GigaChat-2-Pro** · ast_reduction 0.345, ast_ted 12.258, codebleu 0.642, loc_reduction 0.480, pass_hard 0.778, tests_pass 0.935
+| Метрика | A | B | Общих заданий | Разность | 95% интервал |
+|---|---|---|---:|---:|---:|
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 25 | -0,1154 | [-0,1357, -0,0970] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,2881 | [-0,3188, -0,2557] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,2789 | [-0,3198, -0,2383] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,2351 | [-0,2800, -0,1929] |
+| ROUGE-L | Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,3604 | [-0,4188, -0,2992] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | gigachat:GigaChat-2-Pro | 25 | -0,1727 | [-0,2022, -0,1437] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-mini | 25 | -0,1635 | [-0,1989, -0,1275] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-5.4-nano | 25 | -0,1196 | [-0,1601, -0,0783] |
+| ROUGE-L | Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | openai:gpt-6-luna | 25 | -0,2450 | [-0,2955, -0,1921] |
+| ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-5.4-mini | 25 | 0,0092 | [-0,0256, 0,0488] |
+| ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-5.4-nano | 25 | 0,0530 | [0,0124, 0,0942] |
+| ROUGE-L | gigachat:GigaChat-2-Pro | openai:gpt-6-luna | 25 | -0,0723 | [-0,1206, -0,0185] |
+| ROUGE-L | openai:gpt-5.4-mini | openai:gpt-5.4-nano | 25 | 0,0438 | [0,0088, 0,0786] |
+| ROUGE-L | openai:gpt-5.4-mini | openai:gpt-6-luna | 25 | -0,0815 | [-0,1260, -0,0341] |
+| ROUGE-L | openai:gpt-5.4-nano | openai:gpt-6-luna | 25 | -0,1253 | [-0,1833, -0,0706] |
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов openai:gpt-5.4-nano.
+## Общие ошибки
 
-**openai:gpt-5.4-nano** · ast_reduction 0.265, ast_ted 13.065, codebleu 0.703, loc_reduction 0.459, pass_hard 0.667, tests_pass 0.968
+Отмечены конкретные расхождения с эталоном у всех сравниваемых моделей модуля. Один пример может входить в несколько категорий. Расхождение в написании ответа также может повлиять на результат.
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов openai:gpt-6-luna.
+### T1 · Правка отличается от эталона · 6 из 341
 
-**openai:gpt-6-luna** · ast_reduction 0.346, ast_ted 10.194, codebleu 0.716, loc_reduction 0.493, pass_hard 0.889, tests_pass 1.000
+E501 (2), ZeroDivisionError (2), TypeError (1), bare-except (1)
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.
+T1-py-0005, T1-py-0009, T1-py-0022, T1-py-0025, T1-py-0031, T1-py-0032
 
-**Qwen2.5-Coder-0.5B-Instruct-Q4_K_M** · ast_reduction 0.326, ast_ted 14.484, codebleu 0.580, loc_reduction 0.444, pass_hard 0.556, tests_pass 0.871
+### T1 · Неверный тип ошибки · 1 из 341
 
-CodeBLEU и расстояние между деревьями AST рассчитаны для 31 из 31 ответов Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.
+TabError (1)
 
-**Qwen2.5-Coder-1.5B-Instruct-Q4_K_M** · ast_reduction 0.285, ast_ted 14.774, codebleu 0.639, loc_reduction 0.458, pass_hard 0.556, tests_pass 0.871
+T1-py-0035
 
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус Qwen2.5-Coder-1.5B-Instruct-Q4_K_M, n=31 · -9.7 п.п., 95% ДИ [-25.8, +6.5], интервал включает ноль.
+### T3 · Не выполнено условие рефакторинга · 1 из 31
 
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=31 · -22.6 п.п., 95% ДИ [-38.7, -6.5], интервал исключает ноль.
+loop with >= -> max over reversed (ties) (1)
 
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=31 · -25.8 п.п., 95% ДИ [-41.9, -12.9], интервал исключает ноль.
+T3-py-0023
 
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=31 · -12.9 п.п., 95% ДИ [-29.0, +0.0], интервал включает ноль.
+### T4 · Пропущен хотя бы один нужный файл · 1 из 80
 
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=31 · -25.8 п.п., 95% ДИ [-41.9, -12.9], интервал исключает ноль.
+aliases (1)
 
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=31 · -12.9 п.п., 95% ДИ [-25.8, -3.2], интервал исключает ноль.
+T4-035
 
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=31 · -16.1 п.п., 95% ДИ [-29.0, -3.2], интервал исключает ноль.
+### T5 · Оценка памяти отличается от эталона · 2 из 25
 
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=31 · -3.2 п.п., 95% ДИ [-16.1, +9.7], интервал включает ноль.
+algorithms (2)
 
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=31 · -16.1 п.п., 95% ДИ [-29.0, -3.2], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-mini, n=31 · -3.2 п.п., 95% ДИ [-9.7, +0.0], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-nano, n=31 · +9.7 п.п., 95% ДИ [-3.2, +22.6], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-6-luna, n=31 · -3.2 п.п., 95% ДИ [-16.1, +6.5], интервал включает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-5.4-nano, n=31 · +12.9 п.п., 95% ДИ [+3.2, +25.8], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-6-luna, n=31 · +0.0 п.п., 95% ДИ [-9.7, +9.7], интервал включает ноль.
-
-openai:gpt-5.4-nano минус openai:gpt-6-luna, n=31 · -12.9 п.п., 95% ДИ [-25.8, -3.2], интервал исключает ноль.
-
-Общие провалы на пересечении выборок · 2 из 31.
-boilerplate class -> dataclass (1), loop with >= -> max over reversed (ties) (1)
-T3-py-0018, T3-py-0023
-
-## T4
-
-| Модель | Пройдено | Доля | Среднее, мс |
-|---|---:|---:|---:|
-| openai:gpt-5.4-mini | 10/80 | 12.5% | 943 |
-| openai:gpt-5.4-nano | 5/80 | 6.2% | 957 |
-| gigachat:GigaChat-2-Pro | 0/80 | 0.0% | 1900 |
-| openai:gpt-6-luna | 0/80 | 0.0% | 937 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 0/80 | 0.0% | 60502 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 0/80 | 0.0% | 79385 |
-
-**openai:gpt-5.4-mini** · edge_precision 0.996, edge_recall 0.766, file_precision 0.953, file_recall 0.642
-
-**gigachat:GigaChat-2-Pro** · edge_precision 0.986, edge_recall 0.762, file_precision 0.967, file_recall 0.452
-
-**openai:gpt-5.4-nano** · edge_precision 1.000, edge_recall 0.953, file_precision 0.882, file_recall 0.588
-
-**openai:gpt-6-luna** · edge_precision 0.925, edge_recall 0.305, file_precision 0.954, file_recall 0.782
-
-**Qwen2.5-Coder-0.5B-Instruct-Q4_K_M** · edge_precision 0.113, edge_recall 0.123, file_precision 0.250, file_recall 0.608
-
-**Qwen2.5-Coder-1.5B-Instruct-Q4_K_M** · edge_precision 0.341, edge_recall 0.502, file_precision 0.351, file_recall 0.850
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус Qwen2.5-Coder-1.5B-Instruct-Q4_K_M, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=80 · -12.5 п.п., 95% ДИ [-20.0, -6.2], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=80 · -6.2 п.п., 95% ДИ [-12.5, -1.2], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=80 · -12.5 п.п., 95% ДИ [-20.0, -6.2], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=80 · -6.2 п.п., 95% ДИ [-12.5, -1.2], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-mini, n=80 · -12.5 п.п., 95% ДИ [-20.0, -6.2], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-nano, n=80 · -6.2 п.п., 95% ДИ [-12.5, -1.2], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-6-luna, n=80 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-5.4-nano, n=80 · +6.2 п.п., 95% ДИ [-2.5, +15.0], интервал включает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-6-luna, n=80 · +12.5 п.п., 95% ДИ [+6.2, +20.0], интервал исключает ноль.
-
-openai:gpt-5.4-nano минус openai:gpt-6-luna, n=80 · +6.2 п.п., 95% ДИ [+1.2, +12.5], интервал исключает ноль.
-
-Общие провалы на пересечении выборок · 65 из 80.
-aliases (65)
-T4-002, T4-003, T4-004, T4-005, T4-006, T4-008, T4-009, T4-010, T4-011, T4-012, T4-013, T4-014, T4-015, T4-016, T4-017, T4-018, T4-019, T4-020, T4-021, T4-023, T4-025, T4-027, T4-028, T4-029, T4-031, T4-032, T4-033, T4-035, T4-036, T4-037, T4-038, T4-039, T4-040, T4-041, T4-046, T4-047, T4-048, T4-049, T4-051, T4-052, T4-053, T4-054, T4-055, T4-057, T4-058, T4-059, T4-060, T4-061, T4-062, T4-063, T4-064, T4-065, T4-066, T4-067, T4-068, T4-069, T4-070, T4-071, T4-072, T4-073, T4-074, T4-075, T4-077, T4-078, T4-080
-
-## T5
-
-| Модель | Пройдено | Доля | Среднее, мс |
-|---|---:|---:|---:|
-| openai:gpt-5.4-mini | 14/25 | 56.0% | 1123 |
-| gigachat:GigaChat-2-Pro | 14/25 | 56.0% | 1547 |
-| openai:gpt-6-luna | 6/25 | 24.0% | 1201 |
-| openai:gpt-5.4-nano | 0/25 | 0.0% | 1035 |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 0/25 | 0.0% | 379265 |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 0/25 | 0.0% | 20786 |
-
-**openai:gpt-5.4-mini** · rouge_l 0.279, space_accuracy 0.920, time_accuracy 1.000
-
-**gigachat:GigaChat-2-Pro** · rouge_l 0.288, space_accuracy 0.800, time_accuracy 0.920
-
-**openai:gpt-5.4-nano** · rouge_l 0.235, space_accuracy 0.040, time_accuracy 0.120
-
-**openai:gpt-6-luna** · rouge_l 0.360, space_accuracy 0.320, time_accuracy 0.920
-
-**Qwen2.5-Coder-0.5B-Instruct-Q4_K_M** · rouge_l 0.000, space_accuracy 0.000, time_accuracy 0.000
-
-**Qwen2.5-Coder-1.5B-Instruct-Q4_K_M** · rouge_l 0.115, space_accuracy 0.080, time_accuracy 0.040
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус Qwen2.5-Coder-1.5B-Instruct-Q4_K_M, n=25 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=25 · -56.0 п.п., 95% ДИ [-76.0, -36.0], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=25 · -56.0 п.п., 95% ДИ [-76.0, -36.0], интервал исключает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=25 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-0.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=25 · -24.0 п.п., 95% ДИ [-40.0, -8.0], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус gigachat:GigaChat-2-Pro, n=25 · -56.0 п.п., 95% ДИ [-76.0, -36.0], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-mini, n=25 · -56.0 п.п., 95% ДИ [-76.0, -36.0], интервал исключает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-5.4-nano, n=25 · +0.0 п.п., 95% ДИ [+0.0, +0.0], интервал включает ноль.
-
-Qwen2.5-Coder-1.5B-Instruct-Q4_K_M минус openai:gpt-6-luna, n=25 · -24.0 п.п., 95% ДИ [-40.0, -8.0], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-mini, n=25 · +0.0 п.п., 95% ДИ [-24.0, +28.0], интервал включает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-5.4-nano, n=25 · +56.0 п.п., 95% ДИ [+36.0, +76.0], интервал исключает ноль.
-
-gigachat:GigaChat-2-Pro минус openai:gpt-6-luna, n=25 · +32.0 п.п., 95% ДИ [+8.0, +56.0], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-5.4-nano, n=25 · +56.0 п.п., 95% ДИ [+36.0, +76.0], интервал исключает ноль.
-
-openai:gpt-5.4-mini минус openai:gpt-6-luna, n=25 · +32.0 п.п., 95% ДИ [+4.0, +60.0], интервал исключает ноль.
-
-openai:gpt-5.4-nano минус openai:gpt-6-luna, n=25 · -24.0 п.п., 95% ДИ [-40.0, -8.0], интервал исключает ноль.
-
-Общие провалы на пересечении выборок · 5 из 25.
-algorithms (5)
-T5-005, T5-006, T5-008, T5-012, T5-013
+T5-012, T5-013
 
 ## Токены и расходы
 
-Только фактический объём измеренной выборки. Пропущенные тарифы или токены обозначены как н/д.
+Ставки приведены в USD за 1 млн токенов. У GigaChat показан сценарий бесплатной квоты при её наличии. Фактический тариф аккаунта неизвестен. Для локальных моделей стоимость оборудования не учитывается. Задержка Qwen включает обработку группы заданий и несопоставима с временем одного запроса к API.
 
-- openai:gpt-5.4-mini · 500 ответов, токены 100740 входных и 16494 выходных, стоимость USD 0.149778, за млн токенов [вход, выход, при наличии кеш] [0.75, 4.5, 0.075].
-- gigachat:GigaChat-2-Pro · 500 ответов, токены 104484 входных и 18902 выходных, стоимость н/д.
-- openai:gpt-5.4-nano · 500 ответов, токены 100740 входных и 17546 выходных, стоимость USD 0.042080, за млн токенов [вход, выход, при наличии кеш] [0.2, 1.25, 0.02].
-- openai:gpt-6-luna · 500 ответов, токены 100740 входных и 13177 выходных, стоимость USD 0.016663, за млн токенов [вход, выход, при наличии кеш] [0.1, 0.5, 0.01].
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M · 500 ответов, токены 102878 входных и 51881 выходных, стоимость н/д.
-- Qwen2.5-Coder-1.5B-Instruct-Q4_K_M · 500 ответов, токены 102878 входных и 65859 выходных, стоимость н/д.
-
-## Итог на полном наборе
-
-Зачёт считается отдельно для каждого задания. Среднее по пяти модулям даёт им одинаковый вес. В общей доле каждое задание имеет один голос.
-
-| Модель | Пройдено | Доля | Среднее по модулям |
-|---|---:|---:|---:|
-| openai:gpt-5.4-mini | 392/500 | 78.40% | 67.11% |
-| openai:gpt-6-luna | 386/500 | 77.20% | 62.16% |
-| openai:gpt-5.4-nano | 334/500 | 66.80% | 47.60% |
-| gigachat:GigaChat-2-Pro | 252/500 | 50.40% | 53.97% |
-| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 36/500 | 7.20% | 17.22% |
-| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 22/500 | 4.40% | 13.02% |
-
-### Парные различия
-
-Интервалы относятся к отдельным парам. Поправка за множественные сравнения не применялась. Повторяющиеся шаблоны могут занижать разброс.
-
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M − Qwen2.5-Coder-1.5B-Instruct-Q4_K_M · -2.80 п.п. · 95% ДИ [-4.80, -1.00] · интервал не содержит ноль
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M − gigachat:GigaChat-2-Pro · -46.00 п.п. · 95% ДИ [-50.60, -41.60] · интервал не содержит ноль
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M − openai:gpt-5.4-mini · -74.00 п.п. · 95% ДИ [-77.80, -70.20] · интервал не содержит ноль
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M − openai:gpt-5.4-nano · -62.40 п.п. · 95% ДИ [-66.60, -58.00] · интервал не содержит ноль
-- Qwen2.5-Coder-0.5B-Instruct-Q4_K_M − openai:gpt-6-luna · -72.80 п.п. · 95% ДИ [-76.80, -69.00] · интервал не содержит ноль
-- Qwen2.5-Coder-1.5B-Instruct-Q4_K_M − gigachat:GigaChat-2-Pro · -43.20 п.п. · 95% ДИ [-48.00, -38.40] · интервал не содержит ноль
-- Qwen2.5-Coder-1.5B-Instruct-Q4_K_M − openai:gpt-5.4-mini · -71.20 п.п. · 95% ДИ [-75.00, -67.20] · интервал не содержит ноль
-- Qwen2.5-Coder-1.5B-Instruct-Q4_K_M − openai:gpt-5.4-nano · -59.60 п.п. · 95% ДИ [-64.00, -55.20] · интервал не содержит ноль
-- Qwen2.5-Coder-1.5B-Instruct-Q4_K_M − openai:gpt-6-luna · -70.00 п.п. · 95% ДИ [-74.00, -66.00] · интервал не содержит ноль
-- gigachat:GigaChat-2-Pro − openai:gpt-5.4-mini · -28.00 п.п. · 95% ДИ [-32.20, -23.60] · интервал не содержит ноль
-- gigachat:GigaChat-2-Pro − openai:gpt-5.4-nano · -16.40 п.п. · 95% ДИ [-21.60, -11.20] · интервал не содержит ноль
-- gigachat:GigaChat-2-Pro − openai:gpt-6-luna · -26.80 п.п. · 95% ДИ [-31.20, -22.40] · интервал не содержит ноль
-- openai:gpt-5.4-mini − openai:gpt-5.4-nano · +11.60 п.п. · 95% ДИ [+8.20, +15.20] · интервал не содержит ноль
-- openai:gpt-5.4-mini − openai:gpt-6-luna · +1.20 п.п. · 95% ДИ [-1.60, +4.00] · различие не подтверждено
-- openai:gpt-5.4-nano − openai:gpt-6-luna · -10.40 п.п. · 95% ДИ [-13.60, -7.60] · интервал не содержит ноль
-
-### Общие ошибки
-
-Подсчёт относится только к перечисленным моделям. Ошибка формата тоже может привести к незачёту.
-
-| Модуль и категория | Общих ошибок | Всего | Доля |
-|---|---:|---:|---:|
-| T4 · aliases | 65 | 78 | 83.3% |
-| T5 · algorithms | 5 | 25 | 20.0% |
-| T1 · E501 | 2 | 2 | 100.0% |
-| T1 · ZeroDivisionError | 2 | 2 | 100.0% |
-| T1 · TypeError | 1 | 6 | 16.7% |
-| T1 · bare-except | 1 | 3 | 33.3% |
-| T1 · TabError | 1 | 1 | 100.0% |
-| T3 · boilerplate class -> dataclass | 1 | 1 | 100.0% |
-| T3 · loop with >= -> max over reversed (ties) | 1 | 1 | 100.0% |
-
-У локальных моделей измерено время от начала обработки группы до завершения каждого ответа. У облачных учитывается одиночный запрос. Эти времена нельзя ранжировать вместе.
+| Модель | Ответы | Вход | Выход | USD за млн, вход / выход / кеш | USD по токенам |
+|---|---:|---:|---:|---|---:|
+| Qwen2.5-Coder-0.5B-Instruct-Q4_K_M | 500 | 102878 | 51881 | Локально | Локально |
+| Qwen2.5-Coder-1.5B-Instruct-Q4_K_M | 500 | 102878 | 65859 | Локально | Локально |
+| gigachat:GigaChat-2-Pro | 500 | 104484 | 18902 | 0 в квоте | 0 в квоте |
+| openai:gpt-5.4-mini | 500 | 100740 | 16494 | 0.75 / 4.5 / 0.075 | 0.1497780 |
+| openai:gpt-5.4-nano | 500 | 100740 | 17546 | 0.2 / 1.25 / 0.02 | 0.0420805 |
+| openai:gpt-6-luna | 500 | 100740 | 13177 | 0.1 / 0.5 / 0.01 | 0.0166625 |

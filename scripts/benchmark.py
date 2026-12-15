@@ -139,7 +139,7 @@ def collect(cases, models, path, *, budget=None):
                 if budget is not None:
                     budget.check(row)
                 done[key] = digest
-                print(model.name, case.case_id, row["passed"], flush=True)
+                print(model.name, case.case_id, row["passed"] if case.task=="T3" else row["metrics"], flush=True)
 
 
 def main():

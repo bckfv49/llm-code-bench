@@ -9,6 +9,9 @@ from scripts.benchmark import corpus, fingerprint, PROMPT_BUILDERS, SYSTEM
 from scripts.cloud import verify
 from scripts.followup import MODELS
 from scripts.finalize import panel
+from scripts.metrics import summary
+from scripts.regrade import assessed
+from collections import defaultdict
 from src.evaluator import SCORERS
 from src.schema import Prediction
 
@@ -35,15 +38,18 @@ def records(paths, cases, replay=False):
             case = bank[r["case_id"]]
             if r.get("pending") or r["language"] != case.language:
                 raise ValueError(f"Unverified answer {model} {case.case_id}")
-            if replay or case.task != "T3":
+            checked = assessed(case, r)
+            if any(checked[k] != r[k] for k in ("metrics", "passed", "parsed")):
+                raise ValueError(f"Score drift {model} {case.case_id}")
+            if replay and case.task == "T3":
                 p = Prediction(
                     case_id=case.case_id, model_name=model, raw_output=r["raw_output"]
                 )
                 score = SCORERS[case.task](case, p)
                 if score.passed != r["passed"] or score.metrics != r["metrics"]:
-                    raise ValueError(f"Score drift {model} {case.case_id}")
-            elif "tests_pass" not in r["metrics"]:
-                raise ValueError(f"No test verdict {model} {case.case_id}")
+                    raise ValueError(
+                        f"Docker replay differs for {model} {case.case_id}"
+                    )
             weights.add(r.get("weights_sha256"))
             yield r
         if len(weights) != 1 or ("Qwen" in model and None in weights):
@@ -70,7 +76,9 @@ def database(rows, cases, dest):
                     encode(c.metadata),
                 ),
             )
+        groups = defaultdict(lambda: defaultdict(dict))
         for r in rows:
+            groups[r["task"]][r["model"]][r["case_id"]] = r
             usage = r.get("usage") or {}
             db.execute(
                 "INSERT INTO answers VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -87,6 +95,12 @@ def database(rows, cases, dest):
                     (r.get("billing") or {}).get("usd"),
                 ),
             )
+        for task, pool in summary(groups).items():
+            for model, metrics in pool.items():
+                db.execute(
+                    "INSERT INTO module_metrics VALUES(?,?,?)",
+                    (task, model, encode(metrics)),
+                )
         if db.execute("PRAGMA foreign_key_check").fetchall() or db.execute(
             "PRAGMA integrity_check"
         ).fetchone() != ("ok",):
@@ -98,7 +112,7 @@ def database(rows, cases, dest):
             ).fetchone(),
         )
         for row in db.execute(
-            "SELECT model,sum(correct),round(avg(accuracy)*100,2) FROM scores GROUP BY model ORDER BY 2 DESC"
+            "SELECT model, sum(answered) FROM scores GROUP BY model ORDER BY model"
         ):
             print(*row)
     temp.replace(dest)

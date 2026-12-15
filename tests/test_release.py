@@ -36,7 +36,8 @@ def test_verify_rejects_bad_rows(tmp_path):
         raw_output="x",
         task=c.task,
         case_id=c.case_id,
-        passed=False,
+        passed=None,
+        metrics={"exact_match": 0, "type_accuracy": 0},
         fingerprint=fingerprint(c),
     )
     p = tmp_path / "responses.jsonl"
@@ -44,7 +45,9 @@ def test_verify_rejects_bad_rows(tmp_path):
     assert verify(p, "test", [c]) == {c.case_id}
     for bad in (
         dict(raw_output=" "),
-        dict(passed=None),
+        dict(passed=True),
+        dict(metrics={}),
+        dict(pending=True),
         dict(error="api"),
         dict(baseline=True),
         dict(fingerprint="x"),

@@ -225,7 +225,7 @@ def main():
                     print(
                         case.case_id,
                         pred.tokens_out,
-                        row["passed"],
+                        row["passed"] if task=="T3" else row["metrics"],
                         row["latency_ms"],
                         flush=True,
                     )
